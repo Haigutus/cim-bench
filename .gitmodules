@@ -4,3 +4,10 @@
 [submodule "data/triplets"]
 	path = data/triplets
 	url = https://github.com/Haigutus/triplets.git
+[submodule "shapes-cgmes-3.0"]
+	path = data/shapes/cgmes-3.0
+	url = https://github.com/entsoe/CGMES-AP
+[submodule "shapes-cgmes-2.4.15"]
+	path = data/shapes/cgmes-2.4.15
+	url = https://github.com/entsoe/application-profiles-library
+	branch = cgmes-v2-4

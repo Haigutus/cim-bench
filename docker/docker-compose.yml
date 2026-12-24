@@ -17,6 +17,18 @@ x-common: &common
     PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
   network_mode: none
 
+# SHACL validation. Use ./docker/validation.sh, the profile keeps these out of
+# the benchmark runs.
+x-validation: &validation
+  profiles: [validation]
+  volumes:
+    - ../benchmarks:/benchmarks:ro,z
+    - ../parsers:/benchmarks/parsers:ro,z
+    - ../data:/benchmarks/data:ro,z
+    - ../validation:/benchmarks/validation:ro,z
+    - ${RESULTS_DIR:-../results-docker}:/output:z
+  network_mode: none
+
 services:
   triplets-svedala:
     <<: *common
@@ -174,3 +186,29 @@ services:
     image: cim-bench/gmss:latest
     command: pytest docker_gmss_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/gmss_realgrid_benchmark.json
 
+  # triplets writes the inputs for the engines that read only standard RDF files
+  validation-prepare:
+    <<: *validation
+    image: cim-bench/triplets:latest
+    working_dir: /cim-bench
+    volumes:
+      - ../tools:/cim-bench/tools:ro,z
+      - ../parsers:/cim-bench/parsers:ro,z
+      - ../data:/cim-bench/data:ro,z
+      - ../validation:/cim-bench/validation:z
+    command: python tools/prepare_validation.py
+
+  topbraid-validation:
+    <<: *validation
+    image: cim-bench/topbraid:latest
+    command: python run_validation.py topbraid
+
+  fastrdf-validation:
+    <<: *validation
+    image: cim-bench/fastrdf:latest
+    command: python run_validation.py fastrdf
+
+  pyshacl-validation:
+    <<: *validation
+    image: cim-bench/pyshacl:latest
+    command: python run_validation.py pyshacl
