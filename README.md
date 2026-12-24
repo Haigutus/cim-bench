@@ -79,7 +79,7 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 |---------------|-------------|---------|---------------|
 | **Export/Serialization** | Write loaded CIM data back to RDF/XML | Time, file size, memory | Round-trip capability, data export use cases |
 | **Round-trip Fidelity** | Load → Export → Load → Diff check | Time, diff count, data loss % | Data integrity, lossless conversion verification |
-| **SHACL Validation** | Validate CIM models against SHACL shapes | Time, violations found, memory | Data quality, CGMES compliance checking |
+| **SHACL Validation** ([plan](SHACL_BENCHMARK_PLAN.md)) | Validate CIM models against SHACL shapes | Time, violations found, memory | Data quality, CGMES compliance checking |
 | **SPARQL Queries** | Complex graph queries on loaded data | Query time, result count | Advanced data extraction, relationship queries |
 
 ### 📁 Datasets
