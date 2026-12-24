@@ -9,6 +9,9 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+# Older versions ignore the profiles that keep the CLI-only tools out
+podman-compose --help | grep -q -- --profile || { echo "podman-compose 1.1 or newer is required"; exit 1; }
+
 REBUILD=false
 TOOL_ARGS=()
 for arg in "$@"; do

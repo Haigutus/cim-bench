@@ -31,7 +31,7 @@ CGMES (Common Grid Model Exchange Standard) XML/RDF files, each in its own conta
 - **pypowsybl** converts some substations to voltage levels when connected by transformers, so it reports fewer substations on RealGrid.
 - **maplib** exports N-Quads dramatically faster than RDF/XML; the benchmark uses RDF/XML for consistency with other tools.
 - **libcimpp** is only benchmarked on RealGrid (CGMES 2.4.15) — its CGMES 3.0 build fails on Svedala's European extensions.
-- **CLI-only tools** (🖥️) are benchmarked as subprocesses (full process lifecycle per run) and are reported as a **separate family**, never mixed into the library charts.
+- **CLI-only tools** (🖥️) are **disabled by default**: a timed subprocess includes process start-up and output writing, so it cannot be compared with an in-process library. The integrations stay in the repository; run one with `./docker/run_single.sh cimgo svedala`.
 - **All available profiles must load** (merged or as separate models) for a tool's benchmarks to count — partial loads are skipped (`IncompleteLoadError` → pytest skip), so every load number covers the same data.
 - **PowSyBl reference queries currently cover lines** (`acLineSegments`); generators, loads and substations follow in [#12](https://github.com/Haigutus/cim-bench/issues/12).
 
@@ -51,11 +51,11 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 | ✅ | **PowSyBL CGMES** | Java (JPype) | CGMES model with triplestore | RDF4J triplestore | CGMES 2.4.15/3.0 | [powsybl/powsybl-core](https://github.com/powsybl/powsybl-core) | Fast SPARQL queries, robust triplestore — CGMES analysis, PowSyBl integration |
 | ✅ | **maplib** | Python/Rust | High-performance RDF with SPARQL | Polars DataFrames + Oxigraph | Generic RDF (CGMES compatible) | [DataTreehouse/maplib](https://github.com/DataTreehouse/maplib) | Rust-backed, sub-millisecond queries, DataFrame output — data pipelines |
 | ⚠️ | **libcimpp** | C++ (Python wrapper) | Fast C++ object model | Native C++ objects | CGMES 2.4.15 (3.0 partial) | [sogno-platform/libcimpp](https://github.com/sogno-platform/libcimpp) | Lowest memory usage — memory-constrained environments; CGMES 3.0 fails on Svedala |
-| ✅ | 🖥️ **cimgo** | Go (CLI) | CGMES validator + converter | CLI only (validate/convert) | CGMES 2.4.15/3.0 | [m-mirz/cimgo](https://github.com/m-mirz/cimgo) | **CLI-only** — benchmarked as subprocess; SHACL & SPARQL validation, JSON/CGMES/Protobuf conversion |
+| ⏸️ | 🖥️ **cimgo** | Go (CLI) | CGMES validator + converter | CLI only (validate/convert) | CGMES 2.4.15/3.0 | [m-mirz/cimgo](https://github.com/m-mirz/cimgo) | **CLI-only** — benchmarked as subprocess; SHACL & SPARQL validation, JSON/CGMES/Protobuf conversion |
 | ⚠️ | **GridLab GMSS CIM** | C# / .NET | CIM document platform + code generator | dotNetRDF graphs + SPARQL (Leviathan) | CGMES 2.4.15/3.0.0 | [gms-squared/gridlab.gmss.cim](https://gitlab.com/gms-squared/modules/gridlab.gmss.cim) | Benchmarked in-process via pythonnet at the document/graph layer (typed equipment models are app-generated, not in the published packages); Svedala works, RealGrid parses with `SupportLegacyIds` but the FullModel header validator still rejects legacy IDs |
 | 📋 | 🖥️ **cimd** | Zig (CLI) | Fast CGMES parser — validate, convert, query, browse, diff | CLI only | CGMES (SHACL + QoCDC validation) | [cimd.eu](https://cimd.eu) · [source](https://codeberg.org/caspereijkens/cimd) | **CLI-only** (Apache 2.0) — integration parked on the `cimd` branch: v0.4.0 cannot load all profiles (one file per invocation, ZIP reads only EQ, `convert` lacks SV and panics on RealGrid EQ); merges once upstream supports full profile sets |
 | ✅ | **cimoxide** | Rust | CGMES struct generation, SHACL validation | Typed Rust structs | ENTSO-E RDF/SHACL | [m-mirz/cimoxide](https://github.com/m-mirz/cimoxide) | Benchmarked in-process via its published PyO3 wheels (`cimoxide` on PyPI); Svedala and RealGrid both work |
-| ✅ | 🖥️ **pocket-rdf** | Python (CLI) | RDF load/serialize/query/validate toolkit | CLI only (SPARQL/SHACL) | Generic RDF | [EHegyi-Sphericity/pocket-rdf](https://github.com/EHegyi-Sphericity/pocket-rdf) | **CLI-only** (Typer, rdflib-based) — benchmarked as subprocess (serialize + SPARQL count query); SHACL validate not benchmarked (no shapes) |
+| ⏸️ | 🖥️ **pocket-rdf** | Python (CLI) | RDF load/serialize/query/validate toolkit | CLI only (SPARQL/SHACL) | Generic RDF | [EHegyi-Sphericity/pocket-rdf](https://github.com/EHegyi-Sphericity/pocket-rdf) | **CLI-only** (Typer, rdflib-based) — benchmarked as subprocess (serialize + SPARQL count query); SHACL validate not benchmarked (no shapes) |
 | ⚠️ | **cimpy** | Python | Import/export/modify CGMES XML/RDF | Object topology dict | CGMES 2.4.15 (partial) | [sogno-platform/cimpy](https://github.com/sogno-platform/cimpy) | v1.1.0 lacks CGMES 3.0 classes, parsing bugs with test datasets |
 | ❌ | **pycgmes** | Python | Dataclasses + RDF schema + SHACL | Dataclass mapping | CGMES 3.0+ | [alliander-opensource/pycgmes](https://github.com/alliander-opensource/pycgmes) | No file import capability - dataclass definitions only |
 | 📋 | **CIMverter** | Java/C++ | Convert CIM RDF to Modelica | Partial | CGMES compatible | [cim-iec/cimverter](https://github.com/cim-iec/cimverter) | Round-trip fidelity testing |
@@ -69,7 +69,8 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 - ⚠️ Compatibility issues found
 - ❌ Not suitable for import benchmarking
 - 📋 Planned
-- 🖥️ CLI-only tool — no library/programmatic API; benchmarked as a subprocess in a separate result family
+- ⏸️ Integrated, disabled by default
+- 🖥️ CLI-only tool — no library/programmatic API
 
 ### 📊 Additional Benchmarks
 
@@ -148,11 +149,11 @@ This repository uses **Git LFS** for large dataset files. Install it before clon
 git lfs install
 ```
 
-For containerized execution install Podman:
+For containerized execution install Podman, and podman-compose 1.1 or newer (Ubuntu 24.04 and Debian 12 have older ones: `uv tool install podman-compose`):
 
 ```bash
 # Fedora: sudo dnf install podman podman-compose
-# Ubuntu/Debian: sudo apt-get install podman podman-compose
+# Ubuntu/Debian: sudo apt-get install podman
 # macOS: brew install podman podman-compose
 ```
 

@@ -63,6 +63,9 @@ for test_file in "${BENCHMARK_FILES[@]}"; do
     # Skip docker_ prefixed files (Docker-only benchmarks requiring JPype+JVM)
     [[ "$basename" == docker_* ]] && continue
 
+    # Skip CLI-only tools (disabled by default, see docker-compose.yml)
+    grep -q "cli_benchmark_template" "$test_file" && continue
+
     # Extract basename for output file
     output_json="$RESULTS_DIR/${basename%.py}.json"
 

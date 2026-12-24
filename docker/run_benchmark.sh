@@ -11,6 +11,9 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+# Older versions ignore the profiles that keep the CLI-only tools out
+podman-compose --help | grep -q -- --profile || { echo "podman-compose 1.1 or newer is required"; exit 1; }
+
 RESULTS_DIR="results-docker"
 QUICK_MODE=false
 SKIP_EXISTING=false
@@ -48,6 +51,13 @@ echo ""
 
 # Get all service names from docker-compose.yml (named {tool}-{dataset})
 services=$(podman-compose -f docker/docker-compose.yml config --services)
+
+for tool in ${TOOLS//,/ }; do
+    if ! grep -qE "^$tool-(svedala|realgrid)$" <<< "$services"; then
+        echo "Error: no benchmark for '$tool'. For a CLI-only tool use ./docker/run_single.sh"
+        exit 1
+    fi
+done
 
 for service in $services; do
     tool="${service%-svedala}"
