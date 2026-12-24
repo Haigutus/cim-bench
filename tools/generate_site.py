@@ -16,7 +16,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark_data import load_benchmarks, dataset_label, format_time
+from benchmark_data import dataset_label, export_label, format_time, load_benchmarks
 
 REPO_URL = "https://github.com/Haigutus/cim-bench"
 
@@ -165,7 +165,7 @@ def dataset_section(dataset, tools, dataset_sizes):
         format_time))
     parts.append(bar_chart(
         f"Export time - {label}",
-        [(t, d["export"]["time"], d["color"], d["tags"]) for t, d in tools.items() if "export" in d],
+        [(export_label(t, d), d["export"]["time"], d["color"], d["tags"]) for t, d in tools.items() if "export" in d],
         format_time))
     parts.append(bar_chart(
         f"Memory - {label}",
@@ -201,7 +201,12 @@ def load_table(tools):
             + "".join(f'<td class="num">{load[k]:,}</td>' for k in ("lines", "generators", "loads", "substations"))
         )
         rows.append((t["tags"], cells))
-    return table_html(headers, rows)
+    notes = [f"* The export of {name} differs from the source: "
+             + ", ".join(f"{count} {what}" for what, count in t["export"]["differences"].items()) + "."
+             for name, t in sorted(tools.items()) if t.get("export", {}).get("differences")]
+    notes += [f"{name} counts {what} by another rule: {reason}."
+              for name, t in sorted(tools.items()) for what, reason in t.get("not_comparable", {}).items()]
+    return table_html(headers, rows) + "".join(f'<p class="note">{esc(note)}</p>' for note in notes)
 
 
 def query_table(tools):

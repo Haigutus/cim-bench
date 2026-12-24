@@ -13,18 +13,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The codebase uses an adapter pattern to standardize benchmarking across different parsers:
 
 1. **`parsers/parser_adapter.py`**: Abstract interface all parsers must implement
-   - `load()`, `get_load_metrics()`, `get_lines_count()`, etc.
+   - `load()`, `count_loaded()`, `get_lines_count()`, etc.
    - `get_display_name()`, `get_color()`: Return display name and color for graphs
 
 2. **Parser adapters** (e.g., `pypowsybl_adapter.py`, `triplets_adapter.py`):
    - Implement ParserAdapter interface
    - Define display name and color as class methods
    - Handle parser-specific data structures
+   - SPARQL tools share `sparql_adapter.py`, so they all run the same queries
 
 3. **`benchmarks/benchmark_template.py`**: Dynamic test generator
    - `create_benchmarks()` injects tests into caller's module namespace
    - Embeds display_name and color from adapter into JSON extra_info
-   - Creates 1 load test + 4 query tests automatically
+   - Creates 1 load test, 4 query tests, and 1 export test if the adapter has `export()`
+   - Checks every load and query against the dataset's expected counts; a wrong result leaves no timing
 
 4. **Individual benchmark files** (~15 lines each):
    ```python
@@ -65,7 +67,7 @@ generate_graphs.py      generate_site.py
 - **svedala_igm_cgmes_3**: Small (7.3 MB, CGMES 3.0)
 - **realgrid_cgmes_2_4**: Large (86.5 MB, CGMES 2.4.15)
 
-Each dataset includes file paths, CGMES version, size, and expected element counts.
+Each dataset includes file paths, CGMES version, size, and the expected counts that every load is checked against.
 
 ## Common Commands
 
@@ -80,6 +82,9 @@ Each dataset includes file paths, CGMES version, size, and expected element coun
 
 # Run specific benchmark
 uv run pytest benchmarks/triplets_svedala_benchmark.py --benchmark-only
+
+# Test the harness itself (seconds, needs no benchmarked tool)
+uv run pytest tests/
 
 # Run with JSON output
 uv run pytest benchmarks/ --benchmark-only --benchmark-json=results/output.json
@@ -251,8 +256,8 @@ Follow this 3-step pattern:
 
 ```python
 # parsers/cimpy_adapter.py
+from datasets import dataset_files
 from parser_adapter import ParserAdapter
-from datasets import DATASETS
 
 class CimpyAdapter(ParserAdapter):
     @classmethod
@@ -268,104 +273,51 @@ class CimpyAdapter(ParserAdapter):
         return ["parser", "typed-model", "python"]
 
     def load(self, dataset_key):
-        # Load using cimpy
-        pass
+        self.model = cimpy.load([str(path) for path in dataset_files(dataset_key)])
+        return self
 
-    def get_load_metrics(self, loaded_obj, memory_mb):
-        return {
-            "memory_mb": f"{memory_mb:.1f}",
-            "lines": self.get_lines_count(loaded_obj),
-            # ... other metrics
-        }
+    def count_loaded(self, loaded_obj, name):
+        """Used by the harness to check that everything was loaded."""
+        # name is a class ("Substation") or a property ("SvVoltage.v")
 
     def get_lines_count(self, loaded_obj):
-        # Query implementation
-        pass
+        """Timed query. Also get_generators_count, get_loads_count, get_substations_count."""
 
-    # Implement other required methods...
+    # Optional: export(), cleanup(), get_load_metrics(), get_version(), get_dependencies()
 ```
 
-#### Adapter Implementation Guidelines
+A tool that answers SPARQL extends `SparqlAdapter` (`parsers/sparql_adapter.py`)
+instead. It then needs only `load()` and `count_rows(query)`, and runs exactly
+the same queries as the other SPARQL tools.
 
-**CRITICAL: Always load ALL dataset files**
-- Load every file in the dataset, not just selected profiles
-- Benchmarks measure real-world loading performance, which includes all CGMES profiles
-- Never swallow per-file load errors: if the tool cannot load every profile (merged or as separate models), raise `IncompleteLoadError` (from `parser_adapter`) listing the failures — the benchmark template turns it into a pytest skip so partial loads never produce misleading numbers
-- If the tool doesn't support merging multiple files into a single graph:
-  - Load each file into separate graphs/models
-  - Store all loaded graphs (e.g., in a dict: `self.models = {}`)
-  - Select the largest profile (usually EQ - Equipment) for queries
+#### Rules for `load()`
 
-**Clean file loading pattern:**
-```python
-from pathlib import Path
-import zipfile
-import tempfile
+It is the timed call, so it must do the same work for every tool:
 
-def load(self, dataset_key: str):
-    """Load CIM dataset."""
-    dataset = DATASETS[dataset_key]
+- **Start from `dataset_files(dataset_key)`** (or `dataset_dir`, for a tool that
+  reads a directory): plain XML files that are already unpacked. Do not unzip or
+  zip anything in `load()`
+- **Load every file.** All CGMES profiles and the boundary, not a selection
+- **Return one model.** An object described in EQ and in SSH must be one object
+  with the properties of both. RDF tools need the same base IRI for every file
+  (`BASE_IRI`), because EQ says `rdf:ID="_x"` and SSH `rdf:about="#_x"`
+- **Keep state on `self`, return `self`.** The harness makes a new adapter for
+  every round, so nothing is left over from the round before
+- If the tool cannot load every file, raise `IncompleteLoadError` with the
+  reason. The benchmark is then skipped
 
-    # Determine files to load
-    files = (v for k, v in dataset.items() if "_metadata" not in k.lower())
+#### How a load is checked
 
-    # Extract ZIP if needed (only for setting up files variable)
-    if "ZIP" in dataset:
-        temp_dir = tempfile.TemporaryDirectory()
-        tmp = temp_dir.name
-        zipfile.ZipFile(dataset["ZIP"]).extractall(tmp)
-        files = Path(tmp).rglob("*.xml")
+`parsers/datasets.py` has the `expected` counts of each dataset, one per source
+file and more, counted from the XML itself (`python tools/dataset_truth.py`
+checks them). After the timing the harness compares `count_loaded()` with them.
+A load that misses something **fails and leaves no timing in the results**. The
+row counts of the queries are checked in the same way.
 
-    # Load all files (same logic for ZIP and non-ZIP)
-    for f in files:
-        self.graph.parse(f, format="xml")
-
-    # Cleanup if ZIP was used
-    if "ZIP" in dataset:
-        temp_dir.cleanup()
-
-    return self
-```
-
-**For tools that can't merge files into single graph:**
-```python
-def load(self, dataset_key: str):
-    """Load CIM dataset - separate graph per file."""
-    dataset = DATASETS[dataset_key]
-    self.models = {}
-
-    # Determine files to load (keep profile names)
-    files = [(k, Path(v)) for k, v in dataset.items() if "_metadata" not in k.lower()]
-
-    # Extract ZIP if needed
-    if "ZIP" in dataset:
-        temp_dir = tempfile.TemporaryDirectory()
-        tmp = temp_dir.name
-        zipfile.ZipFile(dataset["ZIP"]).extractall(tmp)
-        files = [(f.stem, f) for f in Path(tmp).rglob("*.xml")]
-
-    # Load all files into separate models
-    for profile, path in files:
-        self.models[profile] = self.parse_file(path)
-
-    # Select EQ profile for queries (largest, most complete)
-    eq_key = next((k for k in self.models.keys() if "EQ" in k), None)
-    self.model = self.models[eq_key] if eq_key else list(self.models.values())[0]
-
-    # Cleanup if ZIP was used
-    if "ZIP" in dataset:
-        temp_dir.cleanup()
-
-    return self
-```
-
-**Key patterns:**
-- Use `pathlib.Path` for all file operations
-- Use generator expressions `(x for x in ...)` for memory efficiency
-- Use `.rglob("*.xml")` to recursively find XML files
-- Use `if "ZIP" in dataset:` ONLY for: (1) extracting files, (2) cleanup
-- Keep loading logic outside if/else - same code path for both cases
-- Manual cleanup with `temp_dir.cleanup()` (not context manager `with`)
+A tool that converts CIM to a model of its own can count by another rule. It
+lists those names in `NOT_COMPARABLE` with the reason (see
+`pypowsybl_adapter.py`). The check then asks for more than 0, and the reason
+goes in the results.
 
 ### 2. Create benchmark files in `benchmarks/`
 
@@ -454,15 +406,23 @@ Add service to `docker/docker-compose.yml`:
 Tests are generated at import time and injected into the module namespace. This allows:
 - Custom test names: `test_{parser}_load_{dataset}`
 - Fixture sharing: All query tests share the `loaded_object` fixture
-- Automatic cleanup: Adapters with `cleanup()` method are called automatically
+- Automatic cleanup: `cleanup()` of the adapter is called after use
+
+### Timing
+
+- One untimed warm-up, then at least 5 rounds and at least 1 second (pytest-benchmark's defaults)
+- Every load round starts with a new adapter. Freeing the previous load is not timed
+- A round slower than 60 seconds is timed once
+- The adapter's checks run after the timing
 
 ### Memory Measurement
 
-- Baseline captured before loading: `memory_baseline` fixture
-- Delta calculated: `current_memory - baseline_memory`
-- Uses `psutil.Process().memory_info().rss`
+- `benchmarks/load_memory.py` runs one load in a process of its own
+- `memory_mb`: RSS after the load minus RSS before it
+- `peak_memory_mb`: highest RSS during the load minus RSS before it (Linux only)
+- For JVM and .NET tools both include garbage that is not collected yet
 
-### Graph Generation (227 lines)
+### Graph Generation
 
 `tools/generate_graphs.py` is fully automatic:
 - **`load_benchmarks()`**: Discovers all `*_benchmark.json`, organizes by dataset → tool
@@ -520,7 +480,7 @@ git submodule foreach --recursive git lfs pull
 2. **Data-driven**: Display metadata (names, colors) flows through JSON reports to all consumers
 3. **Single source of truth**: Adapter defines metadata once; benchmark embeds it; tools read it
 4. **Dynamic discovery**: Graph generator finds all JSONs automatically—no manual file mapping
-5. **Parser isolation**: Each adapter is independent; no shared logic except abstract interface
+5. **Parser isolation**: Each adapter is independent. Shared code is only what makes the comparison fair: the dataset files and the SPARQL queries
 
 ## Code Style
 
@@ -662,7 +622,9 @@ class GraphGenerator:
 
 ## Important Files
 
-- `benchmarks/benchmark_template.py` (155 lines): Test generator, embeds display_name/color
-- `tools/generate_graphs.py` (227 lines): Fully automatic graph generation from JSON
-- `parsers/parser_adapter.py` (62 lines): Abstract interface with display name/color methods
+- `benchmarks/benchmark_template.py`: Test generator, timing and checks
+- `parsers/datasets.py`: Dataset files and their expected counts
+- `parsers/parser_adapter.py`: Abstract interface with display name/color methods
+- `parsers/sparql_adapter.py`: Queries shared by all SPARQL tools
+- `tools/generate_graphs.py`: Fully automatic graph generation from JSON
 - `run_benchmarks.sh`: Orchestrates benchmark → report → graph pipeline

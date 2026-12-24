@@ -42,8 +42,7 @@ if [ -z "$IMAGE_TOOL" ]; then
 fi
 
 export RESULTS_DIR="${RESULTS_DIR:-$PWD/results-docker}"
-# The temp mount points are not in git
-mkdir -p "$RESULTS_DIR" benchmarks/temp temp
+mkdir -p "$RESULTS_DIR"
 
 ./docker/setup.sh $REBUILD "$IMAGE_TOOL"
 

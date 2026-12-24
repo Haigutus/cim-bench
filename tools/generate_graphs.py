@@ -7,7 +7,7 @@ import matplotlib
 import numpy as np
 from pathlib import Path
 
-from benchmark_data import load_benchmarks, dataset_label
+from benchmark_data import dataset_label, export_label, load_benchmarks
 
 matplotlib.use('Agg')
 
@@ -271,7 +271,7 @@ def plot_cross_dataset_export(data, dataset_sizes, output_dir):
         for tool in tools_with_export:
             time = data[ds].get(tool, {}).get("export", {}).get("time", 0)
             if time > 0:
-                entries.append((tool, time, colors.get(tool, "#999999")))
+                entries.append((export_label(tool, data[ds][tool]), time, colors.get(tool, "#999999")))
 
         entries.sort(key=lambda x: x[1])
         labels = [e[0] for e in entries]
@@ -279,7 +279,7 @@ def plot_cross_dataset_export(data, dataset_sizes, output_dir):
         bar_colors = [e[2] for e in entries]
 
         bars = ax.barh(labels, values, color=bar_colors)
-        ax.set_xlabel('Export Time (seconds)', fontsize=12)
+        ax.set_xlabel('Export Time (seconds)   * differs from the source', fontsize=12)
         ax.set_title(ds_label, fontsize=12, fontweight='bold')
 
         if values:

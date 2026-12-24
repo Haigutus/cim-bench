@@ -87,10 +87,18 @@ class ParserAdapter(ABC):
         """Get the color hex code for graph visualization (e.g., '#3498db')."""
         pass
 
+    # Names in the dataset's "expected" values that this tool counts by another
+    # rule, with the reason. The check then only asks that something is there.
+    NOT_COMPARABLE: Dict[str, str] = {}
+
     @abstractmethod
     def load(self, dataset_key: str) -> Any:
         """
-        Load dataset and return the loaded object.
+        Load every file of the dataset as one model and return the loaded object.
+
+        This call is timed. Get the files from datasets.dataset_files(), which
+        are already unpacked, and do nothing here that a user of the tool would
+        not do.
 
         Args:
             dataset_key: Key in DATASETS dict (e.g., "svedala_igm_cgmes_3")
@@ -101,18 +109,28 @@ class ParserAdapter(ABC):
         pass
 
     @abstractmethod
-    def get_load_metrics(self, loaded_obj: Any, memory_mb: float) -> Dict[str, Any]:
+    def count_loaded(self, loaded_obj: Any, name: str) -> Any:
         """
-        Extract metrics from loaded object for benchmark.extra_info.
+        Count what was loaded, so the harness can compare it with the XML.
 
         Args:
             loaded_obj: Object returned by load()
-            memory_mb: Memory delta in MB
+            name: A class ("Substation") or a property ("SvVoltage.v"). Count
+                the distinct objects of the class, subclasses not needed, or
+                the objects that have the property, subclasses included.
 
         Returns:
-            Dict of metrics for benchmark.extra_info
+            The number, or None if the tool's model has no counterpart (the
+            name must then be in NOT_COMPARABLE).
         """
         pass
+
+    def get_load_metrics(self, loaded_obj: Any) -> Dict[str, Any]:
+        """Extra tool-specific numbers for the report, e.g. {"triples": 95499}."""
+        return {}
+
+    def cleanup(self) -> None:
+        """Release what load() opened (connections, storage). Not timed."""
 
     @abstractmethod
     def get_lines_count(self, loaded_obj: Any) -> int:

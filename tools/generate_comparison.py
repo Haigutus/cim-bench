@@ -46,12 +46,8 @@ def get_library_name(benchmark_data, json_file):
 
 
 def extract_load_benchmark(benchmarks):
-    """Find the main load/import benchmark."""
-    for bench in benchmarks:
-        name = bench["name"].lower()
-        if "load_full" in name or "load_network" in name:
-            return bench
-    return benchmarks[0] if benchmarks else None
+    """The load of a tool, or None if it failed."""
+    return next((bench for bench in benchmarks if "_load_" in bench["name"]), None)
 
 
 def generate_comparison_report(json_files):
@@ -74,6 +70,8 @@ def generate_comparison_report(json_files):
             print(f"⚠️  Skipping {json_file}: {e}")
             continue
 
+    machine = next((data["machine_info"] for _, data in benchmark_data), None)
+
     # CLI tools are a separate family - subprocess measurements are not
     # comparable with in-process libraries (extra_info tool_type == "cli")
     def is_cli(data):
@@ -82,19 +80,19 @@ def generate_comparison_report(json_files):
     cli_data = [(name, data) for name, data in benchmark_data if is_cli(data)]
     benchmark_data = [(name, data) for name, data in benchmark_data if not is_cli(data)]
 
-    # Environment (use first one)
-    machine = (benchmark_data or cli_data)[0][1]["machine_info"]
-    report.append("## Environment\n")
-    report.append(f"- **CPU**: {machine['cpu'].get('brand_raw', 'Unknown')}")
-    report.append(f"- **Cores**: {machine['cpu']['count']}")
-    report.append(f"- **Python**: {machine['python_version']}")
-    report.append(f"- **System**: {machine['system']} {machine['release']}\n")
+    # Environment (of the first one)
+    if machine:
+        report.append("## Environment\n")
+        report.append(f"- **CPU**: {machine['cpu'].get('brand_raw', 'Unknown')}")
+        report.append(f"- **Cores**: {machine['cpu']['count']}")
+        report.append(f"- **Python**: {machine['python_version']}")
+        report.append(f"- **System**: {machine['system']} {machine['release']}\n")
 
     # Comparison table
     report.append("## Performance Comparison\n")
     report.append("### Load Performance\n")
-    report.append("| Library | Load Time (mean) | Memory (MB) | Elements | Notes |")
-    report.append("|---------|------------------|-------------|----------|-------|")
+    report.append("| Library | Load Time (mean) | Memory (MB) | Peak Memory (MB) | Elements | Notes |")
+    report.append("|---------|------------------|-------------|------------------|----------|-------|")
 
     for lib_name, data in benchmark_data:
         load_bench = extract_load_benchmark(data["benchmarks"])
@@ -103,8 +101,7 @@ def generate_comparison_report(json_files):
             extra = load_bench.get("extra_info", {})
 
             memory = extra.get("memory_mb", "N/A")
-            if isinstance(memory, str) and memory != "N/A":
-                memory = f"{memory} MB"
+            peak = extra.get("peak_memory_mb") or "N/A"
 
             # Extract element counts
             elements = []
@@ -125,7 +122,7 @@ def generate_comparison_report(json_files):
             elif "total_size_mb" in extra:
                 notes = f"Dataset: {extra['total_size_mb']} MB"
 
-            report.append(f"| {lib_name} | {mean_time} | {memory} | {elements_str} | {notes} |")
+            report.append(f"| {lib_name} | {mean_time} | {memory} | {peak} | {elements_str} | {notes} |")
 
     report.append("")
 

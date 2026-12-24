@@ -1,0 +1,4 @@
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cim="http://iec.ch/TC57/CIM100#">
+  <cim:SynchronousMachine rdf:about="#_2"/>
+  <cim:EnergyConsumer rdf:about="#_3"><cim:EnergyConsumer.p>5</cim:EnergyConsumer.p></cim:EnergyConsumer>
+</rdf:RDF>

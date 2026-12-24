@@ -21,7 +21,8 @@ def load_benchmarks(results_dir):
                 "color", "tags", "version", "dependencies",
                 "load": {"time", "memory", "lines", "generators", "loads", "substations"},
                 "queries": {query_type: ms},
-                "export": {"time"},
+                "export": {"time", "differences": {name: "found of expected"}},
+                "not_comparable": {name: reason},
             }
             cli_data[dataset][tool] = {
                 "color", "tags", "version", "binary",
@@ -77,7 +78,7 @@ def load_benchmarks(results_dir):
             entry.setdefault("tags", extra.get("tags") or ["parser"])
 
             if extra.get("operation") == "export":
-                entry["export"] = {"time": mean}
+                entry["export"] = {"time": mean, "differences": extra.get("export_differences", {})}
             elif "load" in bench["name"].lower() and "get_" not in bench["name"].lower():
                 entry["color"] = extra.get("color", "#999999")
                 entry["tags"] = extra.get("tags") or ["parser"]
@@ -91,10 +92,16 @@ def load_benchmarks(results_dir):
                     "loads": int(extra.get("loads", 0)),
                     "substations": int(extra.get("substations", 0)),
                 }
+                entry["not_comparable"] = extra.get("not_comparable", {})
             elif "get_" in bench["name"].lower():
                 entry.setdefault("queries", {})[extra.get("query_type", bench["name"])] = mean * 1000
 
     return data, cli_data, dataset_sizes, meta
+
+
+def export_label(tool, data):
+    """Name for an export chart, with a star if it does not have the data of the source."""
+    return tool + " *" * bool(data["export"]["differences"])
 
 
 def dataset_label(dataset, dataset_sizes):
