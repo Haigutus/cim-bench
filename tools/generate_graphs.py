@@ -4,10 +4,9 @@
 import sys
 import matplotlib.pyplot as plt
 import matplotlib
-import numpy as np
 from pathlib import Path
 
-from benchmark_data import dataset_label, export_label, load_benchmarks
+from benchmark_data import average_query, dataset_label, export_label, load_benchmarks
 
 matplotlib.use('Agg')
 
@@ -42,7 +41,7 @@ def plot_dataset(dataset_name, tools_data, output_dir):
     for i, v in enumerate(memory):
         ax2.text(i, v, f'{v:.1f} MB', ha='center', va='bottom', fontsize=9)
 
-    query_times = [np.mean(list(tools_data[t].get("queries", {}).values()) or [0]) for t in tools]
+    query_times = [average_query(tools_data, t) for t in tools]
     ax3.bar(tools, query_times, color=colors)
     ax3.set_ylabel('Average Query Time (ms, log scale)', fontsize=11)
     ax3.set_title(f'{dataset_name} - Query Performance', fontsize=12, fontweight='bold')
@@ -212,9 +211,9 @@ def plot_cross_dataset(data, dataset_sizes, output_dir):
 
         entries = []
         for tool in tools:
-            query_time = np.mean(list(data[ds].get(tool, {}).get("queries", {}).values()) or [0])
-            if query_time > 0:
-                entries.append((tool, query_time, colors.get(tool, "#999999")))
+            if query_time := average_query(data[ds], tool):
+                sparql = " (SPARQL)" * ("sparql" in data[ds][tool]["tags"])
+                entries.append((tool + sparql, query_time, colors.get(tool, "#999999")))
 
         entries.sort(key=lambda x: x[1])
         labels = [e[0] for e in entries]

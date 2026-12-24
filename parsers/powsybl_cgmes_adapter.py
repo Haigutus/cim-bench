@@ -12,7 +12,7 @@ for accurate memory measurement via psutil.
 import jpype
 import jpype.imports
 
-from datasets import dataset_dir
+from datasets import cim_namespace, dataset_dir
 from sparql_adapter import SparqlAdapter
 
 
@@ -75,6 +75,7 @@ class PowsyblCgmesAdapter(SparqlAdapter):
         from com.powsybl.commons.datasource import DirectoryDataSource
         from java.nio.file import Paths
 
+        self.cim_namespace = cim_namespace(dataset_key)
         datasource = DirectoryDataSource(Paths.get(str(dataset_dir(dataset_key))), "")
         self.model = CgmesModelFactory.create(datasource)
         return self
