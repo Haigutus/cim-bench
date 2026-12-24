@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+from benchmark_data import by_time, large_entries, load_validation, results_text, score, step_time, validation_note
+
 
 def format_time(seconds):
     """Format time in appropriate unit."""
@@ -50,6 +52,29 @@ def extract_load_benchmark(benchmarks):
     return next((bench for bench in benchmarks if "_load_" in bench["name"]), None)
 
 
+def validation_section(tools):
+    """Markdown lines of the SHACL validation results (see validation/README.md)."""
+    lines = ["## SHACL Validation\n",
+             f"{validation_note(tools)} Compare times only between engines with the expected results.\n",
+             "| Entry | Engine | Total | Load | Shapes | Validate | Peak Memory (MB) | Results |",
+             "|-------|--------|-------|------|--------|----------|------------------|---------|"]
+    for manifest, name, label, triples, _ in large_entries(tools):
+        for tool, entry in by_time(tools, manifest, name):
+            cells = ["–"] * 5 if entry["time"] is None else [
+                format_time(entry["time"]), *(step_time(entry, step) for step in ("load", "compile", "validate")),
+                str(entry["peak_memory_mb"])]
+            lines.append(f"| {label} ({triples:,} triples) | {tool} | {' | '.join(cells)} | {results_text(entry)} |")
+
+    manifests = sorted({manifest for data in tools.values() for manifest in data["manifests"]})
+    lines += ["\n### Entries with exactly the expected results\n",
+              "| Engine | Version | " + " | ".join(manifests) + " |",
+              "|--------|---------|" + "---|" * len(manifests)]
+    for tool, data in sorted(tools.items()):
+        cells = [score(data["manifests"].get(manifest, {"entries": {}})) for manifest in manifests]
+        lines.append(f"| {tool} | {data['version']} | " + " | ".join(cells) + " |")
+    return lines + [""]
+
+
 def generate_comparison_report(json_files):
     """Generate markdown comparison report."""
     report = []
@@ -71,6 +96,10 @@ def generate_comparison_report(json_files):
             continue
 
     machine = next((data["machine_info"] for _, data in benchmark_data), None)
+
+    # SHACL validation has its own section
+    benchmark_data = [(name, data) for name, data in benchmark_data
+                      if data["benchmarks"][0].get("extra_info", {}).get("tool_type") != "validation"]
 
     # CLI tools are a separate family - subprocess measurements are not
     # comparable with in-process libraries (extra_info tool_type == "cli")
@@ -175,6 +204,9 @@ def generate_comparison_report(json_files):
                 report.append(f"| {tool_name} | {extra.get('operation', bench['name'])} | {mean_time} | {memory} | {version} |")
 
         report.append("")
+
+    if validation := load_validation(Path(json_files[0]).parent):
+        report += validation_section(validation)
 
     # Per-benchmark detail lives in the per-tool *_benchmark_report.md files
     report.append("Per-tool details: see the `*_benchmark_report.md` files in this directory.\n")

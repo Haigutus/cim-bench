@@ -1,5 +1,6 @@
 """Tests of the SHACL validation: the comparison of results, and the manifests."""
 
+import json
 import sys
 from pathlib import Path
 from urllib.parse import urldefrag
@@ -9,7 +10,9 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path[:0] = [str(ROOT / "parsers"), str(ROOT / "tools")]
 
+from benchmark_data import load_validation
 from cim_xml import count_triples
+from generate_comparison import validation_section
 from validation import compare
 
 ROW = ('<urn:uuid:1b65>', '<http://iec.ch/TC57/CIM100#Equipment.inService>', '"30"^^<http://www.w3.org/2001/XMLSchema#integer>',
@@ -88,6 +91,30 @@ def test_count_triples(tmp_path):
     (tmp_path / "b.xml").write_text(xml.format("rdf:about", "#_1", "<cim:Line.x>1</cim:Line.x>"))
     assert count_triples([tmp_path / "a.xml"]) == 3
     assert count_triples([tmp_path / "a.xml", tmp_path / "b.xml"]) == 4
+
+
+def test_report_shows_wrong_results_and_engines_without_a_time(tmp_path):
+    def labels(entry, expected=7):
+        return {"display_name": "Engine", "color": "#000", "tags": [], "library_version": "1", "dataset": "grid",
+                "entry": entry, "label": f"Grid {entry}", "triples": 60_000, "large": entry != "small",
+                "expected_results": expected, "input": "CIM XML", "note": "own rules"}
+
+    def record(entry, missing=0, skipped=0, expected=7):
+        return {"stats": {"mean": 2.0}, "extra_info": {
+            **labels(entry, expected), "missing_results": missing, "extra_results": 0, "skipped_rules": skipped,
+            "peak_memory_mb": 5, "steps": {"load": 1.5, "compile": 0, "validate": 0.5}}}
+
+    records = {"benchmarks": [record("eq", skipped=2), record("tp", missing=3), record("sv", expected=0), record("small")],
+               "not_timed": [{**labels("model"), "reason": "more than 15 minutes"}]}
+    (tmp_path / "engine_validation_benchmark.json").write_text(json.dumps(records))
+    report = "\n".join(validation_section(load_validation(tmp_path)))
+    assert "| Grid eq (60,000 triples) | Engine | 2.00 s | 1.50 s | – | 500.0 ms | 5 | all 7, skips 2 rules |" in report
+    assert "| 5 | 3 missing |" in report
+    assert " Engine: own rules." in report
+    assert "| 5 | none expected |" in report
+    assert "| Grid model (60,000 triples) | Engine | – | – | – | – | – | more than 15 minutes |" in report
+    assert "Grid small" not in report
+    assert "| Engine | 1 | 3 of 5, 1 × more than 15 minutes |" in report
 
 
 @pytest.mark.parametrize("name", ["realgrid", "relicapgrid"])

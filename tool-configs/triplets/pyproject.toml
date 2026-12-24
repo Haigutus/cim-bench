@@ -3,10 +3,11 @@ name = "cim-bench-triplets"
 version = "0.1.0"
 requires-python = "==3.14.*"
 dependencies = [
-    "triplets[arrow,polars]==0.3.0rc2",  # move to 0.3.0 when it is released
+    "triplets[arrow,polars,oxigraph,validation]==0.3.0rc2",  # move to 0.3.0 when it is released
     "polars==2.2.0",  # the engine
     "pyarrow==25.0.1",  # the newest that triplets allows
-    "rdflib==7.6.0",  # for tools/prepare_validation.py
+    "pyoxigraph==0.5.14",
+    "rdflib==7.6.0",
     "pytest==9.2.0",
     "pytest-benchmark==5.3.1",
     "psutil==7.2.2",

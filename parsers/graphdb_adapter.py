@@ -90,9 +90,9 @@ class GraphDBAdapter(SparqlAdapter):
 
     @classmethod
     def get_tags(cls):
-        return ["parser", "serializer", "query", "sparql", "triplestore", "java"]
+        return ["parser", "serializer", "validator", "query", "sparql", "triplestore", "java"]
 
-    def _create_repository(self):
+    def _create_repository(self, config=REPO_CONFIG_TTL):
         """Create a fresh embedded GraphDB repository in a temp directory."""
         from org.eclipse.rdf4j.repository.manager import LocalRepositoryManager
         from org.eclipse.rdf4j.repository.config import RepositoryConfig, RepositoryConfigSchema
@@ -105,7 +105,7 @@ class GraphDBAdapter(SparqlAdapter):
         self.manager = LocalRepositoryManager(File(self.work_dir.name))
         self.manager.init()
 
-        model = Rio.parse(StringReader(REPO_CONFIG_TTL), "", RDFFormat.TURTLE)
+        model = Rio.parse(StringReader(config), "", RDFFormat.TURTLE)
         repo_node = Models.subject(
             model.filter(None, RepositoryConfigSchema.REPOSITORYID, None)).get()
         self.manager.addRepositoryConfig(RepositoryConfig.create(model, repo_node))

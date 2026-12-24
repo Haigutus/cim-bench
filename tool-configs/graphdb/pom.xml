@@ -34,6 +34,13 @@
             <artifactId>graphdb-runtime</artifactId>
             <version>${graphdb.version}</version>
         </dependency>
+
+        <!-- GraphDB uses it to report a failed SHACL validation, but does not bring it -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+        </dependency>
     </dependencies>
 
     <build>

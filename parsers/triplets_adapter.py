@@ -56,7 +56,7 @@ class TripletsAdapter(ParserAdapter):
 
     @classmethod
     def get_tags(cls):
-        return ["parser", "serializer", "query", "python"]
+        return ["parser", "serializer", "validator", "query", "python"]
 
     def load(self, dataset_key: str):
         """Load all files into one polars DataFrame."""
