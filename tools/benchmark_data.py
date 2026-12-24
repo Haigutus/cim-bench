@@ -99,6 +99,14 @@ def load_benchmarks(results_dir):
     return data, cli_data, dataset_sizes, meta
 
 
+def average_query(tools, tool):
+    """Mean query time in ms, or 0 if the tool did not run every query: without
+    the slow query that it skips, it would look faster than the others."""
+    times = tools.get(tool, {}).get("queries", {})
+    every = {query for data in tools.values() for query in data.get("queries", {})}
+    return sum(times.values()) / len(times) if times and set(times) == every else 0
+
+
 def export_label(tool, data):
     """Name for an export chart, with a star if it does not have the data of the source."""
     return tool + " *" * bool(data["export"]["differences"])

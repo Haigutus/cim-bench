@@ -8,9 +8,7 @@ files and how to run a query.
 from abc import abstractmethod
 
 from parser_adapter import ParserAdapter
-from powsybl_queries import ACLINE_SEGMENTS
-
-LOAD_CLASSES = ("ConformLoad", "NonConformLoad", "EnergyConsumer")
+from powsybl_queries import LINES, LOADS, SUBSTATIONS, generator_queries
 
 
 class SparqlAdapter(ParserAdapter):
@@ -26,24 +24,22 @@ class SparqlAdapter(ParserAdapter):
     def count_rows(self, query: str) -> int:
         """Run a SELECT query, read every row, and return how many there were."""
 
-    def _count_class(self, class_name):
-        return self.count_rows(f"{self.prefixes}SELECT DISTINCT ?s WHERE {{ ?s a cim:{class_name} }}")
+    def _run(self, *queries):
+        """Number of rows of all queries together."""
+        return sum(self.count_rows(self.prefixes + query) for query in queries)
 
     def count_loaded(self, loaded_obj, name):
-        if "." not in name:
-            return loaded_obj._count_class(name)
-        return loaded_obj.count_rows(
-            f"{loaded_obj.prefixes}SELECT DISTINCT ?s WHERE {{ ?s cim:{name} ?value }}")
+        pattern = f"cim:{name} ?value" if "." in name else f"a cim:{name}"
+        return loaded_obj._run(f"SELECT DISTINCT ?s WHERE {{ ?s {pattern} }}")
 
     def get_lines_count(self, loaded_obj):
-        """All lines with both terminals: PowSyBl's acLineSegments query."""
-        return loaded_obj.count_rows(loaded_obj.prefixes + ACLINE_SEGMENTS)
+        return loaded_obj._run(LINES)
 
     def get_generators_count(self, loaded_obj):
-        return loaded_obj._count_class("SynchronousMachine")
+        return loaded_obj._run(*generator_queries(loaded_obj.cim_namespace))
 
     def get_loads_count(self, loaded_obj):
-        return sum(loaded_obj._count_class(name) for name in LOAD_CLASSES)
+        return loaded_obj._run(LOADS)
 
     def get_substations_count(self, loaded_obj):
-        return loaded_obj._count_class("Substation")
+        return loaded_obj._run(SUBSTATIONS)

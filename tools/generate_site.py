@@ -16,7 +16,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark_data import dataset_label, export_label, format_time, load_benchmarks
+from benchmark_data import average_query, dataset_label, export_label, format_time, load_benchmarks
 
 REPO_URL = "https://github.com/Haigutus/cim-bench"
 
@@ -173,8 +173,7 @@ def dataset_section(dataset, tools, dataset_sizes):
         mem_fmt))
     parts.append(bar_chart(
         f"Average query time - {label}",
-        [(t, sum(d["queries"].values()) / len(d["queries"]), d["color"], d["tags"])
-         for t, d in tools.items() if d.get("queries")],
+        [(t, average, d["color"], d["tags"]) for t, d in tools.items() if (average := average_query(tools, t))],
         lambda v: format_time(v / 1000), log=True))
     return "".join(parts)
 
@@ -225,7 +224,9 @@ def query_table(tools):
             for q in query_types
         )
         rows.append((t["tags"], cells))
-    return "<h3>Query performance</h3>" + table_html(headers, rows)
+    note = ("Tools with the tag sparql run PowSyBl's queries, the others read their own objects. Compare within a "
+            "group. The chart leaves out a tool that did not run every query.")
+    return f'<h3>Query performance</h3><p class="note">{esc(note)}</p>' + table_html(headers, rows)
 
 
 def cli_section(cli_data, dataset_sizes):

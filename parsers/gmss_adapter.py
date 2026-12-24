@@ -10,8 +10,7 @@ CimUriValidatorOptions.SupportLegacyIds (see PR #16 discussion).
 The published GMSS packages ship the document/graph layer (typed equipment
 classes are what applications generate with the GMSS code generator), so
 queries run SPARQL on the underlying dotNetRDF (VDS.RDF) graphs via the
-Leviathan engine - the same query family as the other triplestore tools,
-including PowSyBl's acLineSegments reference query for lines.
+Leviathan engine - the same query family as the other triplestore tools.
 
 Repository: https://gitlab.com/gms-squared/modules/gridlab.gmss.cim
 Requires: GMSS_DLL_DIR pointing at the published DLLs, .NET runtime,
@@ -29,7 +28,7 @@ from sparql_adapter import SparqlAdapter
 # GMSS has no SPARQL engine of its own, so queries run through dotNetRDF's
 # in-memory Leviathan engine. It cannot finish the acLineSegments join on a
 # million-triple graph in reasonable time, so that query is skipped above this
-# size. The load and the single-pattern queries are still measured.
+# size. The load and the other queries are still measured.
 JOIN_TRIPLE_LIMIT = 500_000
 
 _clr_initialized = False
@@ -163,7 +162,7 @@ class GmssAdapter(SparqlAdapter):
         triples = loaded_obj.graph.Triples.Count
         if triples > JOIN_TRIPLE_LIMIT:
             raise QueryUnsupported(
-                f"{triples} triples exceed the limit for join queries in Leviathan ({JOIN_TRIPLE_LIMIT})")
+                f"{triples} triples are too many for the lines query in Leviathan (limit: {JOIN_TRIPLE_LIMIT})")
         return super().get_lines_count(loaded_obj)
 
     def cleanup(self):

@@ -59,7 +59,7 @@ generate_graphs.py      generate_site.py
 
 **Key insight**: Display names, colors and tags are embedded in JSON reports, so the graph/site generators never import adapters—they just read JSON files (`tools/benchmark_data.py` is the shared loader).
 
-**Tool tags**: each adapter declares `get_tags()` (capability + language, e.g. `["parser", "serializer", "query", "python"]`; CLI template always adds `"cli"`). Vocabulary: `parser`, `serializer`, `validator`, `query`, `powerflow-tool`, `triplestore`, `typed-model`, `cli` + language tags (`python`, `java`, `c++`, `rust`, `go`, `c#`). Tags drive the filter chips on the results site.
+**Tool tags**: each adapter declares `get_tags()` (capability + language, e.g. `["parser", "serializer", "query", "python"]`; CLI template always adds `"cli"`). Vocabulary: `parser`, `serializer`, `validator`, `query`, `sparql`, `powerflow-tool`, `triplestore`, `typed-model`, `cli` + language tags (`python`, `java`, `c++`, `rust`, `go`, `c#`). Tags drive the filter chips on the results site.
 
 ### Dataset Configuration
 

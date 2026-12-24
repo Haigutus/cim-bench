@@ -34,7 +34,7 @@ CGMES (Common Grid Model Exchange Standard) XML/RDF files, each in its own conta
 - **Every tool loads the same files and must end with one model of all of them.** The timed load starts from unpacked XML files on disk. Afterwards the counts of one value per source file (line resistances from EQ, load power from SSH, voltages from SV, node references from TP, base voltages from the boundary) are compared with counts taken from the XML itself. A tool with a wrong count after the load gets no timing at all, a query with a wrong count none for that query. This proves that every file was read and merged, not that every single value was kept. Known gaps: VeraGrid leaves out 1,680 values of RealGrid (tables of phase tap changers, 0.2 % of the data), and CIMantic Graphs keeps 279 objects of Svedala twice, because the SSH file has them under the general class `Equipment`.
 - **An export that differs from the source** has a star (*) in the export graph and on the site, with the counts that differ. Counted are the same values as after a load, and the enumeration values such as `UnitMultiplier.k`. This does not find every difference.
 - **Memory** is measured in a process that does one load and nothing else. For JVM and .NET tools it includes garbage that is not collected yet.
-- **PowSyBl reference queries currently cover lines** (`acLineSegments`); generators, loads and substations follow in [#12](https://github.com/Haigutus/cim-bench/issues/12).
+- **All SPARQL tools run the same query text**: PowSyBl 7.5.1's own queries for lines, machines (generators and condensers), loads and substations. Every engine returns the same number of rows as the XML has objects. The queries are RTE's, under the Mozilla Public License 2.0.
 
 ## Parsers/Serializers
 
