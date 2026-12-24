@@ -18,6 +18,7 @@ Requires: GMSS_DLL_DIR pointing at the published DLLs, .NET runtime,
 PYTHONNET_RUNTIME=coreclr (set by docker/tools/gmss.dockerfile).
 """
 
+import json
 import os
 import tempfile
 import zipfile
@@ -62,6 +63,12 @@ def init_clr():
     _clr_initialized = True
 
 
+def package_version(name):
+    """Version of a NuGet package. Its DLL says 10.1.1.0 for every release 10.1.1.x."""
+    packages = json.loads((Path(os.environ["GMSS_DLL_DIR"]) / "gmss.deps.json").read_text())["libraries"]
+    return next(package.split("/")[1] for package in packages if package.startswith(f"{name}/"))
+
+
 class GmssAdapter(ParserAdapter):
     """Adapter for GridLab GMSS CIM via pythonnet."""
 
@@ -72,20 +79,14 @@ class GmssAdapter(ParserAdapter):
 
     @classmethod
     def get_version(cls) -> str:
-        init_clr()
-        import System
-        asm = System.Reflection.Assembly.Load("GridLab.Gmss.Cim.Domain")
-        return str(asm.GetName().Version)
+        return package_version("GridLab.Gmss.Cim.Domain")
 
     @classmethod
     def get_dependencies(cls) -> dict:
         init_clr()
         import System
-        deps = {"dotnet": str(System.Environment.Version)}
-        for name in ("GridLab.Abp.Rdf", "Volo.Abp.Core"):
-            asm = System.Reflection.Assembly.Load(name)
-            deps[name] = str(asm.GetName().Version)
-        return deps
+        return {"dotnet": str(System.Environment.Version),
+                **{name: package_version(name) for name in ("GridLab.Abp.Rdf", "Volo.Abp.Core", "dotNetRdf.Core")}}
 
     @classmethod
     def get_display_name(cls) -> str:

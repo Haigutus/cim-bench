@@ -4,7 +4,7 @@ WORKDIR /app
 
 # Install dependencies (wheel cache persists across builds via cache mount)
 COPY tool-configs/cimgraph/pyproject.toml .
-RUN --mount=type=cache,target=/root/.cache/uv uv sync --prerelease=allow
+RUN --mount=type=cache,target=/root/.cache/uv uv sync
 
 ENV PATH="/app/.venv/bin:${PATH}"
 WORKDIR /benchmarks

@@ -121,7 +121,7 @@ The project supports Podman-based benchmarking using uv-managed Python environme
 ### Containerization Architecture
 
 - **Base image** (`debian:bookworm-slim`): Multi-language support (Python via uv, Java, C++, Rust) + all source files
-- **Per-tool images**: Each parser has its own container with exact Python version (==3.14.* or ==3.13.*) and dependencies
+- **Per-tool images**: Each parser has its own container with Python 3.14 and exact dependency versions
 - **uv-managed environments**: Python versions and packages managed by uv (no Python in base image)
 - **Tool configurations**: Each tool defines exact dependencies in `tool-configs/{tool}/pyproject.toml`
 - **Optimized structure**: Source files in base image, tool images only install dependencies
@@ -135,7 +135,7 @@ docker/
 ├── base.dockerfile              # Multi-lang base with uv + source files
 ├── tools/
 │   ├── triplets.dockerfile      # Install deps (Python 3.14 from pyproject.toml)
-│   ├── pypowsybl.dockerfile     # Install deps + Java (Python 3.13)
+│   ├── pypowsybl.dockerfile     # Install deps (Python 3.14)
 │   ├── veragrid.dockerfile      # Install deps (Python 3.14)
 │   ├── cimgraph.dockerfile      # Install deps (Python 3.14)
 │   └── rdflib.dockerfile        # Install deps (Python 3.14)
@@ -147,7 +147,7 @@ docker/
 
 tool-configs/
 ├── triplets/pyproject.toml      # Python ==3.14.* + dependencies
-├── pypowsybl/pyproject.toml     # Python ==3.13.* + dependencies
+├── pypowsybl/pyproject.toml     # Python ==3.14.* + dependencies
 ├── veragrid/pyproject.toml      # Python ==3.14.* + dependencies
 ├── cimgraph/pyproject.toml      # Python ==3.14.* + dependencies
 └── rdflib/pyproject.toml        # Python ==3.14.* + dependencies
@@ -159,6 +159,7 @@ tool-configs/
 - `setup.sh` dynamically discovers tools from docker-compose.yml
 - `run_benchmark.sh` orchestrates podman-compose execution and generates reports/graphs
 - Source files in base image are overridden at runtime: `benchmarks/` and `parsers/` are volume-mounted read-only into containers, so code changes never require image rebuilds
+- Every tool, and the engine that does its work (`pyoxigraph`, `polars`, `pyarrow`), is pinned exactly (`==`). Other indirect dependencies, base images, Java, .NET and the Python patch version are those of the build day; the results record the versions that matter. `uv run python tools/check_versions.py` lists pins that have a newer stable release. Do not pin release candidates (exception: triplets 0.3.0, until it is released)
 - `uv sync` reads Python version from `requires-python` in pyproject.toml (no --python flag needed)
 - Results saved to `results-docker/` for easy comparison with native execution
 
@@ -227,16 +228,7 @@ podman build -f docker/tools/triplets.dockerfile -t cim-bench/triplets:latest .
 
 ### Container Image Sizes
 
-| Image | Size | Notes |
-|-------|------|-------|
-| `cim-bench/base` | ~100MB | Debian + uv + system tools |
-| `cim-bench/triplets` | ~250MB | Base + Python 3.14 + deps |
-| `cim-bench/pypowsybl` | ~450MB | Base + Python 3.13 + JDK 17 + deps |
-| `cim-bench/veragrid` | ~300MB | Base + Python 3.14 + deps |
-| `cim-bench/cimgraph` | ~350MB | Base + Python 3.14 + rdflib/Oxigraph |
-| `cim-bench/rdflib` | ~300MB | Base + Python 3.14 + rdflib/Oxigraph |
-
-**Total disk space**: ~1.75GB (base shared, actual ~1.5GB incremental)
+Most images have 300 to 700 MB, triplets and maplib about 1 GB, and VeraGrid 3 GB (`podman images`).
 
 ### Validated Performance
 
@@ -403,10 +395,10 @@ name = "cim-bench-cimpy"
 version = "0.1.0"
 requires-python = "==3.14.*"  # Use exact version for reproducibility
 dependencies = [
-    "cimpy>=1.0.0",
-    "pytest>=7.0.0",
-    "pytest-benchmark>=4.0.0",
-    "psutil>=5.9.0"
+    "cimpy==1.0.0",  # exact pins everywhere
+    "pytest==9.2.0",
+    "pytest-benchmark==5.3.1",
+    "psutil==7.2.2"
 ]
 ```
 

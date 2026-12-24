@@ -3,8 +3,10 @@ name = "cim-bench-maplib"
 version = "0.1.0"
 requires-python = "==3.14.*"
 dependencies = [
-    "maplib>=0.20.19",
-    "pytest>=9.1.1",
-    "pytest-benchmark>=5.2.3",
-    "psutil>=7.2.2"
+    "maplib==0.29.0",
+    "polars==2.2.0",
+    "pyarrow==27.0.0",
+    "pytest==9.2.0",
+    "pytest-benchmark==5.3.1",
+    "psutil==7.2.2",
 ]

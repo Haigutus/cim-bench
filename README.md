@@ -44,7 +44,7 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 | ✅ | **pypowsybl** | Python | PowSyBl wrapper (network import/export) | Native network model (Java) | CGMES 2.4.15/3.0 import/export | [powsybl/pypowsybl](https://github.com/powsybl/pypowsybl) | Rich analysis-ready network model — power flow, TSO applications |
 | ✅ | **GridCal/VeraGrid** | Python | Power systems analysis with UI | Custom CGMES parser | CGMES 2.4.15/3.0 import | [SanPen/GridCal](https://github.com/SanPen/GridCal) | Fastest queries (O(1) object access), full circuit model — query-intensive workflows |
 | ✅ | **RDFlib** | Python | Generic RDF parser/triple store | Oxigraph (via oxrdflib) | None (generic) | [RDFLib/rdflib](https://github.com/RDFLib/rdflib) | Standard RDF library, flexible SPARQL — baseline for speed/memory comparison |
-| ⚠️ | **CIMantic Graphs** | Python | In-memory labeled property graph | Oxigraph + typed objects | CIM15–18, custom profiles | [PNNL-CIM-Tools/CIM-Graph](https://github.com/PNNL-CIM-Tools/CIM-Graph) | Sub-microsecond queries, modern typed API; **benchmarks currently skipped** — v0.4.3 fails to load the SSH/TP profiles of both test datasets (AttributeError on stubbed objects), so numbers would cover partial loads only |
+| ✅ | **CIMantic Graphs** | Python | In-memory labeled property graph | Typed objects | CIM15–18, custom profiles | [PNNL-CIM-Tools/CIM-Graph](https://github.com/PNNL-CIM-Tools/CIM-Graph) | Sub-microsecond queries, modern typed API — loads all CGMES profiles into one graph since v0.6 |
 | ✅ | **Apache Jena** | Java (JPype) | RDF framework + CIMXML parser | In-memory RDF triples | Generic RDF | [apache/jena](https://github.com/apache/jena) | Generic RDF, lenient UUID handling — semantic web applications |
 | ✅ | **OpenCGMES** | Java (JPype) | Suite for CGMES / CIM RDF parser | Apache Jena (optimized) | CGMES / IEC61970-552 | [SOPTIM/OpenCGMES](https://github.com/SOPTIM/OpenCGMES) | Fast loading, CGMES optimizations, UUID normalization — production systems |
 | ✅ | **PowSyBL CGMES** | Java (JPype) | CGMES model with triplestore | RDF4J triplestore | CGMES 2.4.15/3.0 | [powsybl/powsybl-core](https://github.com/powsybl/powsybl-core) | Fast SPARQL queries, robust triplestore — CGMES analysis, PowSyBl integration |
@@ -59,7 +59,7 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 | ❌ | **pycgmes** | Python | Dataclasses + RDF schema + SHACL | Dataclass mapping | CGMES 3.0+ | [alliander-opensource/pycgmes](https://github.com/alliander-opensource/pycgmes) | No file import capability - dataclass definitions only |
 | 📋 | **CIMverter** | Java/C++ | Convert CIM RDF to Modelica | Partial | CGMES compatible | [cim-iec/cimverter](https://github.com/cim-iec/cimverter) | Round-trip fidelity testing |
 | 📋 | **CIMDraw** | Web/JS | View/edit CGMES node-breaker models | Indirect | ENTSO-E CGMES profile | [danielePala/CIMDraw](https://github.com/danielePala/CIMDraw) | Visual completeness check |
-| ⚠️ | **GraphDB** | Java (JPype) | Enterprise RDF database with SPARQL | Embedded via RDF4J API | Generic RDF | [Ontotext GraphDB](https://www.ontotext.com/products/graphdb/) | Benchmarked embedded (graphdb-runtime 10.8, bundled free Lite license, **1 CPU core**); persistent store — load includes disk writes; 11.x requires a purchased license even for the server, so 10.8 is the last free-benchmarkable series |
+| ⚠️ | **GraphDB** | Java (JPype) | Enterprise RDF database with SPARQL | Embedded via RDF4J API | Generic RDF | [Ontotext GraphDB](https://www.ontotext.com/products/graphdb/) | Benchmarked embedded (graphdb-runtime 10.8, bundled free Lite license, **1 CPU core**); persistent store — load includes disk writes; 11.x and later need a licence file on request even for the free edition, so the benchmark stays on 10.8, the last series that runs without one |
 | 📋 | **CIMbion** | TBD | CIM/CGMES data management | TBD | CGMES | [Veracity Store](https://store.veracity.com/cimbion) | Closed source, commercial |
 | 📋 | **CIMdesk** | Various | CIM data management | TBD | CGMES | TBD | To be investigated |
 
@@ -178,8 +178,9 @@ uv sync --extra visualization
 ```
 
 Results land in `results/` (native) as pytest-benchmark JSON plus generated markdown
-reports and `results/graphs/*.svg`. Java-dependent tools (`docker_*` benchmark files)
-only run containerized.
+reports and `results/graphs/*.svg`. Tools that need a JVM, .NET or a compiled wrapper (`docker_*`
+benchmark files) only run containerized. The published results are from the containers. The native
+environment follows `uv.lock`, so it can have other versions.
 
 Manual execution:
 ```bash

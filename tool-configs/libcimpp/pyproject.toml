@@ -3,8 +3,8 @@ name = "cim-bench-libcimpp"
 version = "0.1.0"
 requires-python = "==3.14.*"
 dependencies = [
-    "pybind11>=3.0.4",
-    "pytest>=9.1.1",
-    "pytest-benchmark>=5.2.3",
-    "psutil>=7.2.2"
+    "pybind11==3.1.0",
+    "pytest==9.2.0",
+    "pytest-benchmark==5.3.1",
+    "psutil==7.2.2",
 ]

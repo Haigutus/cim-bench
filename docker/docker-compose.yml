@@ -82,12 +82,12 @@ services:
   libcimpp-svedala:
     <<: *common
     image: cim-bench/libcimpp-cgmes3:latest
-    command: pytest libcimpp_svedala_benchmark.py --benchmark-only --benchmark-json=/output/libcimpp_svedala_benchmark.json
+    command: pytest docker_libcimpp_svedala_benchmark.py --benchmark-only --benchmark-json=/output/libcimpp_svedala_benchmark.json
 
   libcimpp-realgrid:
     <<: *common
     image: cim-bench/libcimpp-cgmes24:latest
-    command: pytest libcimpp_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/libcimpp_realgrid_benchmark.json
+    command: pytest docker_libcimpp_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/libcimpp_realgrid_benchmark.json
 
   maplib-svedala:
     <<: *common

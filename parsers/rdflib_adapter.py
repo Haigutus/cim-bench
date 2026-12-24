@@ -28,7 +28,8 @@ class RDFlibAdapter(ParserAdapter):
 
     @classmethod
     def get_dependencies(cls) -> dict:
-        return cls._get_package_dependencies("rdflib")
+        from importlib.metadata import version
+        return {name: version(name) for name in ("oxrdflib", "pyoxigraph")}
 
     @classmethod
     def get_display_name(cls) -> str:
