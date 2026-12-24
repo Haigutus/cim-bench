@@ -26,6 +26,7 @@ ENV PATH="/tmp/build_env/.venv/bin:${PATH}"
 # Download and install libcimpp CGMES 2.4.15 Jan 2020 .deb package (kept for runtime stage)
 WORKDIR /tmp
 RUN wget https://github.com/sogno-platform/libcimpp/releases/download/release/v2.3.1/libcimpp_CGMES_2.4.15_27JAN2020-2.3.1-Linux.deb && \
+    echo "588a48b42e080fee5c870e8e0bc4ee7553e740f5d091da114b1f80f5bf684721  libcimpp_CGMES_2.4.15_27JAN2020-2.3.1-Linux.deb" | sha256sum -c && \
     (dpkg -i libcimpp_CGMES_2.4.15_27JAN2020-2.3.1-Linux.deb || apt-get install -f -y)
 
 # Build pybind11 wrapper

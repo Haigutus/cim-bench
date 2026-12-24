@@ -92,7 +92,7 @@ public:
 
     std::map<std::string, std::string> write(const std::string& output_path) {
         auto classProfileMap = CIMWriter::getClassProfileMap(model->Objects);
-        std::map<CGMESProfile, std::string> profileFileMap = CIMWriter::writeFiles(output_path, model->Objects, output_path, classProfileMap);
+        std::map<CGMESProfile, std::string> profileFileMap = CIMWriter::writeFiles(output_path, model->Objects, "libcimpp", classProfileMap);
         std::map<std::string, std::string> resultMap;
         for (const auto& profileAndFile : profileFileMap) {
             resultMap.emplace(getProfileShortName(profileAndFile.first), profileAndFile.second);
