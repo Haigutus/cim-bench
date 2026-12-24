@@ -219,7 +219,7 @@ podman build -f docker/tools/triplets.dockerfile -t cim-bench/triplets:latest .
 - **C#/.NET**: pythonnet hosting CoreCLR + published NuGet DLLs (gmss)
 - **Rust**: PyO3/maturin wrapper crate compiled in the dockerfile (the way pyoxigraph wraps Oxigraph; planned for cimoxide)
 
-**CLI-only tools** (no library API, e.g. cimgo, cimd, pocket-rdf) use `benchmarks/cli_benchmark_template.py` instead of the adapter interface: each CLI operation becomes one timed subprocess test with peak-RSS measurement (`parsers/subprocess_memory.py`). Their results are tagged `extra_info["tool_type"] = "cli"` and form a **separate benchmark family**: separate `cli_*.svg` graphs and a separate comparison section, never mixed with in-process library numbers (a subprocess includes full process lifecycle and cannot be compared fairly).
+**CLI-only tools** (no library API, e.g. cimgo, cimd, pocket-rdf) use `benchmarks/cli_benchmark_template.py` instead of the adapter interface: each CLI operation becomes one timed subprocess test with peak-RSS measurement (`parsers/subprocess_memory.py`). Their results are tagged `extra_info["tool_type"] = "cli"` and form a **separate benchmark family**: separate `cli_*.svg` graphs and a separate comparison section, never mixed with in-process library numbers (a subprocess includes full process lifecycle and cannot be compared fairly). They are **disabled by default**: their compose services carry `profiles: [cli]`, so `setup.sh` and `run_benchmark.sh` skip them, and `run_benchmarks.sh` skips every file that uses the CLI template. Run one with `./docker/run_single.sh {tool} {dataset}`.
 
 ### Container Image Sizes
 

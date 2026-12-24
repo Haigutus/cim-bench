@@ -1,5 +1,9 @@
 # This is the single source of truth for what benchmarks to run
 # Add/remove services here to control which benchmarks are executed
+#
+# CLI-only tools carry `profiles: [cli]` and are disabled by default: a timed
+# subprocess is not comparable with an in-process library. To run them anyway:
+#   ./docker/run_single.sh cimgo svedala
 
 x-common: &common
   volumes:
@@ -117,11 +121,13 @@ services:
 
   cimgo-svedala:
     <<: *common
+    profiles: [cli]
     image: cim-bench/cimgo:latest
     command: pytest docker_cimgo_svedala_benchmark.py --benchmark-only --benchmark-json=/output/cimgo_svedala_benchmark.json
 
   cimgo-realgrid:
     <<: *common
+    profiles: [cli]
     image: cim-bench/cimgo:latest
     command: pytest docker_cimgo_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/cimgo_realgrid_benchmark.json
 
@@ -137,11 +143,13 @@ services:
 
   pocket-rdf-svedala:
     <<: *common
+    profiles: [cli]
     image: cim-bench/pocket-rdf:latest
     command: pytest pocket_rdf_svedala_benchmark.py --benchmark-only --benchmark-json=/output/pocket_rdf_svedala_benchmark.json
 
   pocket-rdf-realgrid:
     <<: *common
+    profiles: [cli]
     image: cim-bench/pocket-rdf:latest
     command: pytest pocket_rdf_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/pocket_rdf_realgrid_benchmark.json
 
