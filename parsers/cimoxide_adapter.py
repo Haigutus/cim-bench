@@ -3,6 +3,12 @@
 cimoxide is a Rust CGMES parser with typed structs generated from ENTSO-E
 RDF/SHACL schemas, plus SHACL/SPARQL validation. Benchmarked in-process via
 its published PyO3 bindings (the `cimoxide` package on PyPI).
+
+The queries use the typed objects, as for the other tools with a model of their
+own, but only count them: cimoxide keeps an index of the classes, so no object
+is made in Python. cimoxide also has a SPARQL engine, but there PowSyBl's lines
+query takes more than ten minutes on RealGrid (version 0.8.1).
+
 Repository: https://github.com/m-mirz/cimoxide
 """
 from cimoxide import CimDataset
@@ -38,7 +44,7 @@ class CimoxideAdapter(ParserAdapter):
 
     @classmethod
     def get_tags(cls):
-        return ["parser", "validator", "typed-model", "python", "rust"]
+        return ["parser", "serializer", "validator", "query", "typed-model", "python", "rust"]
 
     def load(self, dataset_key: str):
         """Load all dataset files into a single merged CimDataset."""
@@ -67,3 +73,15 @@ class CimoxideAdapter(ParserAdapter):
 
     def get_substations_count(self, loaded_obj):
         return loaded_obj.dataset.count_type("Substation")
+
+    def export(self, loaded_obj, output_path):
+        """Write everything to one RDF/XML file.
+
+        Not write_xml_files(), which writes one file per profile: it writes
+        RealGrid (CGMES 2.4.15) with the profiles of CGMES 3.0, and values that
+        have no place there are lost, for example GeneratingUnit.initialP.
+        to_xml() keeps every value, but writes the enumeration values of RealGrid
+        with the namespace of CGMES 3.0.
+        """
+        output_path.write_text(loaded_obj.dataset.to_xml(), encoding="utf-8")
+        return output_path
