@@ -1,9 +1,9 @@
 [project]
-name = "cim-bench-maplib"
+name = "cim-bench-fastrdf"
 version = "0.1.0"
 requires-python = "==3.14.*"
 dependencies = [
-    "maplib==0.29.0",
+    "fastrdf==0.37.6",
     "polars==2.2.0",
     "pyarrow==27.0.0",
     "pytest==9.2.0",

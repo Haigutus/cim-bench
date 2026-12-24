@@ -233,7 +233,7 @@ podman build -f docker/tools/triplets.dockerfile -t cim-bench/triplets:latest .
 
 ### Container Image Sizes
 
-Most images have 300 to 700 MB, triplets and maplib about 1 GB, and VeraGrid 3 GB (`podman images`).
+Most images have 300 to 700 MB, triplets and fastrdf about 1 GB, and VeraGrid 3 GB (`podman images`).
 
 ### Validated Performance
 
