@@ -3,7 +3,7 @@
 # Run all CIM-bench benchmarks and generate reports (Python-only)
 #
 # This script runs ONLY native Python benchmarks. Docker-only benchmarks
-# (prefixed with docker_*) require JPype+JVM and must be run via:
+# (prefixed with docker_*) need a JVM, .NET or a compiled wrapper and must be run via:
 #   ./docker/run_benchmark.sh
 #
 # Usage:
@@ -22,6 +22,7 @@ cd "$SCRIPT_DIR"
 RESULTS_DIR="results"
 BENCHMARK_OPTS=""
 SKIP_EXISTING=false
+FAILED=()
 
 # Parse arguments
 for arg in "$@"; do
@@ -60,7 +61,7 @@ for test_file in "${BENCHMARK_FILES[@]}"; do
     basename="${test_file##*/}"
     [[ "$basename" == test_* ]] && continue
 
-    # Skip docker_ prefixed files (Docker-only benchmarks requiring JPype+JVM)
+    # Skip docker_ prefixed files (they need a JVM, .NET or a compiled wrapper)
     [[ "$basename" == docker_* ]] && continue
 
     # Skip CLI-only tools (disabled by default, see docker-compose.yml)
@@ -76,11 +77,16 @@ for test_file in "${BENCHMARK_FILES[@]}"; do
     fi
 
     echo "📊 Running ${basename}..."
-    uv run pytest "$test_file" \
+    # A failing tool must not abort the rest
+    if uv run pytest "$test_file" \
         --benchmark-only \
         --benchmark-json="$output_json" \
-        $BENCHMARK_OPTS
-    echo "✅ ${basename} complete"
+        $BENCHMARK_OPTS; then
+        echo "✅ ${basename} complete"
+    else
+        echo "✗ ${basename} FAILED - continuing with the remaining benchmarks"
+        FAILED+=("$basename")
+    fi
     echo ""
 done
 
@@ -119,7 +125,11 @@ else
 fi
 
 echo "=================================="
-echo "✅ All benchmarks complete!"
+if [ ${#FAILED[@]} -gt 0 ]; then
+    echo "✗ Failed: ${FAILED[*]}"
+else
+    echo "✅ All benchmarks complete!"
+fi
 echo "=================================="
 echo ""
 echo "Results available in: $RESULTS_DIR/"
@@ -136,3 +146,4 @@ for report in "$RESULTS_DIR"/*_report.md; do
     echo "  - $basename_report"
 done
 echo ""
+[ ${#FAILED[@]} -eq 0 ]

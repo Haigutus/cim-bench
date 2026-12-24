@@ -8,6 +8,7 @@ Documentation: https://haigutus.github.io/triplets/
 
 import polars
 import triplets  # noqa: F401 - Extends polars/pandas with read_RDF and tableviews
+from triplets.export_schema import schemas
 from parser_adapter import ParserAdapter
 from datasets import DATASETS, get_size_mb
 
@@ -17,6 +18,7 @@ class TripletsAdapter(ParserAdapter):
 
     def __init__(self):
         self.df = None
+        self.export_schema = None
 
     @classmethod
     def get_version(cls) -> str:
@@ -55,6 +57,12 @@ class TripletsAdapter(ParserAdapter):
         files_to_load = [str(v) for k, v in dataset.items() if k != "_metadata"]
         if "ZIP" in dataset:
             files_to_load = str(dataset["ZIP"])
+
+        # The export writes the names of one CGMES version
+        self.export_schema = {
+            "3.0": schemas.ENTSOE_CGMES_3_0_0_552_ED1,
+            "2.4.15": schemas.ENTSOE_CGMES_2_4_15_552_ED1,
+        }[dataset["_metadata"]["cgmes_version"]]
 
         # Load all files (single call regardless of format)
         self.df = polars.read_RDF(files_to_load)
@@ -113,9 +121,7 @@ class TripletsAdapter(ParserAdapter):
     def export(self, loaded_obj, output_path):
         """Export triplets dataframe to RDF/XML."""
         from pathlib import Path
-        from triplets.export import export_to_cimxml
-        from triplets.export_schema import schemas
-        from triplets.rdf_parser import ExportType
+        from triplets.export import ExportType, export_to_cimxml
 
         if loaded_obj.df is None:
             raise ValueError("No data loaded")
@@ -123,16 +129,13 @@ class TripletsAdapter(ParserAdapter):
         output_path = Path(output_path)
         output_dir = output_path.parent
 
-        # Export to memory and write ourselves: triplets 0.1.0 names exported
-        # files with absolute source-derived paths, so export_base_path is
-        # discarded by os.path.join and it would write next to the (read-only)
-        # source data
+        # Export to memory and write ourselves: the exported files are named
+        # after the source files, which can be absolute paths
         exported = export_to_cimxml(
             loaded_obj.df,
-            rdf_map=schemas.ENTSOE_CGMES_3_0_0_552_ED1,
+            rdf_map=loaded_obj.export_schema,
             export_type=ExportType.XML_PER_INSTANCE_ZIP_PER_XML,
             export_to_memory=True,
-            max_workers=4
         )
         for file_object in exported:
             file_object.seek(0)

@@ -2,7 +2,7 @@
 FROM ubuntu:24.04 AS builder
 
 # Copy uv for Python version management (pinned - bump deliberately)
-COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 # Install build dependencies
 RUN apt-get update && apt-get install -y \
@@ -18,7 +18,7 @@ WORKDIR /tmp/build_env
 RUN --mount=type=cache,target=/root/.cache/uv \
     UV_LINK_MODE=copy uv python install 3.14 && \
     uv venv --python 3.14 && \
-    UV_LINK_MODE=copy uv pip install 'pybind11[global]>=2.13.0'
+    UV_LINK_MODE=copy uv pip install 'pybind11[global]==3.1.0'
 
 # Add Python 3.14 venv to PATH
 ENV PATH="/tmp/build_env/.venv/bin:${PATH}"
@@ -40,7 +40,7 @@ RUN mkdir build && cd build && \
 FROM ubuntu:24.04
 
 # Copy uv for Python management (pinned - bump deliberately)
-COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y \
@@ -68,5 +68,5 @@ ENV PATH="/app/.venv/bin:${PATH}"
 
 WORKDIR /benchmarks
 
-CMD ["pytest", "libcimpp_svedala_benchmark.py", "--benchmark-only", \
+CMD ["pytest", "docker_libcimpp_svedala_benchmark.py", "--benchmark-only", \
      "--benchmark-json=/output/libcimpp_svedala_benchmark.json"]

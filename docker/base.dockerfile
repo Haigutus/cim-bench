@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 # Copy uv from official image (pinned - bump deliberately)
-COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 RUN apt-get update && apt-get install -y \
     ca-certificates \
