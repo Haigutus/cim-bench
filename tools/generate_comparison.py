@@ -29,7 +29,7 @@ def get_library_name(benchmark_data, json_file):
         extra_info = first_bench.get("extra_info", {})
 
         if "library" in extra_info and "dataset" in extra_info:
-            library = extra_info["library"]
+            library = extra_info.get("display_name", extra_info["library"])
             dataset = extra_info["dataset"].capitalize()
             return f"{library} ({dataset})"
 
