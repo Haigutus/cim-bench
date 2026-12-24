@@ -7,15 +7,18 @@ on any of the benchmarked tools.
 import zipfile
 from collections import defaultdict
 from pathlib import Path
-from xml.etree.ElementTree import iterparse
+from xml.etree.ElementTree import iterparse, parse
 
 RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
 
 
+def _plain_id(reference):
+    return reference.split("#")[-1].removeprefix("urn:uuid:").removeprefix("_")
+
+
 def object_id(element):
     """The object's ID: rdf:ID="_x" and rdf:about="#_x" name the same object."""
-    raw = element.get(RDF + "ID") or element.get(RDF + "about") or ""
-    return raw.split("#")[-1].removeprefix("urn:uuid:").removeprefix("_")
+    return _plain_id(element.get(RDF + "ID") or element.get(RDF + "about") or "")
 
 
 def _xml_streams(path):
@@ -71,3 +74,19 @@ def count_objects(paths, names):
     """Returns: dict name -> number of distinct objects (or enumeration values), over all files."""
     seen = count_names(paths)
     return {name: len(set().union(*seen[name].values())) for name in names}
+
+
+def count_triples(paths):
+    """Number of distinct triples in CIM XML files: one per object and class, one per value."""
+    triples = set()
+    for path in paths:
+        for _, stream in _xml_streams(path):
+            for item in parse(stream).getroot():
+                subject = object_id(item)
+                triples.add((subject, RDF + "type", item.tag))
+                for value in item:
+                    reference = value.get(RDF + "resource")
+                    if reference is not None and not reference.startswith("http"):
+                        reference = _plain_id(reference)
+                    triples.add((subject, value.tag, value.text or "" if reference is None else reference))
+    return len(triples)

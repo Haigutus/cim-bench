@@ -1,0 +1,31 @@
+"""TopBraid SHACL, the open source SHACL engine of TopQuadrant, on Apache Jena.
+
+Repository: https://github.com/TopQuadrant/shacl
+Called in-process through JPype.
+"""
+
+from pathlib import Path
+
+from jena_shacl import JenaShacl
+
+
+class Validator(JenaShacl):
+    @classmethod
+    def get_version(cls):
+        return next(Path("/app/lib").glob("shacl-*.jar")).stem.removeprefix("shacl-")
+
+    @classmethod
+    def get_display_name(cls):
+        return "TopBraid SHACL"
+
+    @classmethod
+    def get_color(cls):
+        return "#17becf"
+
+    def compile(self, entry):
+        from org.apache.jena.riot import RDFDataMgr
+        self.shapes = RDFDataMgr.loadModel(str(entry["shapes"]))
+
+    def validate(self):
+        from org.topbraid.shacl.validation import ValidationUtil
+        self.report = ValidationUtil.validateModel(self.data, self.shapes, False).getModel()

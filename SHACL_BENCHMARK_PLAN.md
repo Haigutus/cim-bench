@@ -1,6 +1,7 @@
 # Plan: SHACL validation benchmark
 
-Status: plan, nothing implemented. It extends [#11](https://github.com/Haigutus/cim-bench/issues/11).
+Status: the manifests, the expected results and the correctness check exist, see
+[validation/](validation/README.md). The timing does not. It extends [#11](https://github.com/Haigutus/cim-bench/issues/11).
 
 **Goal:** compare how fast tools validate CGMES data against the *same* official
 shapes, and show for each tool whether it finds the *same* violations.
@@ -22,14 +23,14 @@ results.
 | | RealGrid (CGMES 2.4.15) | ReliCapGrid (CGMES 3.0) |
 |---|---|---|
 | Purpose | Speed on a large model | Correctness on many rules |
-| Shapes | [entsoe/application-profiles-library](https://github.com/entsoe/application-profiles-library), `b9503f7`, `CGMES/Enhanced/SHACL` | [entsoe/CGMES-AP](https://github.com/entsoe/CGMES-AP), `CGMES/SHACL` |
-| Unit of work | One file against the shapes of its profile | The same, and each area as a whole |
-| Expected results | EQ 31, SSH 0, TP 6,258, SV 20,865 | To be made: results on which two independent engines agree |
+| Shapes | [entsoe/application-profiles-library](https://github.com/entsoe/application-profiles-library), `b9503f7`, `CGMES/Enhanced/SHACL` | [entsoe/CGMES-AP](https://github.com/entsoe/CGMES-AP), `e96dd4e`, `CGMES/SHACL` |
+| Unit of work | Every file with the rules for one file, and the whole model with the rules that follow references | The same |
+| Expected results | See [validation/](validation/README.md) | See [validation/](validation/README.md) |
 
-- **RealGrid** is validated per file. The many TP and SV violations are references to
-  objects in other files, so they are expected with this method.
-- **ReliCapGrid** gets a manifest in the format of the W3C SHACL test suite
-  (`mf:Manifest`, `sht:Validate`).
+- In the first tests, below, RealGrid was validated per file with all rules. That reports each reference
+  to another file as a violation, more than 27,000 in TP and SV.
+- Both have a manifest in the format of the W3C SHACL test suite, with expected results on
+  which two independent engines agree.
 
 ## Engines
 
@@ -87,6 +88,6 @@ does not carry. That export is not part of their time, and the report must say s
    blocks this. Add `validate` as an optional adapter operation next to `export`,
    pin the shapes, and store the expected results.
 2. **RDF4J, GraphDB and CimPal** on RealGrid (decision 1).
-3. **ReliCapGrid** through its manifest, now also with cimoxide (decision 2). Seven CGMES 3.0 shape files break SHACL syntax
-   ([CGMES-AP#66](https://github.com/entsoe/CGMES-AP/issues/66)).
+3. **ReliCapGrid**, now also with cimoxide (decision 2). Seven CGMES 3.0 shape files break
+   SHACL syntax ([CGMES-AP#66](https://github.com/entsoe/CGMES-AP/issues/66)).
 4. **Tools with their own rules** on RealGrid, in a separate table with the size of the rule set.
