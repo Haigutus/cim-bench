@@ -5,13 +5,12 @@ RDF/SHACL schemas, plus SHACL/SPARQL validation. Benchmarked in-process via
 its published PyO3 bindings (the `cimoxide` package on PyPI).
 Repository: https://github.com/m-mirz/cimoxide
 """
-import tempfile
-import zipfile
-from pathlib import Path
-
 from cimoxide import CimDataset
+
+from datasets import dataset_files
 from parser_adapter import ParserAdapter
-from datasets import DATASETS
+
+LOAD_CLASSES = ("ConformLoad", "NonConformLoad", "EnergyConsumer")
 
 
 class CimoxideAdapter(ParserAdapter):
@@ -43,46 +42,28 @@ class CimoxideAdapter(ParserAdapter):
 
     def load(self, dataset_key: str):
         """Load all dataset files into a single merged CimDataset."""
-        dataset = DATASETS[dataset_key]
-
-        files = (v for k, v in dataset.items() if "_metadata" not in k.lower())
-
-        if "ZIP" in dataset:
-            temp_dir = tempfile.TemporaryDirectory()
-            tmp = temp_dir.name
-            zipfile.ZipFile(dataset["ZIP"]).extractall(tmp)
-            files = Path(tmp).rglob("*.xml")
-
-        self.dataset = CimDataset.decode_files([str(f) for f in files])
-
-        if "ZIP" in dataset:
-            temp_dir.cleanup()
-
+        self.dataset = CimDataset.decode_files([str(path) for path in dataset_files(dataset_key)])
         return self
 
-    def _count_type(self, type_name: str) -> int:
-        return len(self.dataset.by_type().get(type_name, []))
+    def count_loaded(self, loaded_obj, name):
+        if "." not in name:
+            return loaded_obj.dataset.count_type(name)
+        class_name = name.split(".")[0]
+        classes = LOAD_CLASSES if class_name == "EnergyConsumer" else (class_name,)
+        return sum(name in item for cim_class in classes
+                   for item in loaded_obj.dataset.get_type(cim_class))
 
-    def get_load_metrics(self, loaded_obj, memory_mb):
-        return {
-            "memory_mb": f"{memory_mb:.1f}",
-            "objects": len(loaded_obj.dataset),
-            "lines": loaded_obj.get_lines_count(loaded_obj),
-            "generators": loaded_obj.get_generators_count(loaded_obj),
-            "loads": loaded_obj.get_loads_count(loaded_obj),
-            "substations": loaded_obj.get_substations_count(loaded_obj),
-        }
+    def get_load_metrics(self, loaded_obj):
+        return {"objects": len(loaded_obj.dataset)}
 
     def get_lines_count(self, loaded_obj):
-        return loaded_obj._count_type("ACLineSegment")
+        return loaded_obj.dataset.count_type("ACLineSegment")
 
     def get_generators_count(self, loaded_obj):
-        return loaded_obj._count_type("SynchronousMachine")
+        return loaded_obj.dataset.count_type("SynchronousMachine")
 
     def get_loads_count(self, loaded_obj):
-        return (loaded_obj._count_type("ConformLoad")
-                + loaded_obj._count_type("NonConformLoad")
-                + loaded_obj._count_type("EnergyConsumer"))
+        return sum(loaded_obj.dataset.count_type(name) for name in LOAD_CLASSES)
 
     def get_substations_count(self, loaded_obj):
-        return loaded_obj._count_type("Substation")
+        return loaded_obj.dataset.count_type("Substation")

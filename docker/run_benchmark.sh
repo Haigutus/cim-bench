@@ -32,8 +32,7 @@ while [ $# -gt 0 ]; do
 done
 
 export RESULTS_DIR="${RESULTS_DIR:-$PWD/results-docker}"
-# The temp mount points are not in git
-mkdir -p "$RESULTS_DIR" benchmarks/temp temp
+mkdir -p "$RESULTS_DIR"
 
 echo "========================================"
 echo "cim-bench Containerized Benchmarks"

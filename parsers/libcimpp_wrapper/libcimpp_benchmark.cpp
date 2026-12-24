@@ -1,8 +1,13 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
-#include <string>
-#include <vector>
+#include <algorithm>
+#include <functional>
+#include <map>
 #include <memory>
+#include <stdexcept>
+#include <string>
+#include <type_traits>
+#include <vector>
 
 #include "IEC61970.hpp"
 #include "CIMModel.hpp"
@@ -12,6 +17,38 @@
 #include "version.hpp"
 
 namespace py = pybind11;
+
+using Matcher = std::function<bool(BaseClass*)>;
+
+template <class T>
+bool is_a(BaseClass* object) {
+    return dynamic_cast<T*>(object) != nullptr;
+}
+
+template <class T, class Member>
+Matcher has(Member T::*member) {
+    return [member](BaseClass* object) {
+        auto* typed = dynamic_cast<T*>(object);
+        if (!typed) return false;
+        if constexpr (std::is_pointer_v<Member>) {
+            return typed->*member != nullptr;
+        } else {
+            return (typed->*member).initialized;
+        }
+    };
+}
+
+static const std::map<std::string, Matcher> MATCHERS = {
+    {"ACLineSegment", is_a<CIMPP::ACLineSegment>},
+    {"SynchronousMachine", is_a<CIMPP::SynchronousMachine>},
+    {"EnergyConsumer", is_a<CIMPP::EnergyConsumer>},  // and its subclasses
+    {"Substation", is_a<CIMPP::Substation>},
+    {"ACLineSegment.r", has(&CIMPP::ACLineSegment::r)},
+    {"EnergyConsumer.p", has(&CIMPP::EnergyConsumer::p)},
+    {"SvVoltage.v", has(&CIMPP::SvVoltage::v)},
+    {"Terminal.TopologicalNode", has(&CIMPP::Terminal::TopologicalNode)},
+    {"BaseVoltage.nominalVoltage", has(&CIMPP::BaseVoltage::nominalVoltage)},
+};
 
 class LibCIMppBenchmark {
 private:
@@ -30,64 +67,23 @@ public:
         return cim_version;
     }
 
-    bool load(const std::vector<std::string>& file_paths) {
-        try {
-            // Disable dependency checking for parsing
-            model->setDependencyCheckOff();
+    void load(const std::vector<std::string>& file_paths) {
+        // Disable dependency checking for parsing
+        model->setDependencyCheckOff();
 
-            for (const auto& path : file_paths) {
-                if (!model->addCIMFile(path)) {
-                    py::print("Warning: File not found or not XML:", path);
-                }
+        for (const auto& path : file_paths) {
+            if (!model->addCIMFile(path)) {
+                throw std::runtime_error("File not found or not XML: " + path);
             }
-            model->parseFiles();
-            return true;
-        } catch (const std::exception& e) {
-            py::print("Error loading CIM files:", e.what());
-            return false;
         }
+        model->parseFiles();
     }
 
-    size_t count_acline_segments() {
-        size_t count = 0;
-        for (BaseClass* obj : model->Objects) {
-            if (dynamic_cast<CIMPP::ACLineSegment*>(obj)) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    size_t count_synchronous_machines() {
-        size_t count = 0;
-        for (BaseClass* obj : model->Objects) {
-            if (dynamic_cast<CIMPP::SynchronousMachine*>(obj)) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    size_t count_loads() {
-        size_t count = 0;
-        for (BaseClass* obj : model->Objects) {
-            if (dynamic_cast<CIMPP::ConformLoad*>(obj) ||
-                dynamic_cast<CIMPP::NonConformLoad*>(obj) ||
-                dynamic_cast<CIMPP::EnergyConsumer*>(obj)) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    size_t count_substations() {
-        size_t count = 0;
-        for (BaseClass* obj : model->Objects) {
-            if (dynamic_cast<CIMPP::Substation*>(obj)) {
-                count++;
-            }
-        }
-        return count;
+    // Number of objects of a class ("Substation"), or of objects that have a
+    // property ("SvVoltage.v"). An unknown name throws std::out_of_range.
+    size_t count(const std::string& name) {
+        const auto& matches = MATCHERS.at(name);
+        return std::count_if(model->Objects.begin(), model->Objects.end(), matches);
     }
 
     std::map<std::string, std::string> write(const std::string& output_path) {
@@ -113,14 +109,9 @@ PYBIND11_MODULE(_libcimpp_benchmark, m) {
              "Get Release Version")
         .def_static("get_cim_version", &LibCIMppBenchmark::get_cim_version,
              "Get CIM Version")
-        .def("count_acline_segments", &LibCIMppBenchmark::count_acline_segments,
-             "Count ACLineSegment objects")
-        .def("count_synchronous_machines", &LibCIMppBenchmark::count_synchronous_machines,
-             "Count SynchronousMachine objects")
-        .def("count_loads", &LibCIMppBenchmark::count_loads,
-             "Count ConformLoad, NonConformLoad, and EnergyConsumer objects")
-        .def("count_substations", &LibCIMppBenchmark::count_substations,
-             "Count Substation objects")
+        .def("count", &LibCIMppBenchmark::count,
+             py::arg("name"),
+             "Count the objects of a class, or the objects that have a property")
         .def("write", &LibCIMppBenchmark::write,
              py::arg("output_path"),
              "Write the CIM data to RDF/XML files separated by profiles. Returns written files as mapping of profile to file");

@@ -1,0 +1,8 @@
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cim="http://iec.ch/TC57/CIM100#">
+  <cim:ACLineSegment rdf:ID="_1"><cim:ACLineSegment.r>1</cim:ACLineSegment.r></cim:ACLineSegment>
+  <cim:SynchronousMachine rdf:ID="_2">
+    <cim:SynchronousMachine.type rdf:resource="http://iec.ch/TC57/CIM100#SynchronousMachineKind.generator"/>
+  </cim:SynchronousMachine>
+  <cim:EnergyConsumer rdf:ID="_3"/>
+  <cim:Substation rdf:ID="_4"/>
+</rdf:RDF>

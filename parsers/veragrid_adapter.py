@@ -4,15 +4,20 @@ VeraGrid is a Python library for power systems analysis and grid modeling.
 Repository: https://github.com/SanPen/GridCal
 """
 
+import VeraGridEngine as vg
+from VeraGridEngine.IO.cim.cgmes.cgmes_export import CimExporter
+
+from datasets import dataset_files
 from parser_adapter import ParserAdapter
-from datasets import DATASETS
+
+LOAD_CLASSES = ("ConformLoad", "NonConformLoad", "EnergyConsumer")
 
 
 class VeragridAdapter(ParserAdapter):
     """Adapter for VeraGrid library using low-level CGMES API."""
 
     def __init__(self):
-        self.cgmes_circuit = None
+        self.circuit = None
 
     @classmethod
     def get_version(cls) -> str:
@@ -38,87 +43,54 @@ class VeragridAdapter(ParserAdapter):
         return ["parser", "serializer", "query", "powerflow-tool", "python"]
 
     def load(self, dataset_key: str):
-        """Load using VeraGrid's low-level CGMES API."""
-        import VeraGridEngine as vg
-
-        dataset = DATASETS[dataset_key]
-
-        # Collect file paths (handles both ZIP and multiple XML files)
-        files = [v for k, v in dataset.items() if k != "_metadata"]
-        if "ZIP" in dataset:
-            files = [dataset["ZIP"]]
-
-        # Parse using low-level CGMES API
-        logger = vg.Logger()
+        """Load all files with VeraGrid's low-level CGMES API."""
         data_parser = vg.CgmesDataParser()
-        data_parser.load_files(files=files)
-
-        self.cgmes_circuit = vg.CgmesCircuit(
+        data_parser.load_files(files=[str(path) for path in dataset_files(dataset_key)])
+        self.circuit = vg.CgmesCircuit(
             cgmes_version=data_parser.cgmes_version,
             cgmes_map_areas_like_raw=False,
-            logger=logger
+            logger=vg.Logger(),
         )
-        self.cgmes_circuit.parse_files(data_parser=data_parser)
-
+        self.circuit.parse_files(data_parser=data_parser)
         return self
 
-    def get_load_metrics(self, loaded_obj, memory_mb):
-        """Extract metrics from VeraGrid CGMES circuit."""
-        cgmes_circuit = loaded_obj.cgmes_circuit
-        assets = cgmes_circuit.cgmes_assets
+    def _objects(self, *class_names):
+        """
+        Objects of the classes; those of the boundary file are in a set of their own.
 
-        return {
-            "memory_mb": f"{memory_mb:.1f}",
-            "lines": self.get_lines_count(loaded_obj),
-            "generators": self.get_generators_count(loaded_obj),
-            "loads": self.get_loads_count(loaded_obj),
-            "substations": self.get_substations_count(loaded_obj),
-            "cgmes_version": cgmes_circuit.cgmes_version,
-        }
+        Not cgmes_assets.<class>_list: for CGMES 2.4.15 the EnergyConsumer list
+        stays empty, because another VeraGrid profile has a class of that name.
+        """
+        return [item for name in class_names
+                for part in (self.circuit.elements_by_type, self.circuit.elements_by_type_boundary)
+                for item in part.get(name, [])]
+
+    def count_loaded(self, loaded_obj, name):
+        class_name, _, attribute = name.partition(".")
+        objects = loaded_obj._objects(*(LOAD_CLASSES if class_name == "EnergyConsumer" else (class_name,)))
+        if attribute:
+            objects = [item for item in objects if getattr(item, attribute) is not None]
+        return len({item.rdfid for item in objects})
 
     def get_lines_count(self, loaded_obj):
-        """Count ACLineSegments."""
-        return len(loaded_obj.cgmes_circuit.cgmes_assets.ACLineSegment_list)
+        return len(loaded_obj._objects("ACLineSegment"))
 
     def get_generators_count(self, loaded_obj):
-        """Count SynchronousMachines."""
-        return len(loaded_obj.cgmes_circuit.cgmes_assets.SynchronousMachine_list)
+        return len(loaded_obj._objects("SynchronousMachine"))
 
     def get_loads_count(self, loaded_obj):
-        """Count all load types (ConformLoad + NonConformLoad + EnergyConsumer)."""
-        assets = loaded_obj.cgmes_circuit.cgmes_assets
-        return (
-            len(assets.ConformLoad_list) +
-            len(assets.NonConformLoad_list) +
-            len(assets.EnergyConsumer_list)
-        )
+        return len(loaded_obj._objects(*LOAD_CLASSES))
 
     def get_substations_count(self, loaded_obj):
-        """Count Substations."""
-        return len(loaded_obj.cgmes_circuit.cgmes_assets.Substation_list)
+        return len(loaded_obj._objects("Substation"))
 
     def export(self, loaded_obj, output_path):
-        """Export VeraGrid circuit to CGMES ZIP format using CimExporter."""
-        from VeraGridEngine.IO.cim.cgmes.cgmes_export import CimExporter
-        import VeraGridEngine as vg
-
-        # Get the cgmes_circuit from loaded object
-        cgmes_circuit = loaded_obj.cgmes_circuit
-
-        # Define profiles to export (exclude OP/SC for v2.4.15)
-        profiles_to_export = [
-            vg.CgmesProfileType.EQ,
-            vg.CgmesProfileType.SSH,
-            vg.CgmesProfileType.TP,
-            vg.CgmesProfileType.SV,
-        ]
-
-        # Create exporter and export to file
+        """Export the circuit as a CGMES ZIP."""
         exporter = CimExporter(
-            cgmes_circuit=cgmes_circuit,
-            profiles_to_export=profiles_to_export,
-            one_file_per_profile=False
+            cgmes_circuit=loaded_obj.circuit,
+            profiles_to_export=[vg.CgmesProfileType.EQ, vg.CgmesProfileType.SSH,
+                                vg.CgmesProfileType.TP, vg.CgmesProfileType.SV],
+            one_file_per_profile=False,
         )
         exporter.export(str(output_path))
-
         return output_path

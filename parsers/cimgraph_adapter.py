@@ -6,26 +6,22 @@ Repository: https://github.com/PNNL-CIM-Tools/CIM-Graph
 Documentation: https://github.com/PNNL-CIM-Tools/CIM-Documentation
 """
 import os
-import tempfile
-import zipfile
-from pathlib import Path
 
 from cimgraph.databases import XMLFile
 from cimgraph.models import NodeBreakerModel
 from cimgraph.utils import write_xml
-from parser_adapter import ParserAdapter
-from datasets import DATASETS
 
-# The CGMES profile parts to merge, and the CIM namespace, per CGMES version
+from datasets import DATASETS, cim_namespace, dataset_files
+from parser_adapter import ParserAdapter
+
+# The CGMES profile parts to merge, per CGMES version
 PROFILES = {
     "3.0": ("cimprofiles.cim17.cgmes_3_0_0",
             ["core_equipment", "equipment_boundary", "operation", "short_circuit",
-             "steady_state_hypothesis", "state_variables", "topology"],
-            "http://iec.ch/TC57/CIM100#"),
+             "steady_state_hypothesis", "state_variables", "topology"]),
     "2.4.15": ("cimprofiles.cim16.cgmes_2_4_0",
                ["core_equipment", "operation", "short_circuit",
-                "steady_state_hypothesis", "state_variables", "topology"],
-               "http://iec.ch/TC57/2013/CIM-schema-cim16#"),
+                "steady_state_hypothesis", "state_variables", "topology"]),
 }
 
 
@@ -59,40 +55,30 @@ class CIMGraphAdapter(ParserAdapter):
 
     def load(self, dataset_key: str):
         """Load all dataset files into one graph."""
-        dataset = DATASETS[dataset_key]
-        package, parts, namespace = PROFILES[dataset["_metadata"]["cgmes_version"]]
+        package, parts = PROFILES[DATASETS[dataset_key]["_metadata"]["cgmes_version"]]
         os.environ["CIMG_CIM_PROFILE"] = ",".join(f"{package}.{part}" for part in parts)
-        os.environ["CIMG_NAMESPACE"] = namespace
+        os.environ["CIMG_NAMESPACE"] = cim_namespace(dataset_key)
         os.environ["CIMG_IEC61970_552"] = "CGMES"
 
-        files = [v for k, v in dataset.items() if k != "_metadata"]
-        temp_dir = None
-        if "ZIP" in dataset:
-            temp_dir = tempfile.TemporaryDirectory()
-            zipfile.ZipFile(dataset["ZIP"]).extractall(temp_dir.name)
-            files = Path(temp_dir.name).rglob("*.xml")
-
-        connection = XMLFile(filename=[str(f) for f in files])
+        connection = XMLFile(filename=[str(path) for path in dataset_files(dataset_key)])
         self.network = NodeBreakerModel(connection=connection, container=None)
         self.cim = connection.cim
-
-        if temp_dir:
-            temp_dir.cleanup()
-
         return self
+
+    def count_loaded(self, loaded_obj, name):
+        class_name, _, attribute = name.partition(".")
+        base = getattr(loaded_obj.cim, class_name)
+        objects = [item for cim_class, items in loaded_obj.network.graph.items()
+                   if issubclass(cim_class, base) for item in items.values()]
+        if not attribute:
+            return len(objects)
+        return sum(getattr(item, attribute) is not None for item in objects)
 
     def _count_type(self, *class_names) -> int:
         return sum(len(self.network.graph.get(getattr(self.cim, name), {})) for name in class_names)
 
-    def get_load_metrics(self, loaded_obj, memory_mb):
-        return {
-            "memory_mb": f"{memory_mb:.1f}",
-            "objects": sum(len(objects) for objects in loaded_obj.network.graph.values()),
-            "lines": loaded_obj.get_lines_count(loaded_obj),
-            "generators": loaded_obj.get_generators_count(loaded_obj),
-            "loads": loaded_obj.get_loads_count(loaded_obj),
-            "substations": loaded_obj.get_substations_count(loaded_obj),
-        }
+    def get_load_metrics(self, loaded_obj):
+        return {"objects": sum(len(items) for items in loaded_obj.network.graph.values())}
 
     def get_lines_count(self, loaded_obj):
         return loaded_obj._count_type("ACLineSegment")

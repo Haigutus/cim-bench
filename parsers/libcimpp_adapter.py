@@ -1,11 +1,14 @@
-from parser_adapter import ParserAdapter
-from datasets import DATASETS
-from pathlib import Path
-import tempfile
-import zipfile
+"""libcimpp parser adapter for benchmarking.
 
-# Import C++ module
-import _libcimpp_benchmark
+libcimpp is a C++ library with typed CIM classes. The benchmark calls it
+through a small pybind11 module (parsers/libcimpp_wrapper).
+Repository: https://github.com/sogno-platform/libcimpp
+"""
+
+import _libcimpp_benchmark  # the C++ wrapper
+
+from datasets import dataset_files
+from parser_adapter import ParserAdapter
 
 
 class LibCIMppAdapter(ParserAdapter):
@@ -29,62 +32,27 @@ class LibCIMppAdapter(ParserAdapter):
         return ["parser", "serializer", "query", "typed-model", "c++"]
 
     def load(self, dataset_key: str):
-        """Load CIM dataset."""
-        dataset = DATASETS[dataset_key]
-
-        # Collect file paths
-        files = [Path(v) for k, v in dataset.items() if "_metadata" not in k.lower()]
-
-        # Handle ZIP extraction
-        temp_dir = None
-        if "ZIP" in dataset:
-            temp_dir = tempfile.TemporaryDirectory()
-            zipfile.ZipFile(dataset["ZIP"]).extractall(temp_dir.name)
-            files = list(Path(temp_dir.name).rglob("*.xml"))
-
-        # Load via C++ wrapper
+        """Load all files into one CIMModel."""
         self.benchmark = _libcimpp_benchmark.LibCIMppBenchmark()
-        file_paths = [str(f) for f in files]
-        success = self.benchmark.load(file_paths)
-
-        if not success:
-            raise RuntimeError("Failed to load CIM files")
-
-        # Cleanup
-        if temp_dir:
-            temp_dir.cleanup()
-
+        self.benchmark.load([str(path) for path in dataset_files(dataset_key)])
         return self
 
-    def get_load_metrics(self, loaded_obj, memory_mb):
-        return {
-            "memory_mb": f"{memory_mb:.1f}",
-            "lines": self.get_lines_count(loaded_obj),
-            "generators": self.get_generators_count(loaded_obj),
-            "loads": self.get_loads_count(loaded_obj),
-            "substations": self.get_substations_count(loaded_obj),
-        }
+    def count_loaded(self, loaded_obj, name):
+        return loaded_obj.benchmark.count(name)
 
     def get_lines_count(self, loaded_obj):
-        return loaded_obj.benchmark.count_acline_segments()
+        return loaded_obj.benchmark.count("ACLineSegment")
 
     def get_generators_count(self, loaded_obj):
-        return loaded_obj.benchmark.count_synchronous_machines()
+        return loaded_obj.benchmark.count("SynchronousMachine")
 
     def get_loads_count(self, loaded_obj):
-        return loaded_obj.benchmark.count_loads()
+        return loaded_obj.benchmark.count("EnergyConsumer")
 
     def get_substations_count(self, loaded_obj):
-        return loaded_obj.benchmark.count_substations()
+        return loaded_obj.benchmark.count("Substation")
 
     def export(self, loaded_obj, output_path):
-        """Export the loaded CIM dataset to RDF/XML files."""
-        if not loaded_obj.benchmark:
-            raise ValueError("No data loaded")
-
-        # Ensure output path is a Path object
-        output_path = Path(output_path)
-
-        # Write the CIM data to RDF/XML files separated by profiles
+        """Export one RDF/XML file per profile."""
         loaded_obj.benchmark.write(str(output_path.with_suffix("")))
         return output_path

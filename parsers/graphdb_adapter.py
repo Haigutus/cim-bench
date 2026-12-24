@@ -3,8 +3,7 @@
 GraphDB is an enterprise RDF database. This adapter embeds it in-process via
 the graphdb-runtime library and the RDF4J API (no server). GraphDB 10.8.x is
 the last series whose runtime jar bundles a free GRAPHDB_LITE license
-(licensed for 1 CPU core); 11.x refuses all operations without a purchased
-license, even in the official server image. Ruleset "empty" disables
+(licensed for 1 CPU core); 11.x needs a license file, also for the free edition. Ruleset "empty" disables
 inference so load times measure parsing+indexing only.
 Documentation: https://graphdb.ontotext.com/documentation/
 
@@ -19,13 +18,13 @@ load times include writing its storage folder to disk.
 import glob
 import re
 import tempfile
-import zipfile
 from pathlib import Path
+
 import jpype
 import jpype.imports
-from jpype.types import *
-from parser_adapter import ParserAdapter
-from datasets import DATASETS
+
+from datasets import BASE_IRI, cim_namespace, dataset_files
+from sparql_adapter import SparqlAdapter
 
 REPO_ID = "cim-bench"
 
@@ -47,7 +46,7 @@ REPO_CONFIG_TTL = """
 """
 
 
-class GraphDBAdapter(ParserAdapter):
+class GraphDBAdapter(SparqlAdapter):
     """Adapter for embedded Ontotext GraphDB using JPype bridge."""
 
     _jvm_started = False
@@ -56,7 +55,6 @@ class GraphDBAdapter(ParserAdapter):
         self.manager = None
         self.connection = None
         self.work_dir = None
-        self.cim_namespace = None
 
         # Start JVM if not already started
         if not GraphDBAdapter._jvm_started:
@@ -102,7 +100,6 @@ class GraphDBAdapter(ParserAdapter):
         from org.eclipse.rdf4j.model.util import Models
         from java.io import File, StringReader
 
-        self._teardown()
         self.work_dir = tempfile.TemporaryDirectory()
 
         self.manager = LocalRepositoryManager(File(self.work_dir.name))
@@ -115,93 +112,27 @@ class GraphDBAdapter(ParserAdapter):
 
         self.connection = self.manager.getRepository(REPO_ID).getConnection()
 
-    def _teardown(self):
-        """Close connection/manager and remove the storage directory."""
-        if self.connection:
-            self.connection.close()
-            self.connection = None
-        if self.manager:
-            self.manager.shutDown()
-            self.manager = None
-        if self.work_dir:
-            self.work_dir.cleanup()
-            self.work_dir = None
-
     def cleanup(self):
-        """Called automatically by the benchmark template after tests."""
-        self._teardown()
+        """Close the repository and remove its storage directory."""
+        if self.manager:
+            self.connection.close()
+            self.manager.shutDown()
+            self.work_dir.cleanup()
+            self.manager = None
 
     def load(self, dataset_key: str):
         """Load all dataset files into a fresh embedded GraphDB repository."""
-        from org.eclipse.rdf4j.rio import RDFFormat
         from java.io import File
+        from org.eclipse.rdf4j.rio import RDFFormat
 
-        dataset = DATASETS[dataset_key]
+        self.cim_namespace = cim_namespace(dataset_key)
         self._create_repository()
-
-        files = (v for k, v in dataset.items() if "_metadata" not in k.lower())
-
-        if "ZIP" in dataset:
-            temp_dir = tempfile.TemporaryDirectory()
-            tmp = temp_dir.name
-            zipfile.ZipFile(dataset["ZIP"]).extractall(tmp)
-            files = Path(tmp).rglob("*.xml")
-
-        for f in files:
-            self.connection.add(File(str(f)), "urn:cim", RDFFormat.RDFXML)
-
-        if "ZIP" in dataset:
-            temp_dir.cleanup()
-
-        self._detect_namespace()
-
+        for path in dataset_files(dataset_key):
+            self.connection.add(File(str(path)), BASE_IRI, RDFFormat.RDFXML)
         return self
 
-    def _detect_namespace(self):
-        """Detect the CIM namespace used in the loaded RDF dataset."""
-        namespaces = [
-            "http://iec.ch/TC57/CIM100#",  # CGMES 3.0
-            "http://iec.ch/TC57/2013/CIM-schema-cim16#",  # CGMES 2.4.15
-        ]
-
-        for ns in namespaces:
-            query = self.connection.prepareBooleanQuery(
-                f"ASK {{ ?s a <{ns}ACLineSegment> }}")
-            if query.evaluate():
-                self.cim_namespace = ns
-                return
-
-        self.cim_namespace = "http://iec.ch/TC57/CIM100#"
-
-    def _query_count(self, query_string: str) -> int:
-        """Run a SPARQL COUNT query and return the integer result."""
-        result = self.connection.prepareTupleQuery(query_string).evaluate()
-        count = int(str(result.next().getValue("count").stringValue()))
-        result.close()
-        return count
-
-    def _count_instances(self, class_name: str) -> int:
-        return self._query_count(f'''
-        SELECT (COUNT(DISTINCT ?s) as ?count)
-        WHERE {{ ?s a <{self.cim_namespace}{class_name}> . }}
-        ''')
-
-    def get_load_metrics(self, loaded_obj, memory_mb):
-        return {
-            "memory_mb": f"{memory_mb:.1f}",
-            "triples": loaded_obj._query_count(
-                "SELECT (COUNT(*) as ?count) WHERE { ?s ?p ?o . }"),
-            "lines": loaded_obj.get_lines_count(loaded_obj),
-            "generators": loaded_obj.get_generators_count(loaded_obj),
-            "loads": loaded_obj.get_loads_count(loaded_obj),
-            "substations": loaded_obj.get_substations_count(loaded_obj),
-        }
-
-    def get_lines_count(self, loaded_obj):
-        """Get all lines via PowSyBl's acLineSegments query (full row retrieval)."""
-        from powsybl_queries import acline_segments_query
-        query = acline_segments_query(loaded_obj.cim_namespace)
-        result = loaded_obj.connection.prepareTupleQuery(query).evaluate()
+    def count_rows(self, query):
+        result = self.connection.prepareTupleQuery(query).evaluate()
         count = 0
         while result.hasNext():
             result.next()
@@ -209,16 +140,8 @@ class GraphDBAdapter(ParserAdapter):
         result.close()
         return count
 
-    def get_generators_count(self, loaded_obj):
-        return loaded_obj._count_instances("SynchronousMachine")
-
-    def get_loads_count(self, loaded_obj):
-        return (loaded_obj._count_instances("ConformLoad")
-                + loaded_obj._count_instances("NonConformLoad")
-                + loaded_obj._count_instances("EnergyConsumer"))
-
-    def get_substations_count(self, loaded_obj):
-        return loaded_obj._count_instances("Substation")
+    def get_load_metrics(self, loaded_obj):
+        return {"triples": int(loaded_obj.connection.size())}
 
     def export(self, loaded_obj, output_path):
         """Export the repository to RDF/XML via RDF4J RIO."""
@@ -228,4 +151,4 @@ class GraphDBAdapter(ParserAdapter):
         out = FileOutputStream(str(output_path))
         loaded_obj.connection.export(Rio.createWriter(RDFFormat.RDFXML, out))
         out.close()
-        return Path(output_path)
+        return output_path

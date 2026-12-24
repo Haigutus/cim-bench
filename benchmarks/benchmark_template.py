@@ -1,5 +1,5 @@
 """
-Simple benchmark template generator.
+Creates the benchmark tests of one tool on one dataset.
 
 Usage in benchmark file:
     from triplets_adapter import TripletsAdapter
@@ -11,30 +11,94 @@ Usage in benchmark file:
         parser_name="triplets",
         dataset_name="svedala"
     )
+
+Tests: load, four queries, and export if the tool has one. A test whose result
+does not match the dataset fails and leaves no timing in the JSON. If the load
+is not complete, all tests of the tool fail.
 """
 
-import psutil
-import pytest
+import gc
+import inspect
+import json
+import math
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
+from time import perf_counter
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "parsers"))
 
-from datasets import DATASETS, get_size_mb
-from parser_adapter import IncompleteLoadError, QueryUnsupported
+from cim_xml import count_objects
+from datasets import DATASETS, dataset_files
+from parser_adapter import IncompleteLoadError, ParserAdapter, QueryUnsupported
+
+# query -> (adapter method, name in the dataset's "expected" values)
+QUERIES = {
+    "line": ("get_lines_count", "ACLineSegment.r"),
+    "generator": ("get_generators_count", "SynchronousMachine"),
+    "load": ("get_loads_count", "EnergyConsumer.p"),
+    "substation": ("get_substations_count", "Substation"),
+}
+
+# A round slower than this is measured once: five rounds of a query that takes
+# minutes add hours, and the difference between tools is far above the noise.
+SLOW_ROUND_SECONDS = 60
 
 
-def get_memory_mb():
-    """Get current memory usage in MB."""
-    return psutil.Process().memory_info().rss / 1024 / 1024
+def find_mismatches(counts, expected, not_comparable):
+    """
+    Compare what a tool holds with the ground truth.
+
+    Returns:
+        dict: name -> "found, expected", for every name that is wrong
+    """
+    wrong = {}
+    for name, count in counts.items():
+        # None: the tool's model has no counterpart, which it must declare
+        ok = count != 0 if name in not_comparable else count == expected[name]
+        if not ok:
+            wrong[name] = f"found {count}, expected {expected[name]}"
+    return wrong
+
+
+def measure(benchmark, config, function, setup=None):
+    """Run function once as warm-up, then time it. Returns the last result."""
+    if setup:
+        setup()
+    start = perf_counter()
+    function()
+    seconds = perf_counter() - start
+
+    if seconds > SLOW_ROUND_SECONDS:
+        return benchmark.pedantic(function, setup=setup, rounds=1)
+    if not setup:
+        return benchmark(function)
+    rounds = max(config.getoption("benchmark_min_rounds"),
+                 math.ceil(float(config.getoption("benchmark_max_time")) / seconds))
+    return benchmark.pedantic(function, setup=setup, rounds=rounds)
+
+
+def measure_memory(tool, dataset_key):
+    """Memory of one load in a process of its own (see load_memory.py)."""
+    script = Path(__file__).parent / "load_memory.py"
+    output = subprocess.run(
+        [sys.executable, str(script), tool.__module__, tool.__name__, dataset_key],
+        check=True, stdout=subprocess.PIPE, text=True).stdout
+    return json.loads(output.splitlines()[-1])
+
+
+def fail(benchmark, message):
+    """Fail the test and keep its timing out of the results."""
+    benchmark.has_error = True
+    pytest.fail(message)
 
 
 def create_benchmarks(adapter, dataset_key, parser_name, dataset_name):
     """
-    Create all benchmark fixtures and tests for a parser+dataset.
-
-    Call this from your benchmark file and it will inject all tests
-    into the module's namespace.
+    Create all tests for one tool and dataset in the caller's module.
 
     Args:
         adapter: ParserAdapter instance
@@ -42,182 +106,125 @@ def create_benchmarks(adapter, dataset_key, parser_name, dataset_name):
         parser_name: Short name for parser (e.g., "triplets")
         dataset_name: Short name for dataset (e.g., "svedala")
     """
+    module = inspect.currentframe().f_back.f_globals
+    tool = type(adapter)
+    metadata = DATASETS[dataset_key]["_metadata"]
+    expected = metadata["expected"]
+    labels = {
+        "library": parser_name,
+        "dataset": dataset_name,
+        "display_name": tool.get_display_name(),
+        "color": tool.get_color(),
+    }
 
-    # Get caller's globals to inject tests
-    import inspect
-    caller_globals = inspect.currentframe().f_back.f_globals
+    def check_load(loaded):
+        """Returns: (counts, mismatches) of a loaded object."""
+        counts = {name: loaded.count_loaded(loaded, name) for name in expected}
+        return counts, find_mismatches(counts, expected, tool.NOT_COMPARABLE)
 
-    # Memory baseline fixture
-    @pytest.fixture(scope="module")
-    def memory_baseline():
-        return get_memory_mb()
+    def test_load(benchmark, request):
+        """Time loading every file of the dataset, then check that it is all there."""
+        dataset_files(dataset_key)  # unpack before the clock starts
+        current = {}
 
-    # Loaded object fixture
+        def new_adapter():
+            """Free the previous load, so that its release is not timed."""
+            if "adapter" in current:
+                current.pop("adapter").cleanup()
+                current.clear()
+            gc.collect()
+            current["adapter"] = tool()
+
+        def load():
+            current["loaded"] = current["adapter"].load(dataset_key)
+
+        try:
+            measure(benchmark, request.config, load, setup=new_adapter)
+        except IncompleteLoadError as e:
+            pytest.skip(f"tool cannot load all profiles: {e}")
+
+        loaded = current["loaded"]
+        counts, wrong = check_load(loaded)
+        if wrong:
+            fail(benchmark, f"{parser_name} did not load all of {dataset_name}: {wrong}")
+
+        dependencies = tool.get_dependencies()
+        benchmark.extra_info.update(
+            labels,
+            tags=tool.get_tags(),
+            library_version=tool.get_version(),
+            library_dependencies=dependencies,
+            dataset_size_mb=metadata["size_mb"],
+            cgmes_version=metadata["cgmes_version"],
+            loaded_counts=counts,
+            not_comparable=tool.NOT_COMPARABLE,
+            **{f"{query}s": counts[name] for query, (_, name) in QUERIES.items()},
+            **loaded.get_load_metrics(loaded),
+        )
+        if "java" in dependencies:
+            benchmark.extra_info["java_version"] = dependencies["java"]
+
+        del loaded
+        new_adapter()  # free this load before another process loads the same
+        try:
+            benchmark.extra_info.update(measure_memory(tool, dataset_key))
+        except subprocess.CalledProcessError as e:
+            fail(benchmark, f"{parser_name} failed in the memory measurement: {e}")
+
     @pytest.fixture(scope="module")
     def loaded_object():
         try:
-            obj = adapter.load(dataset_key)
+            loaded = tool().load(dataset_key)
         except IncompleteLoadError as e:
             pytest.skip(f"tool cannot load all profiles: {e}")
-        yield obj
-        # Cleanup if adapter has cleanup method
-        if hasattr(adapter, 'cleanup'):
-            adapter.cleanup()
+        if wrong := check_load(loaded)[1]:
+            pytest.fail(f"{parser_name} did not load all of {dataset_name}: {wrong}")
+        yield loaded
+        loaded.cleanup()
 
-    # Load test
-    def test_load(benchmark, memory_baseline):
-        """Benchmark loading dataset."""
-        try:
-            loaded_obj = benchmark(adapter.load, dataset_key)
-        except IncompleteLoadError as e:
-            pytest.skip(f"tool cannot load all profiles: {e}")
+    def make_query_test(query, method, name):
+        def test_query(benchmark, request, loaded_object):
+            """Time one query, then check the number of rows."""
+            run = getattr(loaded_object, method)
+            try:
+                count = measure(benchmark, request.config, lambda: run(loaded_object))
+            except QueryUnsupported as e:
+                pytest.skip(f"query not feasible for this tool/dataset: {e}")
+            if wrong := find_mismatches({name: count}, expected, tool.NOT_COMPARABLE):
+                fail(benchmark, f"{parser_name} {method}: {wrong}")
+            benchmark.extra_info.update(
+                labels, query_type=f"get_{query}s", **{f"{query}_count": count})
+        return test_query
 
-        memory_delta = get_memory_mb() - memory_baseline
-        metrics = adapter.get_load_metrics(loaded_obj, memory_delta)
+    def test_export(benchmark, request, loaded_object):
+        """Time the export, then count what the written files contain."""
+        with tempfile.TemporaryDirectory(prefix="cim-bench-export-") as directory:
+            output = Path(directory) / "export_output.xml"
+            measure(benchmark, request.config, lambda: loaded_object.export(loaded_object, output))
 
-        # Add dataset metadata
-        dataset = DATASETS[dataset_key]
-        metadata = dataset["_metadata"]
-        metrics["dataset_size_mb"] = metadata["size_mb"]
-        metrics["cgmes_version"] = metadata["cgmes_version"]
+            files = [path for path in Path(directory).rglob("*") if path.is_file()]
+            # Properties only: RDF writers do not all write the class as the tag
+            wanted = {name: count for name, count in expected.items() if "." in name}
+            counts = count_objects(files, [*wanted, metadata["cim_namespace"]])
+            wanted["enumeration values"] = metadata["enumeration_values"]
+            counts["enumeration values"] = counts.pop(metadata["cim_namespace"])
+            if not any(counts.values()):
+                fail(benchmark, f"{parser_name} exported no data: {files}")
+            benchmark.extra_info.update(
+                labels,
+                operation="export",
+                exported_counts=counts,
+                export_differences={name: f"{count} of {wanted[name]}"
+                                    for name, count in counts.items() if count != wanted[name]},
+                exported_mb=round(sum(path.stat().st_size for path in files) / 1e6, 1),
+            )
 
-        # Add library and dataset metadata
-        metrics["library"] = parser_name
-        metrics["library_version"] = adapter.__class__.get_version()
-        metrics["library_dependencies"] = adapter.__class__.get_dependencies()
-
-        # Add Java version if available (separate top-level key)
-        deps = adapter.__class__.get_dependencies()
-        if "java" in deps:
-            metrics["java_version"] = deps["java"]
-
-        metrics["dataset"] = dataset_name
-        metrics["display_name"] = adapter.__class__.get_display_name()
-        metrics["color"] = adapter.__class__.get_color()
-        metrics["tags"] = adapter.__class__.get_tags()
-
-        for key, value in metrics.items():
-            benchmark.extra_info[key] = value
-
-        # Cleanup if needed
-        if hasattr(adapter, 'cleanup'):
-            adapter.cleanup()
-
-        assert loaded_obj is not None
-
-    # Query tests
-    def test_get_lines(benchmark, loaded_object):
-        """Benchmark querying lines."""
-        try:
-            count = benchmark(adapter.get_lines_count, loaded_object)
-        except QueryUnsupported as e:
-            pytest.skip(f"query not feasible for this tool/dataset: {e}")
-        benchmark.extra_info["line_count"] = count
-        benchmark.extra_info["query_type"] = "get_lines"
-        benchmark.extra_info["library"] = parser_name
-        benchmark.extra_info["dataset"] = dataset_name
-        benchmark.extra_info["display_name"] = adapter.__class__.get_display_name()
-        benchmark.extra_info["color"] = adapter.__class__.get_color()
-        assert count > 0
-
-    def test_get_generators(benchmark, loaded_object):
-        """Benchmark querying generators."""
-        try:
-            count = benchmark(adapter.get_generators_count, loaded_object)
-        except QueryUnsupported as e:
-            pytest.skip(f"query not feasible for this tool/dataset: {e}")
-        benchmark.extra_info["generator_count"] = count
-        benchmark.extra_info["query_type"] = "get_generators"
-        benchmark.extra_info["library"] = parser_name
-        benchmark.extra_info["dataset"] = dataset_name
-        benchmark.extra_info["display_name"] = adapter.__class__.get_display_name()
-        benchmark.extra_info["color"] = adapter.__class__.get_color()
-        assert count > 0
-
-    def test_get_loads(benchmark, loaded_object):
-        """Benchmark querying loads."""
-        try:
-            count = benchmark(adapter.get_loads_count, loaded_object)
-        except QueryUnsupported as e:
-            pytest.skip(f"query not feasible for this tool/dataset: {e}")
-        benchmark.extra_info["load_count"] = count
-        benchmark.extra_info["query_type"] = "get_loads"
-        benchmark.extra_info["library"] = parser_name
-        benchmark.extra_info["dataset"] = dataset_name
-        benchmark.extra_info["display_name"] = adapter.__class__.get_display_name()
-        benchmark.extra_info["color"] = adapter.__class__.get_color()
-        # RealGrid has 0 loads, so allow >= 0
-        assert count >= 0
-
-    def test_get_substations(benchmark, loaded_object):
-        """Benchmark querying substations."""
-        try:
-            count = benchmark(adapter.get_substations_count, loaded_object)
-        except QueryUnsupported as e:
-            pytest.skip(f"query not feasible for this tool/dataset: {e}")
-        benchmark.extra_info["substation_count"] = count
-        benchmark.extra_info["query_type"] = "get_substations"
-        benchmark.extra_info["library"] = parser_name
-        benchmark.extra_info["dataset"] = dataset_name
-        benchmark.extra_info["display_name"] = adapter.__class__.get_display_name()
-        benchmark.extra_info["color"] = adapter.__class__.get_color()
-        assert count > 0
-
-    # Export test (only if adapter supports it)
-    def _has_export():
-        try:
-            adapter.export(None, None)
-        except NotImplementedError:
-            return False
-        except Exception:
-            return True
-        return True
-
-    has_export = _has_export()
-
-    if has_export:
-        REPO_ROOT = Path(__file__).parent.parent
-
-        @pytest.fixture
-        def export_output():
-            """Create output directory for exports."""
-            output_dir = REPO_ROOT / "temp" / "export" / parser_name
-            output_dir.mkdir(parents=True, exist_ok=True)
-            yield output_dir / "export_output.xml"
-
-        def test_export(benchmark, loaded_object, export_output):
-            """Benchmark exporting dataset."""
-            result_path = benchmark(adapter.export, loaded_object, export_output)
-
-            benchmark.extra_info["library"] = parser_name
-            benchmark.extra_info["dataset"] = dataset_name
-            benchmark.extra_info["operation"] = "export"
-            benchmark.extra_info["display_name"] = adapter.__class__.get_display_name()
-            benchmark.extra_info["color"] = adapter.__class__.get_color()
-
-            # Verify export produced output
-            output_dir = export_output.parent
-            exported_files = list(output_dir.iterdir())
-            assert len(exported_files) > 0
-            assert any(f.stat().st_size > 0 for f in exported_files if f.is_file())
-
-    # Set proper test names for pytest discovery
-    test_load.__name__ = f"test_{parser_name}_load_{dataset_name}"
-    test_get_lines.__name__ = f"test_{parser_name}_get_lines"
-    test_get_generators.__name__ = f"test_{parser_name}_get_generators"
-    test_get_loads.__name__ = f"test_{parser_name}_get_loads"
-    test_get_substations.__name__ = f"test_{parser_name}_get_substations"
-
-    # Inject into caller's module namespace
-    caller_globals['memory_baseline'] = memory_baseline
-    caller_globals['loaded_object'] = loaded_object
-    caller_globals[test_load.__name__] = test_load
-    caller_globals[test_get_lines.__name__] = test_get_lines
-    caller_globals[test_get_generators.__name__] = test_get_generators
-    caller_globals[test_get_loads.__name__] = test_get_loads
-    caller_globals[test_get_substations.__name__] = test_get_substations
-
-    if has_export:
-        test_export.__name__ = f"test_{parser_name}_export_{dataset_name}"
-        caller_globals['export_output'] = export_output
-        caller_globals[test_export.__name__] = test_export
+    module["loaded_object"] = loaded_object
+    tests = {f"test_{parser_name}_load_{dataset_name}": test_load}
+    for query, (method, name) in QUERIES.items():
+        tests[f"test_{parser_name}_get_{query}s"] = make_query_test(query, method, name)
+    if tool.export is not ParserAdapter.export:
+        tests[f"test_{parser_name}_export_{dataset_name}"] = test_export
+    for test_name, test in tests.items():
+        test.__name__ = test_name
+        module[test_name] = test

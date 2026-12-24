@@ -20,24 +20,17 @@ PYTHONNET_RUNTIME=coreclr (set by docker/tools/gmss.dockerfile).
 
 import json
 import os
-import tempfile
-import zipfile
 from pathlib import Path
 
-from parser_adapter import ParserAdapter, QueryUnsupported
-from datasets import DATASETS
-
-CIM_NAMESPACES = [
-    "http://iec.ch/TC57/CIM100#",  # CGMES 3.0
-    "http://iec.ch/TC57/2013/CIM-schema-cim16#",  # CGMES 2.4.15
-]
+from datasets import cim_namespace, dataset_files
+from parser_adapter import QueryUnsupported
+from sparql_adapter import SparqlAdapter
 
 # GMSS has no SPARQL engine of its own, so queries run through dotNetRDF's
-# in-memory Leviathan engine. It cannot finish the PowSyBl join queries on a
-# million-triple graph in reasonable time (rdflib needed ~447 s for the same
-# acLineSegments query; Leviathan is slower). Above this triple count the
-# query benchmarks are skipped - load is still measured.
-QUERY_TRIPLE_LIMIT = 500_000
+# in-memory Leviathan engine. It cannot finish the acLineSegments join on a
+# million-triple graph in reasonable time, so that query is skipped above this
+# size. The load and the single-pattern queries are still measured.
+JOIN_TRIPLE_LIMIT = 500_000
 
 _clr_initialized = False
 
@@ -69,13 +62,13 @@ def package_version(name):
     return next(package.split("/")[1] for package in packages if package.startswith(f"{name}/"))
 
 
-class GmssAdapter(ParserAdapter):
+class GmssAdapter(SparqlAdapter):
     """Adapter for GridLab GMSS CIM via pythonnet."""
 
     def __init__(self):
-        self.graphs = None  # list of (name, VDS.RDF IGraph)
-        self.cim_namespace = None
+        self.graph = None  # VDS.RDF graph with the triples of all files
         self._app = None
+        self._init_services()  # not part of the load, like the start of a JVM
 
     @classmethod
     def get_version(cls) -> str:
@@ -102,7 +95,6 @@ class GmssAdapter(ParserAdapter):
 
     def _init_services(self):
         """Bootstrap the ABP module and resolve the GMSS services."""
-        self.cleanup()  # dispose previous app (load() runs once per benchmark round)
         init_clr()
         from System import Action
         from Volo.Abp import AbpApplicationFactory, AbpApplicationCreationOptions
@@ -139,124 +131,40 @@ class GmssAdapter(ParserAdapter):
 
     def load(self, dataset_key: str):
         """Load all dataset files through the GMSS graph context."""
-        self._init_services()
+        self.cim_namespace = cim_namespace(dataset_key)
         from GridLab.Abp.Rdf import RdfFormat
         from System.Threading import CancellationToken
-
-        token = getattr(CancellationToken, "None")  # "None" is a Python keyword
-        dataset = DATASETS[dataset_key]
-
-        # Determine files to load
-        files = [Path(v) for k, v in dataset.items() if "_metadata" not in k.lower()]
-
-        # Extract ZIP if needed
-        temp_dir = None
-        if "ZIP" in dataset:
-            temp_dir = tempfile.TemporaryDirectory()
-            zipfile.ZipFile(dataset["ZIP"]).extractall(temp_dir.name)
-            files = list(Path(temp_dir.name).rglob("*.xml"))
-
-        # Load all files (same logic for ZIP and non-ZIP)
-        self.graphs = []
-        for f in files:
-            self._graph_context.LoadFromFileAsync(
-                str(f), RdfFormat.RdfXml, f.stem, token
-            ).GetAwaiter().GetResult()
-
-            graph = self._graph_context.GetGraphAsync(f.stem, token).GetAwaiter().GetResult()
-            self.graphs.append((f.stem, graph))
-
-        if temp_dir:
-            temp_dir.cleanup()
-
-        # SPARQL (Leviathan) over each loaded graph - the published GMSS
-        # packages have no typed equipment model, so queries are SPARQL like
-        # the other triplestore tools
-        from VDS.RDF.Parsing import SparqlQueryParser
+        from VDS.RDF import Graph
         from VDS.RDF.Query import LeviathanQueryProcessor
         from VDS.RDF.Query.Datasets import InMemoryDataset
 
-        self._sparql_parser = SparqlQueryParser()
-        self._processors = [LeviathanQueryProcessor(InMemoryDataset(g)) for _, g in self.graphs]
-
-        self._n_triples = sum(g.Triples.Count for _, g in self.graphs)
-        self._skip_queries = self._n_triples > QUERY_TRIPLE_LIMIT
-
-        self._detect_namespace()
+        token = getattr(CancellationToken, "None")  # "None" is a Python keyword
+        # GMSS keeps one graph per file. Merge them: dotNetRDF's view on several
+        # graphs repeats a triple that is in more than one of them (the class of
+        # a terminal is in EQ, SSH and TP), and joins would return extra rows.
+        self.graph = Graph()
+        for path in dataset_files(dataset_key):
+            self._graph_context.LoadFromFileAsync(
+                str(path), RdfFormat.RdfXml, path.stem, token
+            ).GetAwaiter().GetResult()
+            self.graph.Merge(
+                self._graph_context.GetGraphAsync(path.stem, token).GetAwaiter().GetResult())
+        self._processor = LeviathanQueryProcessor(InMemoryDataset(self.graph))
         return self
 
-    def _require_queries(self):
-        """Raise QueryUnsupported when Leviathan can't run queries at this scale."""
-        if self._skip_queries:
-            raise QueryUnsupported(
-                f"{self._n_triples} triples exceed the Leviathan query limit "
-                f"({QUERY_TRIPLE_LIMIT}); load measured, queries skipped")
+    def count_rows(self, query):
+        from VDS.RDF.Parsing import SparqlQueryParser
+        return self._processor.ProcessQuery(SparqlQueryParser().ParseFromString(query)).Results.Count
 
-    def _query_rows(self, query_text):
-        """Run a SPARQL query on every loaded graph, return total result rows."""
-        query = self._sparql_parser.ParseFromString(query_text)
-        return sum(p.ProcessQuery(query).Results.Count for p in self._processors)
-
-    def _detect_namespace(self):
-        """Detect the CIM namespace used in the loaded graphs."""
-        for ns in CIM_NAMESPACES:
-            if self._query_rows(f"SELECT ?s WHERE {{ ?s a <{ns}ACLineSegment> }} LIMIT 1"):
-                self.cim_namespace = ns
-                return
-        self.cim_namespace = CIM_NAMESPACES[0]
-
-    def _count_instances(self, class_name):
-        """SPARQL COUNT of a CIM class, summed across the per-profile graphs."""
-        query = self._sparql_parser.ParseFromString(f'''
-        SELECT (COUNT(DISTINCT ?s) as ?count)
-        WHERE {{ ?s a <{self.cim_namespace}{class_name}> . }}
-        ''')
-        total = 0
-        for p in self._processors:
-            results = p.ProcessQuery(query).Results
-            # pythonnet exposes the result as INode; str() gives "39^^xsd:integer".
-            # Graphs without a match return an unbound ?count (None) instead of 0.
-            node = results[0].Value("count") if results.Count else None
-            if node is not None:
-                total += int(str(node).split("^^")[0])
-        return total
-
-    def get_load_metrics(self, loaded_obj, memory_mb):
-        metrics = {
-            "memory_mb": f"{memory_mb:.1f}",
-            "triples": loaded_obj._n_triples,
-        }
-        # Element counts come from SPARQL; omit them where queries are skipped
-        if not loaded_obj._skip_queries:
-            metrics.update({
-                "lines": loaded_obj.get_lines_count(loaded_obj),
-                "generators": loaded_obj.get_generators_count(loaded_obj),
-                "loads": loaded_obj.get_loads_count(loaded_obj),
-                "substations": loaded_obj.get_substations_count(loaded_obj),
-            })
-        return metrics
+    def get_load_metrics(self, loaded_obj):
+        return {"triples": loaded_obj.graph.Triples.Count}
 
     def get_lines_count(self, loaded_obj):
-        """Get all lines via PowSyBl's acLineSegments query (full row retrieval)."""
-        from powsybl_queries import acline_segments_query
-        loaded_obj._require_queries()
-        return loaded_obj._query_rows(acline_segments_query(loaded_obj.cim_namespace))
-
-    def get_generators_count(self, loaded_obj):
-        loaded_obj._require_queries()
-        return loaded_obj._count_instances("SynchronousMachine")
-
-    def get_loads_count(self, loaded_obj):
-        loaded_obj._require_queries()
-        return (
-            loaded_obj._count_instances("ConformLoad")
-            + loaded_obj._count_instances("NonConformLoad")
-            + loaded_obj._count_instances("EnergyConsumer")
-        )
-
-    def get_substations_count(self, loaded_obj):
-        loaded_obj._require_queries()
-        return loaded_obj._count_instances("Substation")
+        triples = loaded_obj.graph.Triples.Count
+        if triples > JOIN_TRIPLE_LIMIT:
+            raise QueryUnsupported(
+                f"{triples} triples exceed the limit for join queries in Leviathan ({JOIN_TRIPLE_LIMIT})")
+        return super().get_lines_count(loaded_obj)
 
     def cleanup(self):
         """Dispose the ABP application between benchmark rounds."""
