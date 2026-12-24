@@ -12,8 +12,10 @@ x-common: &common
     - ../benchmarks:/benchmarks:ro,z
     - ../parsers:/benchmarks/parsers:ro,z
     - ../data:/benchmarks/data:ro,z
-    - ../results-docker:/output:z
+    - ${RESULTS_DIR:-../results-docker}:/output:z
     - ../temp:/benchmarks/temp:z
+  environment:
+    PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
   network_mode: none
 
 services:

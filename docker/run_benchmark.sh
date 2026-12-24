@@ -8,21 +8,21 @@ set -e
 #   --tools t1,t2     Run only the listed tools (compose service prefixes,
 #                     e.g. triplets,powsybl-cgmes)
 #   --skip-existing   Skip benchmarks whose JSON already exists in results-docker/
+#   --quick           One round per test, results in temp/quick (a check that
+#                     the tools work, the times are not usable)
 
 cd "$(dirname "$0")/.."
 
 # Older versions ignore the profiles that keep the CLI-only tools out
 podman-compose --help | grep -q -- --profile || { echo "podman-compose 1.1 or newer is required"; exit 1; }
 
-RESULTS_DIR="results-docker"
-QUICK_MODE=false
 SKIP_EXISTING=false
 TOOLS=""
 FAILED_SERVICES=()
 
 while [ $# -gt 0 ]; do
     case "$1" in
-        --quick) QUICK_MODE=true ;;
+        --quick) source docker/quick_mode.sh ;;
         --skip-existing) SKIP_EXISTING=true ;;
         --tools) TOOLS="$2"; shift ;;
         --tools=*) TOOLS="${1#--tools=}" ;;
@@ -31,7 +31,9 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-mkdir -p "$RESULTS_DIR" benchmarks/parsers benchmarks/data benchmarks/temp temp
+export RESULTS_DIR="${RESULTS_DIR:-$PWD/results-docker}"
+# The temp mount points are not in git
+mkdir -p "$RESULTS_DIR" benchmarks/temp temp
 
 echo "========================================"
 echo "cim-bench Containerized Benchmarks"
@@ -39,12 +41,6 @@ echo "Tools: ${TOOLS:-all}"
 echo "Skip existing: $SKIP_EXISTING"
 echo "========================================"
 echo ""
-
-if [ "$QUICK_MODE" = true ]; then
-    echo "⚠️  Quick mode not yet supported via podman-compose"
-    echo "    Use native execution: ./run_benchmarks.sh --quick"
-    echo ""
-fi
 
 echo "Running benchmarks sequentially using podman-compose..."
 echo ""
@@ -85,15 +81,14 @@ for service in $services; do
     echo ""
 done
 
-if [ ${#FAILED_SERVICES[@]} -gt 0 ]; then
-    echo "⚠️  Failed benchmarks: ${FAILED_SERVICES[*]}"
-    echo ""
-fi
-
 ./docker/generate_outputs.sh "$RESULTS_DIR"
 
 echo "========================================"
-echo "✓ All benchmarks complete!"
+if [ ${#FAILED_SERVICES[@]} -gt 0 ]; then
+    echo "✗ Failed benchmarks: ${FAILED_SERVICES[*]}"
+else
+    echo "✓ All benchmarks complete!"
+fi
 echo "========================================"
 echo ""
 echo "Results available in: $RESULTS_DIR/"
@@ -113,3 +108,4 @@ if [ -d "$RESULTS_DIR/graphs" ]; then
     done
 fi
 echo ""
+[ ${#FAILED_SERVICES[@]} -eq 0 ]

@@ -182,6 +182,10 @@ Benchmarks always run **sequentially** - parallel execution is not supported bec
 ./docker/run_single.sh triplets svedala
 ./docker/run_single.sh jena realgrid
 
+# Does it work? One round per test, results in temp/quick. Exit code 1 if a test failed
+./docker/run_single.sh triplets svedala --quick
+./docker/run_benchmark.sh --quick
+
 # Regenerate reports/comparison/graphs from existing JSONs without running anything
 ./docker/generate_outputs.sh    # default: results-docker
 

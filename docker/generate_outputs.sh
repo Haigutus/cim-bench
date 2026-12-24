@@ -46,5 +46,8 @@ echo ""
 
 # Generate the results site (published via GitHub Pages from docs/)
 echo "🌐 Generating results site..."
-uv run python tools/generate_site.py "$RESULTS_DIR" docs
+# Only the published results go to docs/; other result sets get their own site
+SITE_DIR=docs
+[ "$(realpath "$RESULTS_DIR")" = "$(realpath results-docker)" ] || SITE_DIR="$RESULTS_DIR/site"
+uv run python tools/generate_site.py "$RESULTS_DIR" "$SITE_DIR"
 echo ""
