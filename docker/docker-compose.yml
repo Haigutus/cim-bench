@@ -12,8 +12,10 @@ x-common: &common
     - ../benchmarks:/benchmarks:ro,z
     - ../parsers:/benchmarks/parsers:ro,z
     - ../data:/benchmarks/data:ro,z
-    - ../results-docker:/output:z
+    - ${RESULTS_DIR:-../results-docker}:/output:z
     - ../temp:/benchmarks/temp:z
+  environment:
+    PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
   network_mode: none
 
 services:
@@ -77,12 +79,10 @@ services:
     image: cim-bench/jena:latest
     command: pytest docker_jena_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/jena_realgrid_benchmark.json
 
-  # libcimpp-svedala:
-  #   <<: *common
-  #   image: cim-bench/libcimpp-cgmes3:latest
-  #   command: pytest libcimpp_svedala_benchmark.py --benchmark-only --benchmark-json=/output/libcimpp_svedala_benchmark.json
-  #
-  # NOTE: libcimpp v2.2.0 with CGMES 3.0 fails to parse Svedala files (European extensions).
+  libcimpp-svedala:
+    <<: *common
+    image: cim-bench/libcimpp-cgmes3:latest
+    command: pytest libcimpp_svedala_benchmark.py --benchmark-only --benchmark-json=/output/libcimpp_svedala_benchmark.json
 
   libcimpp-realgrid:
     <<: *common
