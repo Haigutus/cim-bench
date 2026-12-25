@@ -164,7 +164,7 @@ tool-configs/
 - `setup.sh` dynamically discovers tools from docker-compose.yml
 - `run_benchmark.sh` orchestrates podman-compose execution and generates reports/graphs
 - Source files in base image are overridden at runtime: `benchmarks/` and `parsers/` are volume-mounted read-only into containers, so code changes never require image rebuilds
-- Every tool, and the engine that does its work (`pyoxigraph`, `polars`, `pyarrow`), is pinned exactly (`==`). Other indirect dependencies, base images, Java, .NET and the Python patch version are those of the build day; the results record the versions that matter. `uv run python tools/check_versions.py` lists pins that have a newer stable release. Do not pin release candidates (exception: triplets 0.3.0, until it is released)
+- Every tool, and the engine that does its work (`pyoxigraph`, `polars`, `pyarrow`), is pinned exactly (`==`). Other indirect dependencies, base images, Java, .NET and the Python patch version are those of the build day; the results record the versions that matter. `uv run python tools/check_versions.py` lists pins that have a newer stable release. Do not pin release candidates
 - `uv sync` reads Python version from `requires-python` in pyproject.toml (no --python flag needed)
 - Results saved to `results-docker/` for easy comparison with native execution
 
