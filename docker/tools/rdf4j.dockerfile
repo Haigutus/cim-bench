@@ -13,7 +13,7 @@ COPY tool-configs/rdf4j/pom.xml /build/pom.xml
 RUN --mount=type=cache,target=/root/.m2 \
     mvn dependency:copy-dependencies -DoutputDirectory=/build/lib
 
-# Stage 2: Runtime image with JRE 25 and Python (RDF4J 6 needs Java 25)
+# Stage 2: Runtime image with JRE 25 and Python
 FROM docker.io/eclipse-temurin:25-jre
 
 # Install ca-certificates and git (needed for uv)
