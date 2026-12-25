@@ -17,7 +17,7 @@ and what an engine must find. Their format is based on the
 The shapes are ENTSO-E's own, pinned as submodules in [`data/shapes`](../data/shapes).
 
 ```bash
-./docker/setup.sh triplets topbraid fastrdf jena rdf4j graphdb cimoxide pyshacl
+./docker/setup.sh triplets topbraid fastrdf jena cimpal rdf4j graphdb cimoxide pyshacl
 ./docker/validation.sh benchmark                      # time all engines, refresh reports and site
 ./docker/validation.sh benchmark --quick topbraid     # does it work? The times are not usable
 
@@ -66,11 +66,11 @@ total, each of the three steps, and the peak memory of one round in a process of
 - **triplets, cimoxide and fastrdf read CIM XML, the others read N-Quads** that triplets wrote before. Writing
   them is not part of any time.
 - **Not timed:** a first round as warm-up, the start of Python, the JVM and the engine's libraries.
-- **Threads:** every engine uses its defaults. fastrdf and triplets use several cores, GraphDB's free license
+- **Threads:** every engine uses its defaults. fastrdf, triplets and CimPal use several cores, GraphDB's free license
   only one.
 
 The whole benchmark takes 2 to 3 hours (estimate), of which pySHACL needs about half. To leave it
-out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena rdf4j graphdb cimoxide`.
+out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb cimoxide`.
 
 ## Engines
 
@@ -80,14 +80,13 @@ out, name the other engines: `./docker/validation.sh benchmark triplets topbraid
 | pySHACL 0.40.2 | 5 of 5, 57 of 57 that finished | The whole models of Espheim and Svedala need more than 15 minutes each. Three corrections in `pyshacl_validator.py` |
 | fastrdf 0.37.6 | 5 of 5, 58 of 59 | Reads CIM XML with the datatypes of the CGMES schema. Stores `30` as `30.0`, and one rule checks the text |
 | Apache Jena 6.4.0 | 5 of 5, 53 of 59 | Runs a SPARQL rule of a property once for every value of that property, so not at all if there is none. It misses "the model has no angle reference" |
+| CimPal 2026.10.30.3 | 5 of 5, 53 of 59 | Has the engine of Apache Jena 6.2.0, so the same results as Jena, but checks the shapes in parallel. Timed is `validateJenaTargetShapes()`, the part of its library that does this. Needs Java 25 |
 | Eclipse RDF4J 6.1.0 | 4 of 5, 58 of 59 | Finds every violation, but reports two equal results once. Rejects the shapes as published. It gets them without name, description, group and order of node shapes, which do not influence a validation; removing them is in its time. Needs Java 25 |
 | GraphDB 10.8.14 | 4 of 5, 52 of 59 | Has the engine of RDF4J 4.3, with the same two differences. Also does not run a SPARQL rule of a property without a value |
 | triplets 0.3.0rc2 | 5 of 5, 50 of 59 | The 9 others are whole models. It does not run some rules, mostly those with a path of several properties, and lists them itself; the reports show how many. Two of these rules have results, both in the whole models. Reports a URI that starts with a space |
 | cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only, and the mRID rule not on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
 
 Not included:
-- **CimPal**: made for CGMES, on the engine of Apache Jena, and checks shapes in parallel. It found the same
-  number of results on RealGrid. Its library is not on Maven Central and needs Java 25.
 - **rudof** (Rust, `pyrudof`), **dotNetRDF**, **Corese** and **RDFUnit**: not tested yet.
 - **cimgo, cimd and pocket-rdf**: command line only, see the main README.
 

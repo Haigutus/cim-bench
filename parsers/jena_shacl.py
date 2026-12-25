@@ -1,4 +1,4 @@
-"""What the two SHACL engines on Apache Jena have in common (Jena SHACL and TopBraid)."""
+"""What the SHACL engines on Apache Jena have in common (Jena SHACL, TopBraid and CimPal)."""
 
 import jpype
 import jpype.imports
