@@ -1,5 +1,5 @@
 # Stage 1: Download Java dependencies with Maven
-FROM docker.io/eclipse-temurin:21-jdk AS builder
+FROM docker.io/eclipse-temurin:25-jdk AS builder
 
 WORKDIR /build
 
@@ -13,8 +13,8 @@ COPY tool-configs/jena/pom.xml /build/pom.xml
 RUN --mount=type=cache,target=/root/.m2 \
     mvn dependency:copy-dependencies -DoutputDirectory=/build/lib
 
-# Stage 2: Runtime image with JRE 21 and Python
-FROM docker.io/eclipse-temurin:21-jre
+# Stage 2: Runtime image with JRE 25 and Python
+FROM docker.io/eclipse-temurin:25-jre
 
 # Install ca-certificates and git (needed for uv)
 RUN apt-get update && \
