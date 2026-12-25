@@ -17,7 +17,7 @@ and what an engine must find. Their format is based on the
 The shapes are ENTSO-E's own, pinned as submodules in [`data/shapes`](../data/shapes).
 
 ```bash
-./docker/setup.sh triplets topbraid fastrdf jena cimpal rdf4j graphdb cimoxide pyshacl
+./docker/setup.sh triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide pyshacl
 ./docker/validation.sh benchmark                      # time all engines, refresh reports and site
 ./docker/validation.sh benchmark --quick topbraid     # does it work? The times are not usable
 
@@ -69,8 +69,8 @@ total, each of the three steps, and the peak memory of one round in a process of
 - **Threads:** every engine uses its defaults. fastrdf, triplets and CimPal use several cores, GraphDB's free license
   only one.
 
-The whole benchmark takes 2 to 3 hours (estimate), of which pySHACL needs about half. To leave it
-out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb cimoxide`.
+The whole benchmark takes 3 to 4 hours (estimate), of which pySHACL needs the most. To leave it
+out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide`.
 
 ## Engines
 
@@ -83,11 +83,14 @@ out, name the other engines: `./docker/validation.sh benchmark triplets topbraid
 | CimPal 2026.10.30.3 | 5 of 5, 53 of 59 | Has the engine of Apache Jena 6.2.0, so the same results as Jena, but checks the shapes in parallel. Timed is `validateJenaTargetShapes()`, the part of its library that does this. Needs Java 25 |
 | Eclipse RDF4J 6.1.0 | 4 of 5, 58 of 59 | Finds every violation, but reports two equal results once. Rejects the shapes as published. It gets them without name, description, group and order of node shapes, which do not influence a validation; removing them is in its time. Needs Java 25 |
 | GraphDB 10.8.14 | 4 of 5, 52 of 59 | Has the engine of RDF4J 4.3, with the same two differences. Also does not run a SPARQL rule of a property without a value |
+| rudof 0.3.50 | 5 of 5, 50 of 59 | The 9 others are whole models. There it misses the results of two rules, `PROF10-EQ` and `All-DanglingReferences`: 3 to 7 results per area, 23 of 4,496 in the common grid model |
 | triplets 0.3.0rc2 | 5 of 5, 50 of 59 | The 9 others are whole models. It does not run some rules, mostly those with a path of several properties, and lists them itself; the reports show how many. Two of these rules have results, both in the whole models. Reports a URI that starts with a space |
 | cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only, and the mRID rule not on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
 
 Not included:
-- **rudof** (Rust, `pyrudof`), **dotNetRDF**, **Corese** and **RDFUnit**: not tested yet.
+- **dotNetRDF** 3.5.2: works on single files, but fails on whole models. Its SPARQL parser rejects `<=0` in one of ENTSO-E's rules.
+- **Corese** 4.6.5: runs, but misses results, also on single files (`galia-eq`: 0 of 1). Only tried on five entries.
+- **RDFUnit**: the last release is from 2018.
 - **cimgo, cimd and pocket-rdf**: command line only, see the main README.
 
 ## How it works

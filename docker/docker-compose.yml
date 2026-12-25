@@ -254,6 +254,14 @@ services:
       PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
     command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/rdf4j_validation_benchmark.json
 
+  rudof-validation:
+    <<: *validation
+    image: cim-bench/rudof:latest
+    environment:
+      SHACL_TOOL: rudof
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/rudof_validation_benchmark.json
+
   cimoxide-validation:
     <<: *validation
     image: cim-bench/cimoxide:latest
