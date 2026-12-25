@@ -62,7 +62,8 @@ class Validator(ShaclValidator):
         return rows.select("ID", "KEY", "VALUE").unique().height
 
     def skipped_rules(self):
-        return len(self.report.attrs["validation"]["skipped_shapes"])
+        # "shape: reason", so a shape with two reasons is in the list twice
+        return len({entry.split(": ")[0] for entry in self.report.attrs["validation"]["skipped_shapes"]})
 
     def results(self):
         def component(constraint):  # sh:minCount -> MinCountConstraintComponent
