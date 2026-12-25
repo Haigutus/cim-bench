@@ -238,6 +238,14 @@ services:
       PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
     command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/graphdb_validation_benchmark.json
 
+  cimpal-validation:
+    <<: *validation
+    image: cim-bench/cimpal:latest
+    environment:
+      SHACL_TOOL: cimpal
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/cimpal_validation_benchmark.json
+
   rdf4j-validation:
     <<: *validation
     image: cim-bench/rdf4j:latest
