@@ -14,6 +14,8 @@ COLUMNS = ["focus_node", "result_path", "value", "source_shape", "source_constra
 
 
 class Validator(ShaclValidator):
+    INPUT = "CIM XML"  # with the datatypes of the CGMES schema, which it knows
+
     @classmethod
     def get_version(cls):
         return version("fastrdf")
@@ -32,19 +34,21 @@ class Validator(ShaclValidator):
 
     def load(self, entry):
         self.model = Model()
-        self.model.read(str(entry["data"]), format="nquads")
+        for path in entry["files"]:
+            self.model.read(str(path), format="cim/xml")
 
     def compile(self, entry):
         self.model.read(str(entry["shapes"]), graph=SHAPES, format="ntriples")
 
     def validate(self):
-        self.report = self.model.validate(shape_graph=SHAPES)
+        # The report makes the table of results only when asked, so ask now
+        self.found = self.model.validate(shape_graph=SHAPES).results()
 
     def count_triples(self):
         return self.model.query("SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }")["n"][0]
 
     def results(self):
-        found = self.report.results()
-        if found is None:  # no violations
+        if self.found is None:  # no violations
             return []
-        return [tuple("" if value is None else str(value) for value in row) for row in found.select(COLUMNS).iter_rows()]
+        return [tuple("" if value is None else str(value) for value in row)
+                for row in self.found.select(COLUMNS).iter_rows()]

@@ -1,16 +1,22 @@
 """Interface of the engines in the SHACL benchmark.
 
 One instance validates one manifest entry once: load, compile, validate. The
-harness times these three steps and then compares count_triples() and results()
-with the manifest, so an engine that saw less data or fewer rules is noticed.
+harness times these three steps, and then calls check_loaded() and compares
+results() with the manifest, so an engine that saw less data or fewer rules is noticed.
 """
 
 from abc import ABC, abstractmethod
 
 
 class ShaclValidator(ABC):
+    # What load() reads: "N-Quads" (written by triplets) or "CIM XML"
+    INPUT = "N-Quads"
+    # What a reader must know to compare the times, shown in the reports
+    NOTE = ""
     # Fields of a result (validation.FIELDS) that the engine does not report
     NOT_REPORTED = ()
+    # CGMES versions whose official shapes the engine can use
+    CGMES_VERSIONS = ("2.4.15", "3.0")
 
     @classmethod
     @abstractmethod
@@ -44,9 +50,18 @@ class ShaclValidator(ABC):
     def validate(self):
         """Validate. All results must exist when this returns."""
 
-    @abstractmethod
     def count_triples(self):
         """Number of triples in the loaded data graph."""
+        raise NotImplementedError("needed, unless the engine has its own check_loaded()")
+
+    def skipped_rules(self):
+        """Number of rules that the engine says it did not run in the last validation."""
+        return 0
+
+    def check_loaded(self, entry):
+        """Raise ValueError if the engine did not load exactly the data of the entry."""
+        if (triples := self.count_triples()) != entry["triples"]:
+            raise ValueError(f"{triples} triples loaded, expected {entry['triples']}")
 
     @abstractmethod
     def results(self):

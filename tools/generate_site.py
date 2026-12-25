@@ -16,7 +16,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark_data import average_query, dataset_label, export_label, format_time, load_benchmarks
+from benchmark_data import (average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
+                            load_benchmarks, load_validation, results_text, score, step_time, validation_note)
 
 REPO_URL = "https://github.com/Haigutus/cim-bench"
 
@@ -256,11 +257,57 @@ def cli_section(cli_data, dataset_sizes):
     return "".join(parts)
 
 
+def validation_section(tools):
+    """SHACL validation: one table and chart for each large entry, and how many results are right."""
+    if not tools:
+        return ""
+    parts = ["<h2>SHACL validation</h2>",
+             f'<p class="note">Validation with the official ENTSO-E shapes. {esc(validation_note(tools))} '
+             f'<strong>Compare times only between engines with the expected results.</strong> '
+             f'<a href="{REPO_URL}/blob/master/validation/README.md">How it works</a></p>']
+
+    manifests = sorted({manifest for tool in tools.values() for manifest in tool["manifests"]})
+    rows = []
+    for name, tool in sorted(tools.items()):
+        cells = tool_cell(name, tool["color"]) + f"<td>{tag_chips(tool['tags'])}</td><td>{esc(tool['version'])}</td>"
+        for manifest in manifests:
+            result = tool["manifests"].get(manifest, {"entries": {}, "same": 0})
+            cells += f'<td class="num" data-v="{result["same"]}">{esc(score(result))}</td>'
+        rows.append((tool["tags"], cells))
+    parts.append("<h3>Validated entries with exactly the expected results</h3>")
+    parts.append(table_html([("Engine", False), ("Tags", False), ("Version", False)]
+                            + [(manifest.capitalize(), True) for manifest in manifests], rows))
+
+    headers = [("Engine", False), ("Total", True), ("Load", True), ("Shapes", True), ("Validate", True),
+               ("Peak memory (MB)", True), ("Results", True)]
+    for manifest, entry_name, label, triples, _ in large_entries(tools):
+        found = by_time(tools, manifest, entry_name)
+        rows = []
+        for name, entry in found:
+            if entry["time"] is None:
+                times = '<td class="num" data-v="1e99">–</td>' * 5
+            else:
+                times = (time_cell(entry["time"])
+                         + "".join(f'<td class="num" data-v="{entry["steps"][step]}">{step_time(entry, step)}</td>'
+                                   for step in ("load", "compile", "validate"))
+                         + f'<td class="num">{entry["peak_memory_mb"]}</td>')
+            rows.append((tools[name]["tags"], tool_cell(name, entry["color"]) + times
+                         + f'<td class="num">{esc(results_text(entry))}</td>'))
+        parts.append(bar_chart(f"{label} - {triples:,} triples",
+                               [(name + (" *" if difference(entry) else ""), entry["time"], entry["color"], tools[name]["tags"])
+                                for name, entry in found if entry["time"] is not None], format_time, log=True))
+        parts.append(table_html(headers, rows))
+    parts.append('<p class="note">* Not exactly the expected results.</p>')
+    return "".join(parts)
+
+
 def main(results_dir="results-docker", output_dir="docs"):
     results_dir, output_dir = Path(results_dir), Path(output_dir)
     data, cli_data, dataset_sizes, meta = load_benchmarks(results_dir)
 
-    all_tags = sorted({t for ds in list(data.values()) + list(cli_data.values())
+    validation = load_validation(results_dir)
+
+    all_tags = sorted({t for ds in [*data.values(), *cli_data.values(), validation]
                        for tool in ds.values() for t in tool["tags"]})
     machine = meta.get("machine_info", {})
     env = (f"{machine.get('cpu', {}).get('brand_raw', 'unknown CPU')} · "
@@ -270,6 +317,7 @@ def main(results_dir="results-docker", output_dir="docs"):
 
     sections = [dataset_section(ds, data[ds], dataset_sizes)
                 for ds in sorted(data, key=lambda d: dataset_sizes.get(d, 0), reverse=True)]
+    sections.append(validation_section(validation))
     sections.append(cli_section(cli_data, dataset_sizes))
 
     chips = "".join(f'<span class="tag" data-tag="{esc(t)}">{esc(t)}</span>' for t in all_tags)

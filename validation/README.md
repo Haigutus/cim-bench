@@ -1,7 +1,8 @@
 # SHACL validation
 
-Which data is validated against which shapes, and what an engine must find. The files are
-manifests, and their format is based on the
+How fast do SHACL engines validate CGMES data against ENTSO-E's official shapes, and do they
+find the same violations? The manifests here say which data is validated against which shapes,
+and what an engine must find. Their format is based on the
 [W3C SHACL test suite](https://w3c.github.io/data-shapes/data-shapes-test-suite/), with these differences:
 - `mf:result` points to a file with the report. In W3C's tests the report is in the manifest itself.
 - The data and shapes graphs in `build/` are not in git. `./docker/validation.sh prepare` writes them.
@@ -16,10 +17,12 @@ manifests, and their format is based on the
 The shapes are ENTSO-E's own, pinned as submodules in [`data/shapes`](../data/shapes).
 
 ```bash
-./docker/setup.sh triplets topbraid fastrdf pyshacl
+./docker/setup.sh triplets topbraid fastrdf jena graphdb cimoxide pyshacl
+./docker/validation.sh benchmark                      # time all engines, refresh reports and site
+./docker/validation.sh benchmark --quick topbraid     # does it work? The times are not usable
+
 ./docker/validation.sh prepare                        # inputs of the engines, to validation/build
-./docker/validation.sh check topbraid                 # validate, compare with the expected results
-./docker/validation.sh check pyshacl relicapgrid cgm  # one entry
+./docker/validation.sh check pyshacl relicapgrid cgm  # validate one entry, compare the results
 ```
 
 ## Which rules run on one file, and which on the whole model
@@ -47,6 +50,47 @@ Not in ReliCapGrid's validation, but in the whole-model rules here: ENTSO-E's sh
 for references between profiles and for inverse associations, and the rules for the file header. ReliCapGrid
 reports only the results for files of the area itself. Here a model also has those for the boundary data.
 
+## What is measured
+
+One round is what a user does: load the data, load the shapes, validate. The reports show the
+total, each of the three steps, and the peak memory of one round in a process of its own.
+
+- **Every engine runs all 64 entries.** Times are shown for the 8 with more than 50,000 triples.
+  The small ones show only if an engine is correct.
+- **Wrong results are shown next to the time**, as "4 missing" or "1 extra". Do not compare that time
+  with the time of an engine that found everything.
+- **No time, but the reason,** if an engine failed, did not load every triple, or needs more than 15 minutes
+  for one round.
+  cimoxide does not count triples, so its objects are counted. The limit works between the calls of
+  Python code: an engine in Java or Rust is stopped only when its call returns.
+- **triplets, cimoxide and fastrdf read CIM XML, the others read N-Quads** that triplets wrote before. Writing
+  them is not part of any time.
+- **Not timed:** a first round as warm-up, the start of Python, the JVM and the engine's libraries.
+- **Threads:** every engine uses its defaults. fastrdf and triplets use several cores, GraphDB's free license
+  only one.
+
+The whole benchmark takes 2 to 3 hours (estimate), of which pySHACL needs about half. To leave it
+out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena graphdb cimoxide`.
+
+## Engines
+
+| Engine | Same as expected: RealGrid, ReliCapGrid | What is different |
+|---|---|---|
+| TopBraid SHACL 1.5.0 | 5 of 5, 59 of 59 | The expected results are its results |
+| pySHACL 0.40.2 | 5 of 5, 57 of 57 that finished | The whole models of Espheim and Svedala need more than 15 minutes each. Three corrections in `pyshacl_validator.py` |
+| fastrdf 0.37.6 | 5 of 5, 58 of 59 | Reads CIM XML with the datatypes of the CGMES schema. Stores `30` as `30.0`, and one rule checks the text |
+| Apache Jena 6.4.0 | 5 of 5, 53 of 59 | Runs a SPARQL rule of a property once for every value of that property, so not at all if there is none. It misses "the model has no angle reference" |
+| GraphDB 10.8.14 | 4 of 5, 52 of 59 | Rejects the shapes as published. It gets them without name, description, group and order of node shapes, which do not influence a validation; removing them is in its time. Merges equal results. Also does not run a SPARQL rule of a property without a value |
+| triplets 0.3.0rc2 | 5 of 5, 50 of 59 | The 9 others are whole models. It does not run some rules, mostly those with a path of several properties, and lists them itself; the reports show how many. Two of these rules have results, both in the whole models. Reports a URI that starts with a space |
+| cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only, and the mRID rule not on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
+
+Not included:
+- **CimPal**: made for CGMES, on the engine of Apache Jena, and checks shapes in parallel. It found the same
+  number of results on RealGrid. Its library is not on Maven Central and needs Java 25.
+- **RDF4J** 6: GraphDB 10.8 has the engine of RDF4J 4.3, which finds less. The new one needs Java 25.
+- **rudof** (Rust, `pyrudof`), **dotNetRDF**, **Corese** and **RDFUnit**: not tested yet.
+- **cimgo, cimd and pocket-rdf**: command line only, see the main README.
+
 ## How it works
 
 1. `tools/generate_manifests.py` writes the manifests. ENTSO-E's PROF files say which shapes
@@ -57,10 +101,18 @@ reports only the results for files of the area itself. Here a model also has tho
      has no datatypes, and most shapes need them.
    - All quads are in the default graph. In named graphs the engines find no triples at all,
      and then report no violations.
-   - The number of triples is compared with a separate count of the CIM XML.
-3. `benchmarks/run_validation.py` runs an engine and fails if it loaded another number of
-   triples, or if one result is missing or extra. It compares focus node, path, value,
-   shape, constraint type and severity.
+   - The number of triples is compared with a separate count of the CIM XML. fastrdf reads the CIM XML
+     itself, and gets exactly the same triples and datatypes for every file. So the N-Quads do not
+     depend on triplets being right.
+3. `benchmarks/run_validation.py` runs an engine and compares the number of triples and every
+   result: focus node, path, value, shape, constraint type and severity. Numbers are equal if
+   their first 6 digits are, and of an IRI only the last part counts, because engines write them
+   differently. triplets does not report the path, cimoxide not the path, value and constraint type.
+   cimoxide decides itself which rules it runs, and results of rules that are not in the entry are left out.
+   `benchmarks/shacl_validation.py` does the same with a clock.
+
+**To add an engine:** write `parsers/{tool}_validator.py` with a `Validator` class (see
+`parsers/shacl_validator.py`), and add a `{tool}-validation` service to `docker/docker-compose.yml`.
 
 ## Expected results
 

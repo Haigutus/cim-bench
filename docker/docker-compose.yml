@@ -198,17 +198,58 @@ services:
       - ../validation:/cim-bench/validation:z
     command: python tools/prepare_validation.py
 
+  triplets-validation:
+    <<: *validation
+    image: cim-bench/triplets:latest
+    environment:
+      SHACL_TOOL: triplets
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/triplets_validation_benchmark.json
+
   topbraid-validation:
     <<: *validation
     image: cim-bench/topbraid:latest
-    command: python run_validation.py topbraid
+    environment:
+      SHACL_TOOL: topbraid
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/topbraid_validation_benchmark.json
 
   fastrdf-validation:
     <<: *validation
     image: cim-bench/fastrdf:latest
-    command: python run_validation.py fastrdf
+    environment:
+      SHACL_TOOL: fastrdf
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/fastrdf_validation_benchmark.json
+
+  jena-validation:
+    <<: *validation
+    image: cim-bench/jena:latest
+    environment:
+      SHACL_TOOL: jena
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/jena_validation_benchmark.json
+
+  graphdb-validation:
+    <<: *validation
+    image: cim-bench/graphdb:latest
+    environment:
+      SHACL_TOOL: graphdb
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/graphdb_validation_benchmark.json
+
+  cimoxide-validation:
+    <<: *validation
+    image: cim-bench/cimoxide:latest
+    environment:
+      SHACL_TOOL: cimoxide
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/cimoxide_validation_benchmark.json
 
   pyshacl-validation:
     <<: *validation
     image: cim-bench/pyshacl:latest
-    command: python run_validation.py pyshacl
+    environment:
+      SHACL_TOOL: pyshacl
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/pyshacl_validation_benchmark.json

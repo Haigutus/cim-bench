@@ -31,18 +31,15 @@ def run(validator, entry):
 
 
 def check(validator, entry):
-    """Returns: (results of the finished validation, list of differences with the manifest)."""
-    problems = []
-    if (triples := validator.count_triples()) != entry["triples"]:
-        problems.append(f"{triples} triples loaded, expected {entry['triples']}")
+    """
+    Compare a finished validation with the manifest.
+
+    Returns:
+        (results, missing results, extra results): a list and two Counters
+    """
+    validator.check_loaded(entry)
     rows = validator.results()
-    if entry["expected"] is None:
-        problems.append("no expected results in the manifest")
-    else:
-        missing, extra = compare(rows, entry["expected"], validator.NOT_REPORTED)
-        problems += [f"{counter.total()} results {name}, for example {next(iter(counter))}"
-                     for name, counter in (("missing", missing), ("extra", extra)) if counter]
-    return rows, problems
+    return rows, *compare(rows, entry["expected"] or [], validator.NOT_REPORTED)
 
 
 def main():
@@ -63,10 +60,11 @@ def main():
         for name in arguments.entries or entries:
             validator = engine()
             seconds = run(validator, entries[name])
-            rows, problems = check(validator, entries[name])
-            different |= bool(problems)
+            rows, missing, extra = check(validator, entries[name])
+            different |= bool(missing or extra)
             print(json.dumps({"manifest": manifest, "entry": name, **seconds, "results": len(rows),
-                              "problems": problems}), flush=True)
+                              "missing": missing.total(), "extra": extra.total(),
+                              "examples": [*missing][:1] + [*extra][:1]}), flush=True)
             if arguments.save:
                 arguments.save.mkdir(parents=True, exist_ok=True)
                 (arguments.save / f"{manifest}-{name}.json").write_text(json.dumps(

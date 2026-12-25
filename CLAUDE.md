@@ -231,6 +231,8 @@ podman build -f docker/tools/triplets.dockerfile -t cim-bench/triplets:latest .
 
 **CLI-only tools** (no library API, e.g. cimgo, cimd, pocket-rdf) use `benchmarks/cli_benchmark_template.py` instead of the adapter interface: each CLI operation becomes one timed subprocess test with peak-RSS measurement (`parsers/subprocess_memory.py`). Their results are tagged `extra_info["tool_type"] = "cli"` and form a **separate benchmark family**: separate `cli_*.svg` graphs and a separate comparison section, never mixed with in-process library numbers (a subprocess includes full process lifecycle and cannot be compared fairly). They are **disabled by default**: their compose services carry `profiles: [cli]`, so `setup.sh` and `run_benchmark.sh` skip them, and `run_benchmarks.sh` skips every file that uses the CLI template. Run one with `./docker/run_single.sh {tool} {dataset}`.
 
+**SHACL validation** is a third family (`extra_info["tool_type"] = "validation"`), with its own data, engines and command: `./docker/validation.sh` (see `validation/README.md`). An engine is a `Validator` class in `parsers/{tool}_validator.py` (interface: `parsers/shacl_validator.py`) plus a `{tool}-validation` service with `profiles: [validation]`. The manifests `validation/*.ttl` and the reports in `validation/expected/` are generated, do not edit them. An engine that finds other results than the manifest is not a failing test: the reports show the difference next to its time.
+
 ### Container Image Sizes
 
 Most images have 300 to 700 MB, triplets and fastrdf about 1 GB, and VeraGrid 3 GB (`podman images`).

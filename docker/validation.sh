@@ -7,6 +7,9 @@ set -e
 #            Write the inputs of the engines to validation/build
 #        ./docker/validation.sh check <tool> [manifest [entry ...]]
 #            Validate, and compare with the expected results
+#        ./docker/validation.sh benchmark [--quick] [tool ...]
+#            Time all engines, or some, and refresh reports, graphs and site.
+#            --quick: one round, results in temp/quick, the times are not usable
 #        ./docker/validation.sh expected
 #            Write new expected results: those of TopBraid that fastrdf or
 #            pySHACL confirms. Takes hours, because pySHACL is slow
@@ -25,6 +28,21 @@ case "$1" in
         shift 2
         $COMPOSE run --rm "$tool-validation" python run_validation.py "$tool" "$@"
         ;;
+    benchmark)
+        shift
+        if [ "$1" = "--quick" ]; then source docker/quick_mode.sh; shift; fi
+        export RESULTS_DIR="${RESULTS_DIR:-$PWD/results-docker}"
+        mkdir -p "$RESULTS_DIR"
+        [ $# -gt 0 ] || set -- $($COMPOSE config --services | sed -n 's/-validation$//p')
+        $COMPOSE run --rm validation-prepare
+        # One after the other: engines at the same time would slow each other down
+        FAILED=()
+        for tool in "$@"; do
+            $COMPOSE run --rm "$tool-validation" || FAILED+=("$tool")
+        done
+        ./docker/generate_outputs.sh "$RESULTS_DIR"
+        [ ${#FAILED[@]} -eq 0 ] || { echo "✗ Failing tests, see the output above: ${FAILED[*]}"; exit 1; }
+        ;;
     expected)
         export RESULTS_DIR="$PWD/temp/validation"
         rm -rf "$RESULTS_DIR"  # results for older data or shapes must not count
@@ -40,7 +58,7 @@ case "$1" in
         exit $CONFIRMED
         ;;
     *)
-        sed -n '4,14s/^# \?//p' "$0"
+        sed -n '4,17s/^# \?//p' "$0"
         exit 1
         ;;
 esac

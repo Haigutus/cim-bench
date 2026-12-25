@@ -59,6 +59,9 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 | ⏸️ | 🖥️ **pocket-rdf** | Python (CLI) | RDF load/serialize/query/validate toolkit | CLI only (SPARQL/SHACL) | Generic RDF | [EHegyi-Sphericity/pocket-rdf](https://github.com/EHegyi-Sphericity/pocket-rdf) | **CLI-only** (Typer, rdflib-based) — benchmarked as subprocess (serialize + SPARQL count query); SHACL validate not benchmarked (no shapes) |
 | ⚠️ | **cimpy** | Python | Import/export/modify CGMES XML/RDF | Object topology dict | CGMES 2.4.15 (partial) | [sogno-platform/cimpy](https://github.com/sogno-platform/cimpy) | v1.1.0 lacks CGMES 3.0 classes, parsing bugs with test datasets |
 | ❌ | **pycgmes** | Python | Dataclasses + RDF schema + SHACL | Dataclass mapping | CGMES 3.0+ | [alliander-opensource/pycgmes](https://github.com/alliander-opensource/pycgmes) | No file import capability - dataclass definitions only |
+| ✅ | **TopBraid SHACL** | Java (JPype) | SHACL engine | Apache Jena | None (generic) | [TopQuadrant/shacl](https://github.com/TopQuadrant/shacl) | Only in the [SHACL validation](validation/README.md) benchmark. Its results are the expected ones there, confirmed by fastrdf or pySHACL |
+| ✅ | **pySHACL** | Python | SHACL engine | RDFlib | None (generic) | [RDFLib/pySHACL](https://github.com/RDFLib/pySHACL) | Only in the [SHACL validation](validation/README.md) benchmark. Slow on large models |
+| 📋 | **CimPal** | Java | CGMES tool with SHACL validation | Apache Jena | CGMES | [Ch-Ivanov/CimPal](https://github.com/Ch-Ivanov/CimPal) | Validates with Jena's SHACL engine, which is benchmarked. Needs Java 25 |
 | 📋 | **CIMverter** | Java/C++ | Convert CIM RDF to Modelica | Partial | CGMES compatible | [cim-iec/cimverter](https://github.com/cim-iec/cimverter) | Round-trip fidelity testing |
 | 📋 | **CIMDraw** | Web/JS | View/edit CGMES node-breaker models | Indirect | ENTSO-E CGMES profile | [danielePala/CIMDraw](https://github.com/danielePala/CIMDraw) | Visual completeness check |
 | ⚠️ | **GraphDB** | Java (JPype) | Enterprise RDF database with SPARQL | Embedded via RDF4J API | Generic RDF | [Ontotext GraphDB](https://www.ontotext.com/products/graphdb/) | Benchmarked embedded (graphdb-runtime 10.8, bundled free Lite license, **1 CPU core**); persistent store — load includes disk writes; 11.x and later need a licence file on request even for the free edition, so the benchmark stays on 10.8, the last series that runs without one |
@@ -79,7 +82,7 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 |---------------|-------------|---------|---------------|
 | **Export/Serialization** | Write loaded CIM data back to RDF/XML | Time, file size, memory | Round-trip capability, data export use cases |
 | **Round-trip Fidelity** | Load → Export → Load → Diff check | Time, diff count, data loss % | Data integrity, lossless conversion verification |
-| **SHACL Validation** ([manifests](validation/README.md), [plan](SHACL_BENCHMARK_PLAN.md)) | Validate CIM models against SHACL shapes | Time, violations found, memory | Data quality, CGMES compliance checking |
+| **SHACL Validation** ([how it works](validation/README.md)) | Validate CIM models against SHACL shapes | Time, violations found, memory | Data quality, CGMES compliance checking |
 | **SPARQL Queries** | Complex graph queries on loaded data | Query time, result count | Advanced data extraction, relationship queries |
 
 ### 📁 Datasets
@@ -114,6 +117,9 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 # Run a single tool+dataset (also refreshes reports/graphs/site with all prior results)
 ./docker/run_single.sh triplets svedala
 
+# SHACL validation: separate engines and data, see validation/README.md
+./docker/validation.sh benchmark
+
 # Regenerate reports/comparison/graphs/site without running anything
 ./docker/generate_outputs.sh
 ```
@@ -132,6 +138,7 @@ docker/
 ├── setup.sh                     # Build images (all, or named tools as args)
 ├── run_benchmark.sh             # Run benchmarks (--tools, --skip-existing) + outputs
 ├── run_single.sh                # Run one tool+dataset, then regenerate outputs
+├── validation.sh                # SHACL validation: prepare, check, benchmark
 └── generate_outputs.sh          # Reports + comparison + graphs + site from existing JSONs
 
 tool-configs/{tool}/pyproject.toml   # Exact Python version + dependencies per tool

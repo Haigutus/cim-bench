@@ -6,7 +6,8 @@ import matplotlib.pyplot as plt
 import matplotlib
 from pathlib import Path
 
-from benchmark_data import average_query, dataset_label, export_label, load_benchmarks
+from benchmark_data import (average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
+                            load_benchmarks, load_validation)
 
 matplotlib.use('Agg')
 
@@ -348,6 +349,41 @@ def plot_cli(cli_data, dataset_sizes, output_dir):
         plt.close()
 
 
+def plot_validation(tools, output_dir):
+    """Time per engine for every large entry. Hatched: not exactly the expected results."""
+    entries = large_entries(tools)
+    all_times = [entry["time"] for data in tools.values() for manifest in data["manifests"].values()
+                 for entry in manifest["entries"].values() if entry["large"] and entry["time"] is not None]
+    if not all_times:
+        return
+
+    fig, axes = plt.subplots(len(entries), 1, figsize=(12, 0.9 + 0.42 * len(tools) * len(entries)), squeeze=False, sharex=True)
+    for ax, (manifest, name, label, triples, _) in zip(axes[:, 0], entries):
+        engines = by_time(tools, manifest, name)
+        found = [(tool, entry) for tool, entry in engines if entry["time"] is not None]
+        without = "".join(f"\n{tool}: {entry['reason']}" for tool, entry in engines if entry["time"] is None)
+        times = [entry["time"] for _, entry in found]
+        bars = ax.barh([tool for tool, _ in found], times, color=[entry["color"] for _, entry in found])
+        for bar, (_, entry) in zip(bars, found):
+            if different := difference(entry):
+                bar.set_hatch("//")
+                bar.set_edgecolor("white")
+            ax.text(bar.get_width() * 1.05, bar.get_y() + bar.get_height() / 2,
+                    format_time(entry["time"]) + (f" ({different})" if different else ""), va="center", fontsize=9)
+        ax.set_xscale("log")
+        ax.set_xlim(min(all_times) / 2, max(all_times) * 6)
+        ax.xaxis.set_major_formatter(lambda seconds, _: f"{seconds:g} s")
+        ax.set_title(f"{label} ({triples:,} triples){without}", fontsize=11, fontweight="bold")
+        ax.grid(axis="x", alpha=0.3)
+
+    axes[-1, 0].set_xlabel("Load data, load shapes, validate (log scale)")
+    fig.suptitle("SHACL Validation", fontsize=14, fontweight="bold")
+    plt.tight_layout(rect=(0, 0, 1, 0.99))
+    plt.savefig(output_dir / "validation_comparison.svg", format="svg", bbox_inches="tight")
+    print("   → validation_comparison.svg")
+    plt.close()
+
+
 def main(results_dir=None):
     if results_dir is None:
         results_dir = Path("results")
@@ -378,6 +414,10 @@ def main(results_dir=None):
     if cli_data:
         print("   CLI tools (separate family):")
         plot_cli(cli_data, dataset_sizes, graphs_dir)
+
+    if validation := load_validation(results_dir):
+        print("   SHACL validation:")
+        plot_validation(validation, graphs_dir)
 
     print(f"\n✅ Graph generation complete!\n   Location: {graphs_dir}/")
 

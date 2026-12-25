@@ -59,7 +59,7 @@ class JenaAdapter(SparqlAdapter):
 
     @classmethod
     def get_tags(cls):
-        return ["parser", "serializer", "query", "sparql", "triplestore", "java"]
+        return ["parser", "serializer", "validator", "query", "sparql", "triplestore", "java"]
 
     def load(self, dataset_key: str):
         """Load all files into one in-memory model."""

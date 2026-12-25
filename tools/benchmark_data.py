@@ -3,11 +3,11 @@
 Organizes pytest-benchmark output for the graph and site generators.
 Library and CLI tools are separate families (extra_info["tool_type"] ==
 "cli" marks CLI records; absence means library) - their measurements are
-not comparable.
+not comparable. SHACL validation ("validation") has its own loader.
 """
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 
@@ -51,7 +51,7 @@ def load_benchmarks(results_dir):
 
         for bench in parsed["benchmarks"]:
             extra = bench.get("extra_info", {})
-            if "dataset" not in extra or "display_name" not in extra:
+            if "dataset" not in extra or "display_name" not in extra or extra.get("tool_type") == "validation":
                 continue
 
             dataset = extra["dataset"]
@@ -110,6 +110,91 @@ def average_query(tools, tool):
 def export_label(tool, data):
     """Name for an export chart, with a star if it does not have the data of the source."""
     return tool + " *" * bool(data["export"]["differences"])
+
+
+def load_validation(results_dir):
+    """
+    Load the results of benchmarks/shacl_validation.py.
+
+    Returns:
+        dict: tool -> {"color", "tags", "version", "input", "note", "manifests"}, where
+        manifests[manifest] = {
+            "entries": {entry: extra_info of the benchmark, and "time" in seconds,
+                        or None if the entry has no time and a "reason"},
+            "same": number of entries with exactly the expected results,
+        }
+    """
+    tools = {}
+    for json_file in sorted(Path(results_dir).glob("*_validation_benchmark.json")):
+        parsed = json.loads(json_file.read_text() or '{"benchmarks": []}')
+        records = [{**bench["extra_info"], "time": bench["stats"]["mean"]} for bench in parsed["benchmarks"]]
+        for extra in records + [{**entry, "time": None} for entry in parsed.get("not_timed", [])]:
+            tool = tools.setdefault(extra["display_name"], {
+                "color": extra["color"], "tags": extra["tags"], "version": extra["library_version"],
+                "input": extra["input"], "note": extra["note"], "manifests": {}})
+            manifest = tool["manifests"].setdefault(extra["dataset"], {"entries": {}, "same": 0})
+            manifest["entries"][extra["entry"]] = extra
+            manifest["same"] += extra["time"] is not None and not difference(extra)
+    return tools
+
+
+def large_entries(tools):
+    """
+    The entries that are large enough to compare times.
+
+    Returns:
+        list of (manifest, entry, label, triples, expected results), largest first
+    """
+    found = {(manifest, name, entry["label"], entry["triples"], entry["expected_results"])
+             for tool in tools.values() for manifest, data in tool["manifests"].items()
+             for name, entry in data["entries"].items() if entry["large"]}
+    return sorted(found, key=lambda entry: -entry[3])
+
+
+def by_time(tools, manifest, name):
+    """The engines that ran an entry, fastest first and those without a time last: [(tool, entry)]"""
+    found = [(tool, entry) for tool, data in tools.items()
+             if (entry := data["manifests"].get(manifest, {"entries": {}})["entries"].get(name))]
+    return sorted(found, key=lambda item: item[1]["time"] or float("inf"))
+
+
+def score(result):
+    """Text: in how many entries of a manifest an engine found exactly the expected results."""
+    reasons = Counter(entry["reason"] for entry in result["entries"].values() if entry["time"] is None)
+    if reasons.total() == len(result["entries"]):
+        return ", ".join(reasons) or "–"
+    text = f"{result['same']} of {len(result['entries'])}"
+    return text + "".join(f", {count} × {reason}" for reason, count in reasons.items())
+
+
+def validation_note(tools):
+    """How to read the times of the validation."""
+    xml = ", ".join(sorted(name for name, tool in tools.items() if tool["input"] == "CIM XML"))
+    inputs = f"Input: CIM XML for {xml}. For the others N-Quads that triplets wrote before. " if xml else ""
+    return (f"Total: load the data, load the shapes, validate. {inputs}"
+            "A step without a time (–) is part of Validate. An entry where no results are expected shows how fast "
+            "an engine is, but not that it is correct."
+            + "".join(f" {name}: {tool['note']}." for name, tool in sorted(tools.items()) if tool["note"]))
+
+
+def step_time(entry, step):
+    return format_time(entry["steps"][step]) if entry["steps"][step] else "–"
+
+
+def difference(entry):
+    """Text for a result that is not the expected one, "" if it is."""
+    parts = [f"{entry[key]:,} {word}" for key, word in
+             (("missing_results", "missing"), ("extra_results", "extra")) if entry[key]]
+    return ", ".join(parts)
+
+
+def results_text(entry):
+    """All that a table says about the results of an entry."""
+    if entry["time"] is None:
+        return entry["reason"]
+    correct = f"all {entry['expected_results']:,}" if entry["expected_results"] else "none expected"
+    skipped = f", skips {entry['skipped_rules']} rules" if entry["skipped_rules"] else ""
+    return (difference(entry) or correct) + skipped
 
 
 def dataset_label(dataset, dataset_sizes):
