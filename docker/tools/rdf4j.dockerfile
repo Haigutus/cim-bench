@@ -39,4 +39,5 @@ ENV PATH="/app/.venv/bin:${PATH}"
 
 WORKDIR /benchmarks
 
-CMD ["python", "run_validation.py", "rdf4j"]
+CMD ["pytest", "docker_rdf4j_svedala_benchmark.py", "--benchmark-only", \
+     "--benchmark-json=/output/rdf4j_svedala_benchmark.json"]

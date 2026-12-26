@@ -23,8 +23,7 @@ from pathlib import Path
 import jpype
 import jpype.imports
 
-from datasets import BASE_IRI, cim_namespace, dataset_files
-from sparql_adapter import SparqlAdapter
+from rdf4j_adapter import Rdf4jAdapter
 
 REPO_ID = "cim-bench"
 
@@ -46,8 +45,8 @@ REPO_CONFIG_TTL = """
 """
 
 
-class GraphDBAdapter(SparqlAdapter):
-    """Adapter for embedded Ontotext GraphDB using JPype bridge."""
+class GraphDBAdapter(Rdf4jAdapter):
+    """Adapter for embedded Ontotext GraphDB: loads, queries and exports as RDF4J does."""
 
     _jvm_started = False
 
@@ -73,24 +72,12 @@ class GraphDBAdapter(SparqlAdapter):
         return "unknown"
 
     @classmethod
-    def get_dependencies(cls) -> dict:
-        from importlib.metadata import version
-        deps = {"jpype1": version("jpype1")}
-        if jpype.isJVMStarted():
-            deps["java"] = str(jpype.java.lang.System.getProperty("java.version"))
-        return deps
-
-    @classmethod
     def get_display_name(cls) -> str:
         return "GraphDB"
 
     @classmethod
     def get_color(cls) -> str:
         return "#2c3e50"  # Navy
-
-    @classmethod
-    def get_tags(cls):
-        return ["parser", "serializer", "validator", "query", "sparql", "triplestore", "java"]
 
     def _create_repository(self, config=REPO_CONFIG_TTL):
         """Create a fresh embedded GraphDB repository in a temp directory."""
@@ -119,36 +106,3 @@ class GraphDBAdapter(SparqlAdapter):
             self.manager.shutDown()
             self.work_dir.cleanup()
             self.manager = None
-
-    def load(self, dataset_key: str):
-        """Load all dataset files into a fresh embedded GraphDB repository."""
-        from java.io import File
-        from org.eclipse.rdf4j.rio import RDFFormat
-
-        self.cim_namespace = cim_namespace(dataset_key)
-        self._create_repository()
-        for path in dataset_files(dataset_key):
-            self.connection.add(File(str(path)), BASE_IRI, RDFFormat.RDFXML)
-        return self
-
-    def count_rows(self, query):
-        result = self.connection.prepareTupleQuery(query).evaluate()
-        count = 0
-        while result.hasNext():
-            result.next()
-            count += 1
-        result.close()
-        return count
-
-    def get_load_metrics(self, loaded_obj):
-        return {"triples": int(loaded_obj.connection.size())}
-
-    def export(self, loaded_obj, output_path):
-        """Export the repository to RDF/XML via RDF4J RIO."""
-        from org.eclipse.rdf4j.rio import Rio, RDFFormat
-        from java.io import FileOutputStream
-
-        out = FileOutputStream(str(output_path))
-        loaded_obj.connection.export(Rio.createWriter(RDFFormat.RDFXML, out))
-        out.close()
-        return output_path
