@@ -29,7 +29,7 @@ class RudofAdapter(SparqlAdapter):
 
     @classmethod
     def get_color(cls):
-        return "#7f3b08"  # Dark brown, as in rudof_validator.py
+        return "#7f7f7f"  # Tab10 gray, as in rudof_validator.py
 
     @classmethod
     def get_tags(cls):
