@@ -464,6 +464,7 @@ dependencies = [
     { name = "oxrdflib" },
     { name = "psutil" },
     { name = "pypowsybl" },
+    { name = "pyrudof" },
     { name = "pytest" },
     { name = "pytest-benchmark" },
     { name = "rdflib" },
@@ -485,6 +486,7 @@ requires-dist = [
     { name = "oxrdflib", specifier = ">=0.5.0" },
     { name = "psutil", specifier = ">=7.2.2" },
     { name = "pypowsybl", specifier = ">=1.17" },
+    { name = "pyrudof", specifier = ">=0.3.50" },
     { name = "pytest", specifier = ">=9.0.2" },
     { name = "pytest-benchmark", specifier = ">=5.2.3" },
     { name = "rdflib", specifier = ">=7.6.0" },
@@ -2857,6 +2859,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/7a/faad58c948947b217fcf06f80d308fff27bab5730ad6c9cd4c35bcf8bc90/pyproj-3.8.0-cp315-cp315t-win32.whl", hash = "sha256:0ff22ad49d1f59e18a57384926aabcb0ee8bbe9213e5abe375fd18b1b6ace194", size = 6471511, upload-time = "2026-09-05T20:05:04.113Z" },
     { url = "https://files.pythonhosted.org/packages/cf/a8/5ed4f4042031e13a0fede12e81af1e4143102221c373f966a24f38b0d284/pyproj-3.8.0-cp315-cp315t-win_amd64.whl", hash = "sha256:d5a408b215ef98c9ae19e58ec512360b8ad9b25f8792138f983a58d159ac7157", size = 6940114, upload-time = "2026-09-05T20:05:05.737Z" },
     { url = "https://files.pythonhosted.org/packages/12/14/9c291ad92b565629cf4eacee72cbc8071ca8d93c9d719b47f304b1b2ea76/pyproj-3.8.0-cp315-cp315t-win_arm64.whl", hash = "sha256:bbf8a786ebfa9a904802dfde0e95e1325df8efbb573a19686c1937499a8f04e8", size = 6843958, upload-time = "2026-09-05T20:05:07.527Z" },
+]
+
+[[package]]
+name = "pyrudof"
+version = "0.3.50"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/3d/41/49ed1c82a363b0d59a3672475798b89eb781661cdda9e2202957cf288ce0/pyrudof-0.3.50.tar.gz", hash = "sha256:652c80d008e6aad043512dbf91692c921fd1930809d984e87f603a1375d46d36", size = 9159167, upload-time = "2026-12-19T08:03:36.185Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/de/e7/f9321898fcafd03a63222e0dffddcae4da84166d7061f129d7a23b5a8200/pyrudof-0.3.50-cp310-abi3-macosx_13_0_arm64.whl", hash = "sha256:5d0cf7438c9c4d5e69e97c71ea0dc7a33d65bb9c46ea3968297ef8bd78a6e356", size = 19910375, upload-time = "2026-12-19T08:03:20.671Z" },
+    { url = "https://files.pythonhosted.org/packages/08/b0/7cbf7521571ba00a8560b61e613bcb7611f0e1570bdbeba0cf8480236dc4/pyrudof-0.3.50-cp310-abi3-macosx_13_0_x86_64.whl", hash = "sha256:0fd8495f2479f9917e87c9918c56571357d1b3e17daa9e655c52db3eefeae96f", size = 20708738, upload-time = "2026-12-19T08:03:23.662Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/2f/c18e157e3ba89030f03cefd2aba67e23f88ec1c9ac6644ff131c74f7d9c5/pyrudof-0.3.50-cp310-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:0d712faf05f04df008e0e9e70e7dea9d02aebda70ebf5fad8f68b93ec807a75f", size = 27767750, upload-time = "2026-12-19T08:03:26.602Z" },
+    { url = "https://files.pythonhosted.org/packages/3e/84/0f250cb54f9abb4c41ce88f337ac8d3d0fe4f6a064449f684e4e6978fd81/pyrudof-0.3.50-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:d87d70de6e1fc87a4292bc7102a21243ea0e69ce27ff7556fff3b06169741e6b", size = 28413862, upload-time = "2026-12-19T08:03:29.591Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/9a/8109250e2b6ea4f0c671475784149de7de0b9d71bd1c92f5447935aa9cac/pyrudof-0.3.50-cp310-abi3-win_amd64.whl", hash = "sha256:2a02bae0fb8a5456178935f89b89c3d193a4e1fbaeb5240796d977c72ac66215", size = 21287993, upload-time = "2026-12-19T08:03:33.303Z" },
 ]
 
 [[package]]
