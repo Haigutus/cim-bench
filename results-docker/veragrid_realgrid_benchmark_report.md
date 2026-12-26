@@ -104,10 +104,10 @@
 
 ### Veragrid Export Realgrid
 
-- **Mean time**: 16.04 s
-- **Min time**: 15.75 s
-- **Max time**: 16.43 s
-- **Std dev**: 298.6 ms
+- **Mean time**: 15.70 s
+- **Min time**: 15.34 s
+- **Max time**: 16.15 s
+- **Std dev**: 383.7 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -118,4 +118,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'enumeration values': 40076}
 - Export Differences: {'enumeration values': '40076 of 41423'}
-- Exported Mb: 3.9
+- Exported Mb: 80.0
