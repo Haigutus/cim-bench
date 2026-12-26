@@ -6,113 +6,117 @@
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.13.14
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Results
 
 ### Pypowsybl Load Svedala
 
-- **Mean time**: 428.4 ms
-- **Min time**: 401.3 ms
-- **Max time**: 450.5 ms
-- **Std dev**: 24.8 ms
+- **Mean time**: 302.0 ms
+- **Min time**: 260.4 ms
+- **Max time**: 342.0 ms
+- **Std dev**: 32.5 ms
 - **Rounds**: 5
 
 **Metrics**:
-- Memory Mb: 1566.6
-- Buses: 105
-- Lines: 97
-- Ac Lines: 90
-- Dangling Lines: 7
-- Generators: 39
-- Loads: 73
-- Substations: 57
-- Dataset Size Mb: 7.3
-- Cgmes Version: 3.0
 - Library: pypowsybl
-- Library Version: 1.15.0
-- Library Dependencies: {'prettytable': '3.18.0', 'pandas': '3.0.3', 'networkx': '3.6.1'}
 - Dataset: svedala
 - Display Name: PyPowSyBl
 - Color: #ff7f0e
 - Tags: ['parser', 'serializer', 'query', 'powerflow-tool', 'python', 'java']
+- Library Version: 1.18.0
+- Library Dependencies: {'prettytable': '3.19.0', 'pandas': '3.1.2', 'networkx': '3.7'}
+- Dataset Size Mb: 7.3
+- Cgmes Version: 3.0
+- Loaded Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 100, 'Terminal.TopologicalNode': None, 'BaseVoltage.nominalVoltage': None, 'SynchronousMachine': 39, 'Substation': 57}
+- Not Comparable: {'Substation': 'PowSyBl joins substations that a transformer connects', 'SvVoltage.v': 'one voltage per bus that PowSyBl calculates', 'Terminal.TopologicalNode': 'PowSyBl calculates the topology itself', 'BaseVoltage.nominalVoltage': 'becomes a value of the voltage level'}
+- Lines: 97
+- Generators: 39
+- Loads: 73
+- Substations: 57
+- Buses: 105
+- Memory Mb: 192.2
+- Peak Memory Mb: 192.2
 
 ### Pypowsybl Get Lines
 
-- **Mean time**: 292.9 μs
-- **Min time**: 280.3 μs
-- **Max time**: 449.3 μs
-- **Std dev**: 8.3 μs
-- **Rounds**: 1173
+- **Mean time**: 412.8 μs
+- **Min time**: 399.4 μs
+- **Max time**: 690.2 μs
+- **Std dev**: 16.6 μs
+- **Rounds**: 2083
 
 **Metrics**:
-- Line Count: 90
-- Query Type: get_lines
 - Library: pypowsybl
 - Dataset: svedala
 - Display Name: PyPowSyBl
 - Color: #ff7f0e
+- Query Type: get_lines
+- Line Count: 97
 
 ### Pypowsybl Get Generators
 
-- **Mean time**: 265.9 μs
-- **Min time**: 254.3 μs
-- **Max time**: 380.5 μs
-- **Std dev**: 9.4 μs
-- **Rounds**: 1810
+- **Mean time**: 243.5 μs
+- **Min time**: 229.3 μs
+- **Max time**: 1.6 ms
+- **Std dev**: 41.7 μs
+- **Rounds**: 3177
 
 **Metrics**:
-- Generator Count: 39
-- Query Type: get_generators
 - Library: pypowsybl
 - Dataset: svedala
 - Display Name: PyPowSyBl
 - Color: #ff7f0e
+- Query Type: get_generators
+- Generator Count: 39
 
 ### Pypowsybl Get Loads
 
-- **Mean time**: 194.2 μs
-- **Min time**: 176.3 μs
-- **Max time**: 10.4 ms
-- **Std dev**: 241.3 μs
-- **Rounds**: 1791
+- **Mean time**: 168.7 μs
+- **Min time**: 162.4 μs
+- **Max time**: 699.2 μs
+- **Std dev**: 12.3 μs
+- **Rounds**: 4105
 
 **Metrics**:
-- Load Count: 73
-- Query Type: get_loads
 - Library: pypowsybl
 - Dataset: svedala
 - Display Name: PyPowSyBl
 - Color: #ff7f0e
+- Query Type: get_loads
+- Load Count: 73
 
 ### Pypowsybl Get Substations
 
-- **Mean time**: 120.9 μs
-- **Min time**: 113.0 μs
-- **Max time**: 674.6 μs
-- **Std dev**: 12.8 μs
-- **Rounds**: 3644
+- **Mean time**: 108.2 μs
+- **Min time**: 97.3 μs
+- **Max time**: 37.1 ms
+- **Std dev**: 440.8 μs
+- **Rounds**: 7042
 
 **Metrics**:
-- Substation Count: 57
-- Query Type: get_substations
 - Library: pypowsybl
 - Dataset: svedala
 - Display Name: PyPowSyBl
 - Color: #ff7f0e
+- Query Type: get_substations
+- Substation Count: 57
 
 ### Pypowsybl Export Svedala
 
-- **Mean time**: 138.0 ms
-- **Min time**: 136.6 ms
-- **Max time**: 141.8 ms
-- **Std dev**: 1.7 ms
-- **Rounds**: 8
+- **Mean time**: 120.7 ms
+- **Min time**: 119.3 ms
+- **Max time**: 122.4 ms
+- **Std dev**: 1.0 ms
+- **Rounds**: 9
 
 **Metrics**:
 - Library: pypowsybl
 - Dataset: svedala
-- Operation: export
 - Display Name: PyPowSyBl
 - Color: #ff7f0e
+- Operation: export
+- Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 196, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 8, 'enumeration values': 270}
+- Export Differences: {'SvVoltage.v': '196 of 118', 'BaseVoltage.nominalVoltage': '8 of 20', 'enumeration values': '270 of 399'}
+- Exported Mb: 7.1

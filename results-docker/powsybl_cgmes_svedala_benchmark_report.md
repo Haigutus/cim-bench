@@ -6,112 +6,117 @@
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.13.14
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Results
 
 ### Powsybl Cgmes Load Svedala
 
-- **Mean time**: 252.8 ms
-- **Min time**: 224.6 ms
-- **Max time**: 326.0 ms
-- **Std dev**: 41.7 ms
+- **Mean time**: 190.0 ms
+- **Min time**: 174.1 ms
+- **Max time**: 230.5 ms
+- **Std dev**: 23.5 ms
 - **Rounds**: 5
 
 **Metrics**:
-- Memory Mb: 467.6
-- Triples: 95499
-- Lines: 97
-- Generators: 39
-- Loads: 73
-- Substations: 57
-- Dataset Size Mb: 7.3
-- Cgmes Version: 3.0
 - Library: powsybl_cgmes
-- Library Version: 7.1.1
-- Library Dependencies: {'jpype1': '1.7.1', 'java': '21.0.11'}
-- Java Version: 21.0.11
 - Dataset: svedala
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
 - Tags: ['parser', 'serializer', 'query', 'sparql', 'triplestore', 'java']
+- Library Version: 7.5.1
+- Library Dependencies: {'jpype1': '1.8.1', 'java': '25.0.5.1'}
+- Dataset Size Mb: 7.3
+- Cgmes Version: 3.0
+- Loaded Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'SynchronousMachine': 39, 'Substation': 57}
+- Not Comparable: {}
+- Lines: 97
+- Generators: 39
+- Loads: 73
+- Substations: 57
+- Java Version: 25.0.5.1
+- Memory Mb: 247.1
+- Peak Memory Mb: 247.1
 
 ### Powsybl Cgmes Get Lines
 
-- **Mean time**: 8.3 ms
-- **Min time**: 4.4 ms
-- **Max time**: 32.9 ms
-- **Std dev**: 4.9 ms
-- **Rounds**: 44
+- **Mean time**: 5.6 ms
+- **Min time**: 2.7 ms
+- **Max time**: 15.3 ms
+- **Std dev**: 3.0 ms
+- **Rounds**: 48
 
 **Metrics**:
-- Line Count: 97
-- Query Type: get_lines
 - Library: powsybl_cgmes
 - Dataset: svedala
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_lines
+- Line Count: 97
 
 ### Powsybl Cgmes Get Generators
 
-- **Mean time**: 110.1 μs
-- **Min time**: 51.9 μs
-- **Max time**: 2.6 ms
-- **Std dev**: 105.3 μs
-- **Rounds**: 1587
+- **Mean time**: 2.6 ms
+- **Min time**: 913.2 μs
+- **Max time**: 36.3 ms
+- **Std dev**: 2.9 ms
+- **Rounds**: 168
 
 **Metrics**:
-- Generator Count: 39
-- Query Type: get_generators
 - Library: powsybl_cgmes
 - Dataset: svedala
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_generators
+- Generator Count: 39
 
 ### Powsybl Cgmes Get Loads
 
-- **Mean time**: 161.8 μs
-- **Min time**: 117.5 μs
-- **Max time**: 1.1 ms
-- **Std dev**: 61.3 μs
-- **Rounds**: 1651
+- **Mean time**: 539.9 μs
+- **Min time**: 317.5 μs
+- **Max time**: 40.5 ms
+- **Std dev**: 2.0 ms
+- **Rounds**: 406
 
 **Metrics**:
-- Load Count: 73
-- Query Type: get_loads
 - Library: powsybl_cgmes
 - Dataset: svedala
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_loads
+- Load Count: 73
 
 ### Powsybl Cgmes Get Substations
 
-- **Mean time**: 74.5 μs
-- **Min time**: 31.4 μs
-- **Max time**: 59.7 ms
-- **Std dev**: 1.3 ms
-- **Rounds**: 2388
+- **Mean time**: 480.8 μs
+- **Min time**: 244.6 μs
+- **Max time**: 1.8 ms
+- **Std dev**: 263.4 μs
+- **Rounds**: 449
 
 **Metrics**:
-- Substation Count: 57
-- Query Type: get_substations
 - Library: powsybl_cgmes
 - Dataset: svedala
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_substations
+- Substation Count: 57
 
 ### Powsybl Cgmes Export Svedala
 
-- **Mean time**: 168.5 ms
-- **Min time**: 132.9 ms
-- **Max time**: 215.9 ms
-- **Std dev**: 34.6 ms
-- **Rounds**: 5
+- **Mean time**: 148.8 ms
+- **Min time**: 129.7 ms
+- **Max time**: 173.0 ms
+- **Std dev**: 18.8 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Library: powsybl_cgmes
 - Dataset: svedala
-- Operation: export
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Operation: export
+- Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'enumeration values': 399}
+- Export Differences: {}
+- Exported Mb: 7.3

@@ -50,7 +50,7 @@ def plot_dataset(dataset_name, tools_data, output_dir):
     ax3.grid(axis='y', alpha=0.3, which='both')
     for i, v in enumerate(query_times):
         if v > 0:
-            ax3.text(i, v, f'{v:.2f} ms', ha='center', va='bottom', fontsize=9)
+            ax3.text(i, v, format_time(v / 1000), ha='center', va='bottom', fontsize=9)
 
     # Tilt tool names so they don't overlap
     for ax in fig.get_axes():
@@ -228,7 +228,7 @@ def plot_cross_dataset(data, dataset_sizes, output_dir):
         ax.grid(axis='x', alpha=0.3, which='both')
 
         for i, (bar, val) in enumerate(zip(bars, values)):
-            ax.text(val, i, f' {val:.3f} ms', va='center', fontsize=10)
+            ax.text(val, i, ' ' + format_time(val / 1000), va='center', fontsize=10)
 
     fig.suptitle('Query Performance Comparison', fontsize=14, fontweight='bold', y=0.995)
     plt.tight_layout()

@@ -1,40 +1,40 @@
 {
     "machine_info": {
-        "node": "dbfa1af84caa",
+        "node": "002d9838dea8",
         "processor": "",
         "machine": "x86_64",
-        "python_compiler": "Clang 22.1.3 ",
+        "python_compiler": "Clang 23.1.3 ",
         "python_implementation": "CPython",
-        "python_implementation_version": "3.13.14",
-        "python_version": "3.13.14",
+        "python_implementation_version": "3.14.11",
+        "python_version": "3.14.11",
         "python_build": [
             "main",
-            "Jun 23 2026 15:18:27"
+            "Dec 15 2026 20:42:21"
         ],
-        "release": "7.1.3-100.fc43.x86_64",
+        "release": "7.3.8-300.fc45.x86_64",
         "system": "Linux",
         "cpu": {
-            "python_version": "3.13.14.final.0 (64 bit)",
+            "python_version": "3.14.11.final.0 (64 bit)",
             "cpuinfo_version": [
-                9,
-                0,
-                0
+                10,
+                1,
+                1
             ],
-            "cpuinfo_version_string": "9.0.0",
+            "cpuinfo_version_string": "10.1.1",
             "arch": "X86_64",
             "bits": 64,
             "count": 24,
             "arch_string_raw": "x86_64",
             "vendor_id_raw": "AuthenticAMD",
             "brand_raw": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
-            "hz_advertised_friendly": "1.5887 GHz",
-            "hz_actual_friendly": "1.5887 GHz",
+            "hz_advertised_friendly": "605.2640 MHz",
+            "hz_actual_friendly": "605.2640 MHz",
             "hz_advertised": [
-                1588654000,
+                605264000,
                 0
             ],
             "hz_actual": [
-                1588654000,
+                605264000,
                 0
             ],
             "model": 36,
@@ -242,17 +242,7 @@
             "params": null,
             "param": null,
             "extra_info": {
-                "memory_mb": "2646.2",
-                "triples": 1146183,
-                "dataset_size_mb": 86.5,
-                "cgmes_version": "2.4.15",
                 "library": "gmss",
-                "library_version": "10.1.1.0",
-                "library_dependencies": {
-                    "dotnet": "10.0.9",
-                    "GridLab.Abp.Rdf": "10.1.1.0",
-                    "Volo.Abp.Core": "10.1.1.0"
-                },
                 "dataset": "realgrid",
                 "display_name": "GMSS CIM",
                 "color": "#512bd4",
@@ -261,7 +251,32 @@
                     "query",
                     "sparql",
                     "c#"
-                ]
+                ],
+                "library_version": "10.1.1.229",
+                "library_dependencies": {
+                    "dotnet": "10.0.16",
+                    "GridLab.Abp.Rdf": "10.1.1.585",
+                    "Volo.Abp.Core": "10.1.1",
+                    "dotNetRdf.Core": "3.5.1"
+                },
+                "dataset_size_mb": 86.5,
+                "cgmes_version": "2.4.15",
+                "loaded_counts": {
+                    "ACLineSegment.r": 7561,
+                    "EnergyConsumer.p": 6687,
+                    "SvVoltage.v": 6258,
+                    "Terminal.TopologicalNode": 26488,
+                    "SynchronousMachine": 1347,
+                    "Substation": 4875
+                },
+                "not_comparable": {},
+                "lines": 7561,
+                "generators": 1347,
+                "loads": 6687,
+                "substations": 4875,
+                "triples": 1080282,
+                "memory_mb": 2766.7,
+                "peak_memory_mb": 2766.7
             },
             "options": {
                 "disable_gc": false,
@@ -269,36 +284,208 @@
                 "min_rounds": 5,
                 "max_time": 1.0,
                 "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
                 "warmup": false
             },
             "stats": {
-                "min": 11.567386485054158,
-                "max": 12.19810758694075,
-                "mean": 11.830622018990107,
-                "stddev": 0.24795282519358885,
+                "min": 14.619770517922007,
+                "max": 16.521892164018936,
+                "mean": 15.71154568840284,
+                "stddev": 0.7204245108836472,
                 "rounds": 5,
-                "median": 11.808397750952281,
-                "iqr": 0.36369366850703955,
-                "q1": 11.631046776747098,
-                "q3": 11.994740445254138,
+                "median": 15.888899008044973,
+                "iqr": 0.9385197275842074,
+                "q1": 15.246135503461119,
+                "q3": 16.184655231045326,
                 "iqr_outliers": 0,
                 "stddev_outliers": 2,
                 "outliers": "2;0",
-                "ld15iqr": 11.567386485054158,
-                "hd15iqr": 12.19810758694075,
-                "ops": 0.08452640938023669,
-                "total": 59.153110094950534,
+                "ld15iqr": 14.619770517922007,
+                "hd15iqr": 16.521892164018936,
+                "ops": 0.063647461544037,
+                "total": 78.5577284420142,
                 "data": [
-                    12.19810758694075,
-                    11.926951398025267,
-                    11.652266873978078,
-                    11.567386485054158,
-                    11.808397750952281
+                    15.454923831974156,
+                    16.521892164018936,
+                    14.619770517922007,
+                    15.888899008044973,
+                    16.072242920054123
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_gmss_get_generators",
+            "fullname": "docker_gmss_realgrid_benchmark.py::test_gmss_get_generators",
+            "params": null,
+            "param": null,
+            "extra_info": {
+                "library": "gmss",
+                "dataset": "realgrid",
+                "display_name": "GMSS CIM",
+                "color": "#512bd4",
+                "query_type": "get_generators",
+                "generator_count": 1347
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.051058626966550946,
+                "max": 0.07795235991943628,
+                "mean": 0.05957595944431994,
+                "stddev": 0.0073779322037335685,
+                "rounds": 17,
+                "median": 0.056954890955239534,
+                "iqr": 0.005815818993141875,
+                "q1": 0.054851184017024934,
+                "q3": 0.06066700301016681,
+                "iqr_outliers": 2,
+                "stddev_outliers": 3,
+                "outliers": "3;2",
+                "ld15iqr": 0.051058626966550946,
+                "hd15iqr": 0.06645022297743708,
+                "ops": 16.78529409055688,
+                "total": 1.012791310553439,
+                "data": [
+                    0.056954890955239534,
+                    0.060103400028310716,
+                    0.06198078102897853,
+                    0.059966711909510195,
+                    0.06009656598325819,
+                    0.060229077003896236,
+                    0.06645022297743708,
+                    0.07795235991943628,
+                    0.0747439080150798,
+                    0.051058626966550946,
+                    0.054433314013294876,
+                    0.05301892594434321,
+                    0.0552160699153319,
+                    0.0560860208934173,
+                    0.0539002480218187,
+                    0.0556097129592672,
+                    0.05499047401826829
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_gmss_get_loads",
+            "fullname": "docker_gmss_realgrid_benchmark.py::test_gmss_get_loads",
+            "params": null,
+            "param": null,
+            "extra_info": {
+                "library": "gmss",
+                "dataset": "realgrid",
+                "display_name": "GMSS CIM",
+                "color": "#512bd4",
+                "query_type": "get_loads",
+                "load_count": 6687
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.8168844510801136,
+                "max": 1.5118669549701735,
+                "mean": 1.091176819591783,
+                "stddev": 0.3038736257776376,
+                "rounds": 5,
+                "median": 1.0045558459823951,
+                "iqr": 0.5220726319821551,
+                "q1": 0.8260239269875456,
+                "q3": 1.3480965589697007,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.8168844510801136,
+                "hd15iqr": 1.5118669549701735,
+                "ops": 0.9164417554013905,
+                "total": 5.455884097958915,
+                "data": [
+                    0.8290704189566895,
+                    1.5118669549701735,
+                    1.293506426969543,
+                    0.8168844510801136,
+                    1.0045558459823951
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_gmss_get_substations",
+            "fullname": "docker_gmss_realgrid_benchmark.py::test_gmss_get_substations",
+            "params": null,
+            "param": null,
+            "extra_info": {
+                "library": "gmss",
+                "dataset": "realgrid",
+                "display_name": "GMSS CIM",
+                "color": "#512bd4",
+                "query_type": "get_substations",
+                "substation_count": 4875
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.08236334100365639,
+                "max": 0.10881591099314392,
+                "mean": 0.09293554070172831,
+                "stddev": 0.00847114274872888,
+                "rounds": 10,
+                "median": 0.09015902254031971,
+                "iqr": 0.00771574501413852,
+                "q1": 0.08811187499668449,
+                "q3": 0.09582762001082301,
+                "iqr_outliers": 1,
+                "stddev_outliers": 3,
+                "outliers": "3;1",
+                "ld15iqr": 0.08236334100365639,
+                "hd15iqr": 0.10574228398036212,
+                "ops": 10.760146144836526,
+                "total": 0.9293554070172831,
+                "data": [
+                    0.10574228398036212,
+                    0.08236334100365639,
+                    0.08963680209126323,
+                    0.10881591099314392,
+                    0.08811187499668449,
+                    0.0859419119078666,
+                    0.08840122108813375,
+                    0.09383319795597345,
+                    0.09582762001082301,
+                    0.09068124298937619
                 ],
                 "iterations": 1
             }
         }
     ],
-    "datetime": "2026-07-16T15:39:07.341169+00:00",
-    "version": "5.2.3"
+    "datetime": "2026-12-26T10:09:57.430819+00:00",
+    "version": "5.3.1"
 }

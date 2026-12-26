@@ -6,110 +6,116 @@
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.14.6
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Results
 
 ### Veragrid Load Realgrid
 
-- **Mean time**: 10.80 s
-- **Min time**: 10.57 s
-- **Max time**: 11.11 s
-- **Std dev**: 228.4 ms
+- **Mean time**: 17.63 s
+- **Min time**: 17.48 s
+- **Max time**: 17.71 s
+- **Std dev**: 100.7 ms
 - **Rounds**: 5
 
 **Metrics**:
-- Memory Mb: 304.7
-- Lines: 7561
-- Generators: 1347
-- Loads: 6687
-- Substations: 4875
-- Cgmes Version: 2.4.15
-- Dataset Size Mb: 86.5
 - Library: veragrid
-- Library Version: 6.3.0
-- Library Dependencies: {'numpy': '2.4.6', 'PySide6': '6.11.1', 'requests': '2.34.2', 'urllib3': '2.7.0', 'websockets': '16.0', 'opencv-python': '5.0.0.93', 'packaging': '26.2', 'VeraGridEngine': '6.3.0'}
 - Dataset: realgrid
 - Display Name: VeraGrid
 - Color: #2ca02c
 - Tags: ['parser', 'serializer', 'query', 'powerflow-tool', 'python']
+- Library Version: 7.0.5
+- Library Dependencies: {'numpy': '2.5.5', 'mcp': '2.4.1', 'PySide6': '6.12.1', 'requests': '2.34.2', 'urllib3': '2.8.1', 'websockets': '17.4', 'opencv-python': '5.1.0.95', 'packaging': '26.4', 'VeraGridEngine': '7.0.5'}
+- Dataset Size Mb: 86.5
+- Cgmes Version: 2.4.15
+- Loaded Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'SynchronousMachine': 1347, 'Substation': 4875}
+- Not Comparable: {}
+- Lines: 7561
+- Generators: 1347
+- Loads: 6687
+- Substations: 4875
+- Memory Mb: 293.7
+- Peak Memory Mb: 293.7
 
 ### Veragrid Get Lines
 
-- **Mean time**: 0.1 μs
-- **Min time**: 0.0 μs
-- **Max time**: 0.9 μs
-- **Std dev**: 0.0 μs
-- **Rounds**: 106975
+- **Mean time**: 51.1 μs
+- **Min time**: 46.6 μs
+- **Max time**: 175.9 μs
+- **Std dev**: 3.3 μs
+- **Rounds**: 17657
 
 **Metrics**:
-- Line Count: 7561
-- Query Type: get_lines
 - Library: veragrid
 - Dataset: realgrid
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_lines
+- Line Count: 7561
 
 ### Veragrid Get Generators
 
-- **Mean time**: 0.1 μs
-- **Min time**: 0.1 μs
-- **Max time**: 17.8 μs
-- **Std dev**: 0.0 μs
-- **Rounds**: 198413
+- **Mean time**: 9.3 μs
+- **Min time**: 8.9 μs
+- **Max time**: 54.8 μs
+- **Std dev**: 0.6 μs
+- **Rounds**: 89759
 
 **Metrics**:
-- Generator Count: 1347
-- Query Type: get_generators
 - Library: veragrid
 - Dataset: realgrid
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_generators
+- Generator Count: 1347
 
 ### Veragrid Get Loads
 
-- **Mean time**: 0.1 μs
-- **Min time**: 0.1 μs
-- **Max time**: 1.2 μs
-- **Std dev**: 0.0 μs
-- **Rounds**: 57857
+- **Mean time**: 44.9 μs
+- **Min time**: 43.1 μs
+- **Max time**: 125.8 μs
+- **Std dev**: 1.9 μs
+- **Rounds**: 19273
 
 **Metrics**:
-- Load Count: 6687
-- Query Type: get_loads
 - Library: veragrid
 - Dataset: realgrid
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_loads
+- Load Count: 6687
 
 ### Veragrid Get Substations
 
-- **Mean time**: 0.1 μs
-- **Min time**: 0.1 μs
-- **Max time**: 5.2 μs
-- **Std dev**: 0.0 μs
-- **Rounds**: 105955
+- **Mean time**: 31.5 μs
+- **Min time**: 29.5 μs
+- **Max time**: 87.5 μs
+- **Std dev**: 1.5 μs
+- **Rounds**: 28220
 
 **Metrics**:
-- Substation Count: 4875
-- Query Type: get_substations
 - Library: veragrid
 - Dataset: realgrid
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_substations
+- Substation Count: 4875
 
 ### Veragrid Export Realgrid
 
-- **Mean time**: 16.73 s
-- **Min time**: 16.49 s
-- **Max time**: 17.02 s
-- **Std dev**: 196.1 ms
+- **Mean time**: 16.04 s
+- **Min time**: 15.75 s
+- **Max time**: 16.43 s
+- **Std dev**: 298.6 ms
 - **Rounds**: 5
 
 **Metrics**:
 - Library: veragrid
 - Dataset: realgrid
-- Operation: export
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Operation: export
+- Exported Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'enumeration values': 40076}
+- Export Differences: {'enumeration values': '40076 of 41423'}
+- Exported Mb: 3.9

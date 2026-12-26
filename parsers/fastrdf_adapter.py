@@ -9,10 +9,34 @@ License: BUSL-1.1, which is not open source. Use outside production is free, and
 that includes evaluation and testing, so also this benchmark.
 """
 
+from pathlib import Path
+
 from fastrdf import Model
 
-from datasets import BASE_IRI, cim_namespace, dataset_files
+from datasets import BASE_IRI, DATASETS, cim_namespace, dataset_files
 from sparql_adapter import SparqlAdapter
+
+_SHAPES = Path(__file__).parent.parent / "data" / "shapes"
+RDFS_FILES = {
+    "3.0": str(_SHAPES / "cgmes-3.0/CGMES/RDFS/61970-600-2_{}-AP-Voc-RDFS2020.rdf"),
+    "2.4.15": str(_SHAPES / "cgmes-2.4.15/CGMES/Original/RDFS/{}RDFSAugmented-v2_4_15-4Sep2020.rdf"),
+}
+
+# exported file -> ENTSO-E's definitions (RDFS) of what belongs in it
+EXPORT_PROFILES = {
+    "3.0": {
+        "EQ": ["Equipment", "Operation", "ShortCircuit", "EquipmentBoundary"],
+        "SSH": ["SteadyStateHypothesis"],
+        "TP": ["Topology"],
+        "SV": ["StateVariables"],
+    },
+    "2.4.15": {
+        "EQ": ["EquipmentProfileCoreOperationShortCircuit"],
+        "SSH": ["SteadyStateHypothesisProfile"],
+        "TP": ["TopologyProfile"],
+        "SV": ["StateVariableProfile"],
+    },
+}
 
 
 class FastrdfAdapter(SparqlAdapter):
@@ -20,6 +44,7 @@ class FastrdfAdapter(SparqlAdapter):
 
     def __init__(self):
         self.model = None
+        self.cgmes_version = None
 
     @classmethod
     def get_version(cls) -> str:
@@ -47,6 +72,7 @@ class FastrdfAdapter(SparqlAdapter):
     def load(self, dataset_key: str):
         """Load all files into one model."""
         self.cim_namespace = cim_namespace(dataset_key)
+        self.cgmes_version = DATASETS[dataset_key]["_metadata"]["cgmes_version"]
         self.model = Model()
         for path in dataset_files(dataset_key):
             self.model.read(str(path), base_iri=BASE_IRI)
@@ -56,6 +82,17 @@ class FastrdfAdapter(SparqlAdapter):
         return len(self.model.query(query))  # a polars DataFrame
 
     def export(self, loaded_obj, output_path):
-        """Export the model as one RDF/XML file."""
-        loaded_obj.model.write(str(output_path), format="rdf/xml")
+        """Export one CIM XML file per profile.
+
+        The definitions of the profiles are read in every export, as triplets
+        does with its schema. fastrdf warns about the data that it leaves out
+        of a file: that data belongs in the file of another profile.
+        """
+        model, version = loaded_obj.model, loaded_obj.cgmes_version
+        for profile, names in EXPORT_PROFILES[version].items():
+            graph = f"urn:profile:{profile}"
+            model.drop_graphs([graph])
+            model.read([RDFS_FILES[version].format(name) for name in names],
+                       format="rdf/xml", graph=graph)
+            model.write_cim_xml(str(output_path.parent / f"{profile}.xml"), profile_graph=graph)
         return output_path

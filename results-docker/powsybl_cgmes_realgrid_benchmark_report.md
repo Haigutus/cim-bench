@@ -6,112 +6,117 @@
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.13.14
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Results
 
 ### Powsybl Cgmes Load Realgrid
 
-- **Mean time**: 1.77 s
-- **Min time**: 1.72 s
-- **Max time**: 1.80 s
-- **Std dev**: 28.4 ms
+- **Mean time**: 1.69 s
+- **Min time**: 1.63 s
+- **Max time**: 1.76 s
+- **Std dev**: 55.3 ms
 - **Rounds**: 5
 
 **Metrics**:
-- Memory Mb: 2721.5
-- Triples: 1146183
-- Lines: 7561
-- Generators: 1347
-- Loads: 6687
-- Substations: 4875
-- Dataset Size Mb: 86.5
-- Cgmes Version: 2.4.15
 - Library: powsybl_cgmes
-- Library Version: 7.1.1
-- Library Dependencies: {'jpype1': '1.7.1', 'java': '21.0.11'}
-- Java Version: 21.0.11
 - Dataset: realgrid
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
 - Tags: ['parser', 'serializer', 'query', 'sparql', 'triplestore', 'java']
+- Library Version: 7.5.1
+- Library Dependencies: {'jpype1': '1.8.1', 'java': '25.0.5.1'}
+- Dataset Size Mb: 86.5
+- Cgmes Version: 2.4.15
+- Loaded Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'SynchronousMachine': 1347, 'Substation': 4875}
+- Not Comparable: {}
+- Lines: 7561
+- Generators: 1347
+- Loads: 6687
+- Substations: 4875
+- Java Version: 25.0.5.1
+- Memory Mb: 782.7
+- Peak Memory Mb: 782.7
 
 ### Powsybl Cgmes Get Lines
 
-- **Mean time**: 347.4 ms
-- **Min time**: 306.8 ms
-- **Max time**: 419.1 ms
-- **Std dev**: 46.2 ms
+- **Mean time**: 252.7 ms
+- **Min time**: 227.8 ms
+- **Max time**: 288.2 ms
+- **Std dev**: 25.8 ms
 - **Rounds**: 5
 
 **Metrics**:
-- Line Count: 7561
-- Query Type: get_lines
 - Library: powsybl_cgmes
 - Dataset: realgrid
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_lines
+- Line Count: 7561
 
 ### Powsybl Cgmes Get Generators
 
-- **Mean time**: 288.3 μs
-- **Min time**: 165.4 μs
-- **Max time**: 1.1 ms
-- **Std dev**: 110.0 μs
-- **Rounds**: 599
+- **Mean time**: 19.9 ms
+- **Min time**: 14.1 ms
+- **Max time**: 33.7 ms
+- **Std dev**: 5.7 ms
+- **Rounds**: 21
 
 **Metrics**:
-- Generator Count: 1347
-- Query Type: get_generators
 - Library: powsybl_cgmes
 - Dataset: realgrid
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_generators
+- Generator Count: 1347
 
 ### Powsybl Cgmes Get Loads
 
-- **Mean time**: 983.1 μs
-- **Min time**: 879.8 μs
-- **Max time**: 2.1 ms
-- **Std dev**: 111.3 μs
-- **Rounds**: 231
+- **Mean time**: 40.9 ms
+- **Min time**: 35.6 ms
+- **Max time**: 49.3 ms
+- **Std dev**: 3.1 ms
+- **Rounds**: 24
 
 **Metrics**:
-- Load Count: 6687
-- Query Type: get_loads
 - Library: powsybl_cgmes
 - Dataset: realgrid
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_loads
+- Load Count: 6687
 
 ### Powsybl Cgmes Get Substations
 
-- **Mean time**: 330.9 μs
-- **Min time**: 287.0 μs
-- **Max time**: 1.6 ms
-- **Std dev**: 80.5 μs
-- **Rounds**: 682
+- **Mean time**: 14.7 ms
+- **Min time**: 10.5 ms
+- **Max time**: 25.9 ms
+- **Std dev**: 4.5 ms
+- **Rounds**: 36
 
 **Metrics**:
-- Substation Count: 4875
-- Query Type: get_substations
 - Library: powsybl_cgmes
 - Dataset: realgrid
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Query Type: get_substations
+- Substation Count: 4875
 
 ### Powsybl Cgmes Export Realgrid
 
-- **Mean time**: 2.17 s
-- **Min time**: 2.09 s
-- **Max time**: 2.34 s
-- **Std dev**: 99.5 ms
+- **Mean time**: 2.09 s
+- **Min time**: 1.97 s
+- **Max time**: 2.21 s
+- **Std dev**: 107.9 ms
 - **Rounds**: 5
 
 **Metrics**:
 - Library: powsybl_cgmes
 - Dataset: realgrid
-- Operation: export
 - Display Name: PowSyBL CGMES
 - Color: #17a2b8
+- Operation: export
+- Exported Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'enumeration values': 41423}
+- Export Differences: {}
+- Exported Mb: 85.1

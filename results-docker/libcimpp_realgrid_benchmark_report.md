@@ -6,95 +6,116 @@
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.14.6
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Results
 
 ### Libcimpp Load Realgrid
 
-- **Mean time**: 19.53 s
-- **Min time**: 19.41 s
-- **Max time**: 19.64 s
-- **Std dev**: 90.9 ms
+- **Mean time**: 3.00 s
+- **Min time**: 2.95 s
+- **Max time**: 3.06 s
+- **Std dev**: 47.6 ms
 - **Rounds**: 5
 
 **Metrics**:
-- Memory Mb: 133.8
+- Library: libcimpp
+- Dataset: realgrid
+- Display Name: libcimpp
+- Color: #000000
+- Tags: ['parser', 'serializer', 'query', 'typed-model', 'c++']
+- Library Version: 2.3.1
+- Library Dependencies: {}
+- Dataset Size Mb: 86.5
+- Cgmes Version: 2.4.15
+- Loaded Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'SynchronousMachine': 1347, 'Substation': 4875}
+- Not Comparable: {}
 - Lines: 7561
 - Generators: 1347
 - Loads: 6687
 - Substations: 4875
-- Dataset Size Mb: 86.5
-- Cgmes Version: 2.4.15
-- Library: libcimpp
-- Library Version: 2.2.0
-- Library Dependencies: {}
-- Dataset: realgrid
-- Display Name: libcimpp
-- Color: #000000
-- Tags: ['parser', 'query', 'typed-model', 'c++']
+- Memory Mb: 132.9
+- Peak Memory Mb: 132.9
 
 ### Libcimpp Get Lines
 
-- **Mean time**: 5.4 ms
-- **Min time**: 3.5 ms
-- **Max time**: 13.6 ms
-- **Std dev**: 2.8 ms
-- **Rounds**: 79
+- **Mean time**: 4.6 ms
+- **Min time**: 4.1 ms
+- **Max time**: 11.1 ms
+- **Std dev**: 1.0 ms
+- **Rounds**: 215
 
 **Metrics**:
-- Line Count: 7561
-- Query Type: get_lines
 - Library: libcimpp
 - Dataset: realgrid
 - Display Name: libcimpp
 - Color: #000000
+- Query Type: get_lines
+- Line Count: 7561
 
 ### Libcimpp Get Generators
 
-- **Mean time**: 5.4 ms
-- **Min time**: 3.7 ms
-- **Max time**: 13.9 ms
-- **Std dev**: 2.7 ms
-- **Rounds**: 109
+- **Mean time**: 4.8 ms
+- **Min time**: 4.4 ms
+- **Max time**: 7.1 ms
+- **Std dev**: 448.5 μs
+- **Rounds**: 181
 
 **Metrics**:
-- Generator Count: 1347
-- Query Type: get_generators
 - Library: libcimpp
 - Dataset: realgrid
 - Display Name: libcimpp
 - Color: #000000
+- Query Type: get_generators
+- Generator Count: 1347
 
 ### Libcimpp Get Loads
 
-- **Mean time**: 12.8 ms
-- **Min time**: 9.2 ms
-- **Max time**: 22.3 ms
-- **Std dev**: 4.5 ms
-- **Rounds**: 60
+- **Mean time**: 4.9 ms
+- **Min time**: 4.4 ms
+- **Max time**: 10.9 ms
+- **Std dev**: 721.2 μs
+- **Rounds**: 190
 
 **Metrics**:
-- Load Count: 6687
-- Query Type: get_loads
 - Library: libcimpp
 - Dataset: realgrid
 - Display Name: libcimpp
 - Color: #000000
+- Query Type: get_loads
+- Load Count: 6687
 
 ### Libcimpp Get Substations
 
-- **Mean time**: 5.4 ms
-- **Min time**: 3.6 ms
-- **Max time**: 13.9 ms
-- **Std dev**: 2.7 ms
-- **Rounds**: 107
+- **Mean time**: 4.9 ms
+- **Min time**: 4.3 ms
+- **Max time**: 10.1 ms
+- **Std dev**: 665.5 μs
+- **Rounds**: 181
 
 **Metrics**:
-- Substation Count: 4875
-- Query Type: get_substations
 - Library: libcimpp
 - Dataset: realgrid
 - Display Name: libcimpp
 - Color: #000000
+- Query Type: get_substations
+- Substation Count: 4875
+
+### Libcimpp Export Realgrid
+
+- **Mean time**: 4.32 s
+- **Min time**: 4.30 s
+- **Max time**: 4.36 s
+- **Std dev**: 23.9 ms
+- **Rounds**: 5
+
+**Metrics**:
+- Library: libcimpp
+- Dataset: realgrid
+- Display Name: libcimpp
+- Color: #000000
+- Operation: export
+- Exported Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'enumeration values': 41423}
+- Export Differences: {}
+- Exported Mb: 87.5
