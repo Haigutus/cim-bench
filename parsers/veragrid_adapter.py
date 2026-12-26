@@ -85,12 +85,19 @@ class VeragridAdapter(ParserAdapter):
         return len(loaded_obj._objects("Substation"))
 
     def export(self, loaded_obj, output_path):
-        """Export the circuit as a CGMES ZIP."""
+        """Export one CIM XML file per profile.
+
+        Not CimExporter.export(), which always writes a ZIP: the other tools
+        write plain files, and zipping takes time.
+        """
+        profiles = [vg.CgmesProfileType.EQ, vg.CgmesProfileType.SSH,
+                    vg.CgmesProfileType.TP, vg.CgmesProfileType.SV]
         exporter = CimExporter(
             cgmes_circuit=loaded_obj.circuit,
-            profiles_to_export=[vg.CgmesProfileType.EQ, vg.CgmesProfileType.SSH,
-                                vg.CgmesProfileType.TP, vg.CgmesProfileType.SV],
-            one_file_per_profile=False,
+            profiles_to_export=profiles,
+            one_file_per_profile=True,
         )
-        exporter.export(str(output_path))
+        for profile in profiles:
+            with open(output_path.parent / f"{profile.value}.xml", "wb") as stream:
+                exporter.serialize(stream, profile.value)
         return output_path
