@@ -6,110 +6,116 @@
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.14.6
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Results
 
 ### Veragrid Load Svedala
 
-- **Mean time**: 701.7 ms
-- **Min time**: 645.6 ms
-- **Max time**: 918.3 ms
-- **Std dev**: 121.1 ms
+- **Mean time**: 667.4 ms
+- **Min time**: 656.0 ms
+- **Max time**: 674.9 ms
+- **Std dev**: 7.2 ms
 - **Rounds**: 5
 
 **Metrics**:
-- Memory Mb: 71.8
-- Lines: 97
-- Generators: 39
-- Loads: 73
-- Substations: 56
-- Cgmes Version: 3.0
-- Dataset Size Mb: 7.3
 - Library: veragrid
-- Library Version: 6.3.0
-- Library Dependencies: {'numpy': '2.4.6', 'PySide6': '6.11.1', 'requests': '2.34.2', 'urllib3': '2.7.0', 'websockets': '16.0', 'opencv-python': '5.0.0.93', 'packaging': '26.2', 'VeraGridEngine': '6.3.0'}
 - Dataset: svedala
 - Display Name: VeraGrid
 - Color: #2ca02c
 - Tags: ['parser', 'serializer', 'query', 'powerflow-tool', 'python']
+- Library Version: 7.0.5
+- Library Dependencies: {'numpy': '2.5.5', 'mcp': '2.4.1', 'PySide6': '6.12.1', 'requests': '2.34.2', 'urllib3': '2.8.1', 'websockets': '17.4', 'opencv-python': '5.1.0.95', 'packaging': '26.4', 'VeraGridEngine': '7.0.5'}
+- Dataset Size Mb: 7.3
+- Cgmes Version: 3.0
+- Loaded Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'SynchronousMachine': 39, 'Substation': 57}
+- Not Comparable: {}
+- Lines: 97
+- Generators: 39
+- Loads: 73
+- Substations: 57
+- Memory Mb: 25.6
+- Peak Memory Mb: 25.6
 
 ### Veragrid Get Lines
 
-- **Mean time**: 0.0 μs
-- **Min time**: 0.0 μs
-- **Max time**: 0.7 μs
-- **Std dev**: 0.0 μs
-- **Rounds**: 107910
+- **Mean time**: 0.9 μs
+- **Min time**: 0.8 μs
+- **Max time**: 4.3 μs
+- **Std dev**: 0.1 μs
+- **Rounds**: 103756
 
 **Metrics**:
-- Line Count: 97
-- Query Type: get_lines
 - Library: veragrid
 - Dataset: svedala
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_lines
+- Line Count: 97
 
 ### Veragrid Get Generators
 
-- **Mean time**: 0.1 μs
-- **Min time**: 0.0 μs
-- **Max time**: 1.1 μs
+- **Mean time**: 0.5 μs
+- **Min time**: 0.4 μs
+- **Max time**: 4.9 μs
 - **Std dev**: 0.0 μs
-- **Rounds**: 91651
+- **Rounds**: 185184
 
 **Metrics**:
-- Generator Count: 39
-- Query Type: get_generators
 - Library: veragrid
 - Dataset: svedala
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_generators
+- Generator Count: 39
 
 ### Veragrid Get Loads
 
-- **Mean time**: 0.1 μs
-- **Min time**: 0.1 μs
-- **Max time**: 12.0 μs
-- **Std dev**: 0.1 μs
-- **Rounds**: 134699
+- **Mean time**: 1.0 μs
+- **Min time**: 0.9 μs
+- **Max time**: 26.1 μs
+- **Std dev**: 0.2 μs
+- **Rounds**: 193799
 
 **Metrics**:
-- Load Count: 73
-- Query Type: get_loads
 - Library: veragrid
 - Dataset: svedala
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_loads
+- Load Count: 73
 
 ### Veragrid Get Substations
 
-- **Mean time**: 0.1 μs
-- **Min time**: 0.0 μs
-- **Max time**: 0.6 μs
+- **Mean time**: 0.6 μs
+- **Min time**: 0.5 μs
+- **Max time**: 5.0 μs
 - **Std dev**: 0.0 μs
-- **Rounds**: 82899
+- **Rounds**: 157432
 
 **Metrics**:
-- Substation Count: 56
-- Query Type: get_substations
 - Library: veragrid
 - Dataset: svedala
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Query Type: get_substations
+- Substation Count: 57
 
 ### Veragrid Export Svedala
 
-- **Mean time**: 1.54 s
-- **Min time**: 1.33 s
-- **Max time**: 1.64 s
-- **Std dev**: 119.3 ms
+- **Mean time**: 1.47 s
+- **Min time**: 1.26 s
+- **Max time**: 1.60 s
+- **Std dev**: 127.9 ms
 - **Rounds**: 5
 
 **Metrics**:
 - Library: veragrid
 - Dataset: svedala
-- Operation: export
 - Display Name: VeraGrid
 - Color: #2ca02c
+- Operation: export
+- Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 10, 'enumeration values': 399}
+- Export Differences: {'BaseVoltage.nominalVoltage': '10 of 20'}
+- Exported Mb: 1.1

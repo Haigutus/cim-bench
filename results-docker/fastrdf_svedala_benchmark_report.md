@@ -1,115 +1,121 @@
 # Benchmark Report
 
-**Generated from**: `results-docker/maplib_svedala_benchmark.json`
+**Generated from**: `results-docker/fastrdf_svedala_benchmark.json`
 
 ## Environment
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.14.6
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Results
 
-### Maplib Load Svedala
+### Fastrdf Load Svedala
 
-- **Mean time**: 218.0 ms
-- **Min time**: 210.4 ms
-- **Max time**: 226.5 ms
-- **Std dev**: 5.9 ms
-- **Rounds**: 5
+- **Mean time**: 88.9 ms
+- **Min time**: 84.8 ms
+- **Max time**: 98.0 ms
+- **Std dev**: 4.1 ms
+- **Rounds**: 9
 
 **Metrics**:
-- Memory Mb: 140.6
+- Library: fastrdf
+- Dataset: svedala
+- Display Name: fastrdf (maplib)
+- Color: #8b4513
+- Tags: ['parser', 'serializer', 'validator', 'query', 'sparql', 'triplestore', 'python', 'rust']
+- Library Version: 0.37.6
+- Library Dependencies: {'polars': '2.2.0', 'pyarrow': '27.0.0', 'fastapi': '0.168.4', 'uvicorn': '0.58.0', 'python-multipart': '0.0.37', 'pydantic': '2.14.4', 'httpx': '0.29.0', 'pyjwt': '2.15.1', 'openpyxl': '3.1.5', 'beautifulsoup4': '4.15.0', 'pypdf': '7.4.2', 'starlette': '1.11.2', 'duckdb': '2.0.1', 'sqlalchemy': '2.0.59'}
+- Dataset Size Mb: 7.3
+- Cgmes Version: 3.0
+- Loaded Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'SynchronousMachine': 39, 'Substation': 57}
+- Not Comparable: {}
 - Lines: 97
 - Generators: 39
 - Loads: 73
 - Substations: 57
-- Dataset Size Mb: 7.3
-- Cgmes Version: 3.0
-- Library: maplib
-- Library Version: 0.20.19
-- Library Dependencies: {'polars': '1.42.1', 'pyarrow': '23.0.1', 'fastapi': '0.139.0'}
-- Dataset: svedala
-- Display Name: maplib
-- Color: #8b4513
-- Tags: ['parser', 'serializer', 'query', 'sparql', 'triplestore', 'python', 'rust']
+- Memory Mb: 81.1
+- Peak Memory Mb: 81.1
 
-### Maplib Get Lines
+### Fastrdf Get Lines
 
-- **Mean time**: 14.6 ms
-- **Min time**: 11.1 ms
-- **Max time**: 16.7 ms
-- **Std dev**: 974.8 μs
-- **Rounds**: 71
+- **Mean time**: 4.5 ms
+- **Min time**: 4.1 ms
+- **Max time**: 6.5 ms
+- **Std dev**: 296.5 μs
+- **Rounds**: 189
 
 **Metrics**:
-- Line Count: 97
+- Library: fastrdf
+- Dataset: svedala
+- Display Name: fastrdf (maplib)
+- Color: #8b4513
 - Query Type: get_lines
-- Library: maplib
-- Dataset: svedala
-- Display Name: maplib
-- Color: #8b4513
+- Line Count: 97
 
-### Maplib Get Generators
+### Fastrdf Get Generators
 
-- **Mean time**: 331.3 μs
-- **Min time**: 243.2 μs
-- **Max time**: 800.1 μs
-- **Std dev**: 42.6 μs
-- **Rounds**: 1474
+- **Mean time**: 8.1 ms
+- **Min time**: 7.6 ms
+- **Max time**: 9.0 ms
+- **Std dev**: 266.3 μs
+- **Rounds**: 107
 
 **Metrics**:
-- Generator Count: 39
+- Library: fastrdf
+- Dataset: svedala
+- Display Name: fastrdf (maplib)
+- Color: #8b4513
 - Query Type: get_generators
-- Library: maplib
-- Dataset: svedala
-- Display Name: maplib
-- Color: #8b4513
+- Generator Count: 39
 
-### Maplib Get Loads
+### Fastrdf Get Loads
 
-- **Mean time**: 869.9 μs
-- **Min time**: 677.1 μs
-- **Max time**: 1.8 ms
-- **Std dev**: 138.4 μs
-- **Rounds**: 1042
+- **Mean time**: 16.7 ms
+- **Min time**: 15.6 ms
+- **Max time**: 18.8 ms
+- **Std dev**: 559.1 μs
+- **Rounds**: 61
 
 **Metrics**:
-- Load Count: 73
+- Library: fastrdf
+- Dataset: svedala
+- Display Name: fastrdf (maplib)
+- Color: #8b4513
 - Query Type: get_loads
-- Library: maplib
-- Dataset: svedala
-- Display Name: maplib
-- Color: #8b4513
+- Load Count: 73
 
-### Maplib Get Substations
+### Fastrdf Get Substations
 
-- **Mean time**: 355.0 μs
-- **Min time**: 258.1 μs
-- **Max time**: 1.2 ms
-- **Std dev**: 58.0 μs
-- **Rounds**: 2462
+- **Mean time**: 2.7 ms
+- **Min time**: 2.4 ms
+- **Max time**: 3.7 ms
+- **Std dev**: 132.0 μs
+- **Rounds**: 354
 
 **Metrics**:
-- Substation Count: 57
+- Library: fastrdf
+- Dataset: svedala
+- Display Name: fastrdf (maplib)
+- Color: #8b4513
 - Query Type: get_substations
-- Library: maplib
-- Dataset: svedala
-- Display Name: maplib
-- Color: #8b4513
+- Substation Count: 57
 
-### Maplib Export Svedala
+### Fastrdf Export Svedala
 
-- **Mean time**: 1.28 s
-- **Min time**: 1.27 s
-- **Max time**: 1.31 s
-- **Std dev**: 17.1 ms
-- **Rounds**: 5
+- **Mean time**: 30.9 ms
+- **Min time**: 25.3 ms
+- **Max time**: 41.4 ms
+- **Std dev**: 3.9 ms
+- **Rounds**: 33
 
 **Metrics**:
-- Library: maplib
+- Library: fastrdf
 - Dataset: svedala
-- Operation: export
-- Display Name: maplib
+- Display Name: fastrdf (maplib)
 - Color: #8b4513
+- Operation: export
+- Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'enumeration values': 399}
+- Export Differences: {}
+- Exported Mb: 7.4

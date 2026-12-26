@@ -4,62 +4,49 @@
 
 - **CPU**: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 - **Cores**: 24
-- **Python**: 3.14.6
-- **System**: Linux 7.1.3-100.fc43.x86_64
+- **Python**: 3.14.11
+- **System**: Linux 7.3.8-300.fc45.x86_64
 
 ## Performance Comparison
 
 ### Load Performance
 
-| Library | Load Time (mean) | Memory (MB) | Elements | Notes |
-|---------|------------------|-------------|----------|-------|
-| cimoxide (Realgrid) | 1.26 s | 537.4 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| cimoxide (Svedala) | 103.8 ms | 60.6 MB | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
-| gmss (Realgrid) | 11.83 s | 2646.2 MB | N/A | Dataset: 86.5 MB |
-| gmss (Svedala) | 1.01 s | 312.9 MB | 97 lines, 78 gen, 146 loads, 57 subs | Dataset: 7.3 MB |
-| graphdb (Realgrid) | 5.60 s | 2457.4 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| graphdb (Svedala) | 712.3 ms | 1344.3 MB | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
-| jena (Realgrid) | 1.58 s | 2586.6 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| jena (Svedala) | 120.1 ms | 402.0 MB | 97 lines, 39 gen, 73 loads, 56 subs | Dataset: 7.3 MB |
-| libcimpp (Realgrid) | 19.53 s | 133.8 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| maplib (Realgrid) | 2.01 s | 454.8 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| maplib (Svedala) | 218.0 ms | 140.6 MB | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
-| opencgmes (Realgrid) | 1.10 s | 3055.9 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| opencgmes (Svedala) | 88.4 ms | 293.5 MB | 97 lines, 39 gen, 73 loads, 56 subs | Dataset: 7.3 MB |
-| powsybl_cgmes (Realgrid) | 1.77 s | 2721.5 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| powsybl_cgmes (Svedala) | 252.8 ms | 467.6 MB | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
-| pypowsybl (Realgrid) | 4.24 s | 2089.0 MB | 7561 lines, 1347 gen, 6687 loads, 4791 subs | Dataset: 86.5 MB |
-| pypowsybl (Svedala) | 428.4 ms | 1566.6 MB | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
-| rdflib (Realgrid) | 23.27 s | 1078.4 MB | 7561 lines, 2694 gen, 13374 loads, 4875 subs | Dataset: 86.5 MB |
-| rdflib (Svedala) | 2.00 s | 207.5 MB | 97 lines, 78 gen, 146 loads, 57 subs | Dataset: 7.3 MB |
-| triplets (Realgrid) | 159.1 ms | 370.5 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| triplets (Svedala) | 10.1 ms | 82.9 MB | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
-| veragrid (Realgrid) | 10.80 s | 304.7 MB | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
-| veragrid (Svedala) | 701.7 ms | 71.8 MB | 97 lines, 39 gen, 73 loads, 56 subs | Dataset: 7.3 MB |
+| Library | Load Time (mean) | Memory (MB) | Peak Memory (MB) | Elements | Notes |
+|---------|------------------|-------------|------------------|----------|-------|
+| CIM-Graph (Realgrid) | 18.72 s | 590.5 | 590.5 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| CIM-Graph (Svedala) | 638.2 ms | 61.3 | 61.3 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| cimoxide (Realgrid) | 353.9 ms | 201.5 | 285.2 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| cimoxide (Svedala) | 26.4 ms | 23.6 | 25.9 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| fastrdf (maplib) (Realgrid) | 360.0 ms | 174.0 | 476.6 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| fastrdf (maplib) (Svedala) | 88.9 ms | 81.1 | 81.1 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| GMSS CIM (Realgrid) | 15.71 s | 2766.7 | 2766.7 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| GMSS CIM (Svedala) | 1.30 s | 275.1 | 275.1 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| GraphDB (Realgrid) | 4.98 s | 1291.9 | 1291.9 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| GraphDB (Svedala) | 474.8 ms | 777.2 | 777.2 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| Apache Jena (Realgrid) | 1.46 s | 811.5 | 811.5 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| Apache Jena (Svedala) | 118.5 ms | 210.4 | 210.4 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| libcimpp (Realgrid) | 3.00 s | 132.9 | 132.9 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| libcimpp (Svedala) | 96.1 ms | 11.2 | 11.2 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| OpenCGMES (Realgrid) | 1.27 s | 850.2 | 850.2 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| OpenCGMES (Svedala) | 91.4 ms | 206.7 | 206.7 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| PowSyBL CGMES (Realgrid) | 1.69 s | 782.7 | 782.7 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| PowSyBL CGMES (Svedala) | 190.0 ms | 247.1 | 247.1 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| PyPowSyBl (Realgrid) | 2.92 s | 1204.6 | 1204.6 | 7561 lines, 1347 gen, 6687 loads, 4791 subs | Dataset: 86.5 MB |
+| PyPowSyBl (Svedala) | 302.0 ms | 192.2 | 192.2 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| RDFlib (Realgrid) | 19.57 s | 399.8 | 399.8 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| RDFlib (Svedala) | 1.58 s | 52.2 | 52.2 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| triplets (Realgrid) | 103.6 ms | 201.6 | 278.7 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| triplets (Svedala) | 9.6 ms | 40.6 | 40.6 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
+| VeraGrid (Realgrid) | 17.63 s | 293.7 | 293.7 | 7561 lines, 1347 gen, 6687 loads, 4875 subs | Dataset: 86.5 MB |
+| VeraGrid (Svedala) | 667.4 ms | 25.6 | 25.6 | 97 lines, 39 gen, 73 loads, 57 subs | Dataset: 7.3 MB |
 
 ### Query Performance
 
-| Query Type | cimoxide (Realgrid) | cimoxide (Svedala) | gmss (Svedala) | graphdb (Realgrid) | graphdb (Svedala) | jena (Realgrid) | jena (Svedala) | libcimpp (Realgrid) | maplib (Realgrid) | maplib (Svedala) | opencgmes (Realgrid) | opencgmes (Svedala) | powsybl_cgmes (Realgrid) | powsybl_cgmes (Svedala) | pypowsybl (Realgrid) | pypowsybl (Svedala) | rdflib (Realgrid) | rdflib (Svedala) | triplets (Realgrid) | triplets (Svedala) | veragrid (Realgrid) | veragrid (Svedala) |
-|------------|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| get_generators | 9.3 ms | 292.4 μs | 120.6 μs | 409.6 μs | 137.9 μs | 519.2 μs | 165.9 μs | 5.4 ms | 459.0 μs | 331.3 μs | 521.7 μs | 160.7 μs | 288.3 μs | 110.1 μs | 2.2 ms | 265.9 μs | 443.7 μs | 68.8 μs | 7.4 ms | 1.5 ms | 0.1 μs | 0.1 μs |
-| get_lines | 12.9 ms | 259.0 μs | 2.92 s | 252.1 ms | 5.9 ms | 203.5 ms | 4.1 ms | 5.4 ms | 44.6 ms | 14.6 ms | 144.9 ms | 4.7 ms | 347.4 ms | 8.3 ms | 33.2 ms | 292.9 μs | 446.88 s | 805.7 ms | 12.6 ms | 1.7 ms | 0.1 μs | 0.0 μs |
-| get_loads | 26.3 ms | 878.1 μs | 284.7 μs | 1.2 ms | 288.6 μs | 4.9 ms | 295.9 μs | 12.8 ms | 1.1 ms | 869.9 μs | 2.5 ms | 251.6 μs | 983.1 μs | 161.8 μs | 16.1 ms | 194.2 μs | 2.1 ms | 199.8 μs | 11.2 ms | 1.7 ms | 0.1 μs | 0.1 μs |
-| get_substations | 7.4 ms | 286.6 μs | 92.1 μs | 718.6 μs | 82.4 μs | 864.4 μs | 64.3 μs | 5.4 ms | 485.3 μs | 355.0 μs | 744.9 μs | 81.7 μs | 330.9 μs | 74.5 μs | 3.5 ms | 120.9 μs | 750.0 μs | 66.3 μs | 6.4 ms | 1.0 ms | 0.1 μs | 0.1 μs |
-
-## CLI Tools
-
-Benchmarked as subprocesses (full process lifecycle per run) - 
-**not comparable** with the in-process library numbers above.
-
-| Tool | Operation | Time (mean) | Peak RSS (MB) | Version |
-|------|-----------|-------------|---------------|---------|
-| cimgo (Realgrid) | validate | 4.34 s | 717.1 | N/A |
-| cimgo (Realgrid) | convert | 3.69 s | 621.7 | N/A |
-| cimgo (Svedala) | validate | 279.9 ms | 43.9 | N/A |
-| cimgo (Svedala) | convert | 379.6 ms | 76.8 | N/A |
-| pocket_rdf (Realgrid) | serialize | 28.47 s | 1250.0 | N/A |
-| pocket_rdf (Realgrid) | query | 26.06 s | 1241.1 | N/A |
-| pocket_rdf (Svedala) | serialize | 2.31 s | 142.0 | N/A |
-| pocket_rdf (Svedala) | query | 2.21 s | 142.4 | N/A |
+| Query Type | CIM-Graph (Realgrid) | CIM-Graph (Svedala) | cimoxide (Realgrid) | cimoxide (Svedala) | fastrdf (maplib) (Realgrid) | fastrdf (maplib) (Svedala) | GMSS CIM (Realgrid) | GMSS CIM (Svedala) | GraphDB (Realgrid) | GraphDB (Svedala) | Apache Jena (Realgrid) | Apache Jena (Svedala) | libcimpp (Realgrid) | libcimpp (Svedala) | OpenCGMES (Realgrid) | OpenCGMES (Svedala) | PowSyBL CGMES (Realgrid) | PowSyBL CGMES (Svedala) | PyPowSyBl (Realgrid) | PyPowSyBl (Svedala) | RDFlib (Realgrid) | RDFlib (Svedala) | triplets (Realgrid) | triplets (Svedala) | VeraGrid (Realgrid) | VeraGrid (Svedala) |
+|------------|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| get_generators | 0.3 μs | 0.3 μs | 0.1 μs | 0.1 μs | 18.5 ms | 8.1 ms | 59.6 ms | 2.5 ms | 64.1 ms | 5.7 ms | 34.8 ms | 2.7 ms | 4.8 ms | 265.8 μs | 30.9 ms | 2.5 ms | 19.9 ms | 2.6 ms | 2.3 ms | 243.5 μs | 5.48 s | 5.9 ms | 7.1 ms | 1.6 ms | 9.3 μs | 0.5 μs |
+| get_lines | 0.3 μs | 0.3 μs | 0.1 μs | 0.1 μs | 26.9 ms | 4.5 ms | N/A | 2.45 s | 261.7 ms | 6.0 ms | 185.2 ms | 4.3 ms | 4.6 ms | 267.0 μs | 213.0 ms | 7.7 ms | 252.7 ms | 5.6 ms | 28.4 ms | 412.8 μs | 420.6 ms | 9.1 ms | 10.4 ms | 4.3 ms | 51.1 μs | 0.9 μs |
+| get_loads | 0.4 μs | 0.4 μs | 0.5 μs | 0.5 μs | 26.5 ms | 16.7 ms | 1.09 s | 33.3 ms | 115.1 ms | 908.6 μs | 101.1 ms | 690.1 μs | 4.9 ms | 262.3 μs | 110.5 ms | 818.5 μs | 40.9 ms | 539.9 μs | 16.7 ms | 168.7 μs | 703.6 ms | 15.0 ms | 10.2 ms | 2.1 ms | 44.9 μs | 1.0 μs |
+| get_substations | 0.3 μs | 0.3 μs | 0.1 μs | 0.1 μs | 9.0 ms | 2.7 ms | 92.9 ms | 697.8 μs | 55.3 ms | 1.2 ms | 31.2 ms | 957.9 μs | 4.9 ms | 264.8 μs | 36.6 ms | 1.0 ms | 14.7 ms | 480.8 μs | 3.2 ms | 108.2 μs | 21.54 s | 19.2 ms | 6.0 ms | 1.2 ms | 31.5 μs | 0.6 μs |
 
 Per-tool details: see the `*_benchmark_report.md` files in this directory.
