@@ -42,7 +42,7 @@ class Validator(ShaclValidator):
 
     @classmethod
     def get_color(cls):
-        return "#7f3b08"
+        return "#7f7f7f"
 
     @classmethod
     def get_tags(cls):
