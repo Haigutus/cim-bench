@@ -104,10 +104,10 @@
 
 ### Fastrdf Export Realgrid
 
-- **Mean time**: 453.0 ms
-- **Min time**: 442.2 ms
-- **Max time**: 458.1 ms
-- **Std dev**: 6.7 ms
+- **Mean time**: 909.5 ms
+- **Min time**: 893.7 ms
+- **Max time**: 934.2 ms
+- **Std dev**: 15.9 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -118,4 +118,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'enumeration values': 41423}
 - Export Differences: {}
-- Exported Mb: 95.0
+- Exported Mb: 97.1

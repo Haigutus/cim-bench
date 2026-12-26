@@ -104,11 +104,11 @@
 
 ### Fastrdf Export Svedala
 
-- **Mean time**: 30.9 ms
-- **Min time**: 25.3 ms
-- **Max time**: 41.4 ms
+- **Mean time**: 290.9 ms
+- **Min time**: 285.7 ms
+- **Max time**: 294.6 ms
 - **Std dev**: 3.9 ms
-- **Rounds**: 33
+- **Rounds**: 5
 
 **Metrics**:
 - Library: fastrdf
@@ -118,4 +118,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'enumeration values': 399}
 - Export Differences: {}
-- Exported Mb: 7.4
+- Exported Mb: 9.7
