@@ -120,6 +120,16 @@ services:
     image: cim-bench/rudof:latest
     command: pytest rudof_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/rudof_realgrid_benchmark.json
 
+  rdf4j-svedala:
+    <<: *common
+    image: cim-bench/rdf4j:latest
+    command: pytest docker_rdf4j_svedala_benchmark.py --benchmark-only --benchmark-json=/output/rdf4j_svedala_benchmark.json
+
+  rdf4j-realgrid:
+    <<: *common
+    image: cim-bench/rdf4j:latest
+    command: pytest docker_rdf4j_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/rdf4j_realgrid_benchmark.json
+
   opencgmes-svedala:
     <<: *common
     image: cim-bench/opencgmes:latest
