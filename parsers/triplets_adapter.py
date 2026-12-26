@@ -97,7 +97,7 @@ class TripletsAdapter(ParserAdapter):
         exported = export_to_cimxml(
             loaded_obj.df,
             rdf_map=loaded_obj.export_schema,
-            export_type=ExportType.XML_PER_INSTANCE_ZIP_PER_XML,
+            export_type=ExportType.XML_PER_INSTANCE,
             export_to_memory=True,
         )
         for file_object in exported:

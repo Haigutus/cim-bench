@@ -105,10 +105,10 @@
 
 ### Triplets Export Realgrid
 
-- **Mean time**: 698.1 ms
-- **Min time**: 686.4 ms
-- **Max time**: 718.7 ms
-- **Std dev**: 14.5 ms
+- **Mean time**: 446.5 ms
+- **Min time**: 438.4 ms
+- **Max time**: 458.4 ms
+- **Std dev**: 8.1 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -119,4 +119,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'enumeration values': 41423}
 - Export Differences: {}
-- Exported Mb: 4.1
+- Exported Mb: 89.0

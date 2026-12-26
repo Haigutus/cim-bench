@@ -105,11 +105,11 @@
 
 ### Triplets Export Svedala
 
-- **Mean time**: 106.9 ms
-- **Min time**: 102.9 ms
-- **Max time**: 114.8 ms
-- **Std dev**: 3.3 ms
-- **Rounds**: 10
+- **Mean time**: 56.8 ms
+- **Min time**: 53.1 ms
+- **Max time**: 73.3 ms
+- **Std dev**: 4.9 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Library: triplets
@@ -119,4 +119,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'enumeration values': 399}
 - Export Differences: {}
-- Exported Mb: 1.1
+- Exported Mb: 7.7

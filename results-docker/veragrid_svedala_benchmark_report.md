@@ -104,10 +104,10 @@
 
 ### Veragrid Export Svedala
 
-- **Mean time**: 1.47 s
-- **Min time**: 1.26 s
-- **Max time**: 1.60 s
-- **Std dev**: 127.9 ms
+- **Mean time**: 1.44 s
+- **Min time**: 1.24 s
+- **Max time**: 1.54 s
+- **Std dev**: 117.5 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -118,4 +118,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 10, 'enumeration values': 399}
 - Export Differences: {'BaseVoltage.nominalVoltage': '10 of 20'}
-- Exported Mb: 1.1
+- Exported Mb: 6.8
