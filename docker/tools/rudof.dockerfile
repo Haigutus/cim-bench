@@ -9,4 +9,5 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync
 ENV PATH="/app/.venv/bin:${PATH}"
 WORKDIR /benchmarks
 
-CMD ["python", "run_validation.py", "rudof"]
+CMD ["pytest", "rudof_svedala_benchmark.py", "--benchmark-only", \
+     "--benchmark-json=/output/rudof_svedala_benchmark.json"]
