@@ -54,6 +54,10 @@ reports only the results for files of the area itself. Here a model also has tho
 
 One round is what a user does: load the data, load the shapes, validate. The reports show the
 total, each of the three steps, and the peak memory of one round in a process of its own.
+Two tables give an overview: the total, and the time without loading the data, for data that is already in the
+engine. The second is the fairer comparison of the engines, because they do not all load the same format.
+The shapes are in both, because TopBraid and fastrdf only read them in that step and process them while they
+validate.
 
 - **Every engine runs all 64 entries.** Times are shown for the 8 with more than 50,000 triples.
   The small ones show only if an engine is correct.
@@ -67,7 +71,7 @@ total, each of the three steps, and the peak memory of one round in a process of
   them is not part of any time.
 - **Not timed:** a first round as warm-up, the start of Python, the JVM and the engine's libraries.
 - **Threads:** every engine uses its defaults. fastrdf, triplets and CimPal use several cores, GraphDB's free license
-  only one.
+  only one. The machine has 24 threads.
 
 The whole benchmark takes about 3 hours, 2 of them for pySHACL. To leave it
 out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide`.
@@ -80,7 +84,7 @@ out, name the other engines: `./docker/validation.sh benchmark triplets topbraid
 | pySHACL 0.40.2 | 5 of 5, 57 of 57 that finished | The whole models of Espheim and Svedala need more than 15 minutes each. Three corrections in `pyshacl_validator.py` |
 | fastrdf 0.37.6 | 5 of 5, 58 of 59 | Reads CIM XML with the datatypes of the CGMES schema. Stores `30` as `30.0`, and one rule checks the text |
 | Apache Jena 6.4.0 | 5 of 5, 53 of 59 | Runs a SPARQL rule of a property once for every value of that property, so not at all if there is none. It misses "the model has no angle reference" |
-| CimPal 2026.10.30.3 | 5 of 5, 53 of 59 | Has the engine of Apache Jena 6.2.0, so the same results as Jena, but checks the shapes in parallel. Timed is `validateJenaTargetShapes()`, the part of its library that does this. Needs Java 25 |
+| CimPal 2026.10.30.3 | 5 of 5, 53 of 59 | Has the engine of Apache Jena 6.2.0, so the same results as Jena, but checks the shapes in parallel. With one thread it takes as long as Jena. It contains TopBraid too, but does not validate with it. Timed is `validateJenaTargetShapes()`, the part of its library that does this. Needs Java 25 |
 | Eclipse RDF4J 6.1.0 | 4 of 5, 58 of 59 | Finds every violation, but reports two equal results once. Rejects the shapes as published. It gets them without name, description, group and order of node shapes, which do not influence a validation; removing them is in its time. Needs Java 25 |
 | GraphDB 10.8.14 | 4 of 5, 52 of 59 | Has the engine of RDF4J 4.3, with the same two differences. Also does not run a SPARQL rule of a property without a value |
 | rudof 0.3.50 | 5 of 5, 50 of 59 | The 9 others are whole models. There it misses the results of two rules, `PROF10-EQ` and `All-DanglingReferences`: 3 to 7 results per area, 23 of 4,496 in the common grid model |

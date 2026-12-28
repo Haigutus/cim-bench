@@ -117,6 +117,23 @@ def test_report_shows_wrong_results_and_engines_without_a_time(tmp_path):
     assert "| Engine | 1 | 3 of 5, 1 × more than 15 minutes |" in report
 
 
+def test_overview_with_and_without_loading(tmp_path):
+    def record(entry, triples, load, missing=0):
+        return {"stats": {"mean": 2.0}, "extra_info": {
+            "display_name": "Engine", "color": "#000", "tags": [], "library_version": "1", "dataset": "grid",
+            "entry": entry, "label": entry, "triples": triples, "large": True, "expected_results": 7, "input": "CIM XML",
+            "note": "", "missing_results": missing, "extra_results": 0, "skipped_rules": 0, "peak_memory_mb": 5,
+            "steps": {"load": load, "compile": 0, "validate": 2.0 - load}}}
+
+    records = {"benchmarks": [record("EQ", 600_000, 1.5), record("SSH", 90_000, 1.5),
+                              record("Grid, whole model", 80_000, 0, missing=1)]}
+    (tmp_path / "engine_validation_benchmark.json").write_text(json.dumps(records))
+    report = "\n".join(validation_section(load_validation(tmp_path)))
+    assert "| Engine | EQ | Grid, whole model | Entries with the expected results |" in report
+    assert "| Engine | 2.00 s | 2.00 s * | 2 of 3 |" in report
+    assert "| Engine | 0.50 s | – | 2 of 3 |" in report
+
+
 @pytest.mark.parametrize("name", ["realgrid", "relicapgrid"])
 def test_manifest_is_current_and_complete(name, monkeypatch):
     """The committed manifest is what the generator writes, and its files exist."""

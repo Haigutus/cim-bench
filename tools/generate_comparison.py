@@ -10,7 +10,8 @@ import json
 import sys
 from pathlib import Path
 
-from benchmark_data import by_time, large_entries, load_validation, results_text, score, step_time, validation_note
+from benchmark_data import (OVERVIEWS, by_time, large_entries, load_validation, results_text, score, step_time,
+                            validation_note, validation_overview)
 
 
 def format_time(seconds):
@@ -55,7 +56,16 @@ def extract_load_benchmark(benchmarks):
 def validation_section(tools):
     """Markdown lines of the SHACL validation results (see validation/README.md)."""
     lines = ["## SHACL Validation\n",
-             f"{validation_note(tools)} Compare times only between engines with the expected results.\n",
+             f"{validation_note(tools)} Compare times only between engines with the expected results.\n"]
+    for title, skip_load, text in OVERVIEWS:
+        labels, rows = validation_overview(tools, skip_load)
+        lines += [f"### {title}\n", f"{text}\n",
+                  f"| Engine | {' | '.join(labels)} | Entries with the expected results |",
+                  "|--------|" + "---|" * (len(labels) + 1)]
+        lines += [f"| {tool} | " + " | ".join("–" if seconds is None else f"{seconds:.2f} s{mark}" for seconds, mark in times)
+                  + f" | {same} |" for tool, times, same in rows]
+        lines.append("\n\\* Not exactly the expected results.\n")
+    lines += ["### All steps\n",
              "| Entry | Engine | Total | Load | Shapes | Validate | Peak Memory (MB) | Results |",
              "|-------|--------|-------|------|--------|----------|------------------|---------|"]
     for manifest, name, label, triples, _ in large_entries(tools):
