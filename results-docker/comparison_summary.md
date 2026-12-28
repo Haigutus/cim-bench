@@ -55,7 +55,7 @@
 
 ## SHACL Validation
 
-Total: load the data, load the shapes, validate. Input: CIM XML for cimoxide, fastrdf (maplib), triplets. For the others N-Quads that triplets wrote before. A step without a time (–) is part of Validate. An entry where no results are expected shows how fast an engine is, but not that it is correct. Eclipse RDF4J: reports equal results once. GraphDB: reports equal results once, the free license uses one CPU core. cimoxide: runs its own version of most rules, and only the SPARQL rules of the shapes. Compare times only between engines with the expected results.
+First results: some engines have a faster setting that is not used yet, see validation/README.md. Total: load the data, load the shapes, validate. Input: CIM XML for cimoxide, fastrdf (maplib), triplets. For the others N-Quads that triplets wrote before. A step without a time (–) is part of Validate. An entry where no results are expected shows how fast an engine is, but not that it is correct. Eclipse RDF4J: reports equal results once. GraphDB: reports equal results once, the free license uses one CPU core. cimoxide: runs its own version of most rules, and only the SPARQL rules of the shapes. Compare times only between engines with the expected results.
 
 ### Load the data, load the shapes, validate
 
