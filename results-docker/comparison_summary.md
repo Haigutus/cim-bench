@@ -57,6 +57,46 @@
 
 Total: load the data, load the shapes, validate. Input: CIM XML for cimoxide, fastrdf (maplib), triplets. For the others N-Quads that triplets wrote before. A step without a time (–) is part of Validate. An entry where no results are expected shows how fast an engine is, but not that it is correct. Eclipse RDF4J: reports equal results once. GraphDB: reports equal results once, the free license uses one CPU core. cimoxide: runs its own version of most rules, and only the SPARQL rules of the shapes. Compare times only between engines with the expected results.
 
+### Load the data, load the shapes, validate
+
+From the files to the results. The start of Java or Python is not included.
+
+| Engine | RealGrid, whole model | RealGrid EQ | CGM, whole model | Svedala, whole model | Espheim, whole model | Entries with the expected results |
+|--------|---|---|---|---|---|---|
+| triplets | 1.09 s | 3.04 s | 1.77 s * | 2.51 s | 2.41 s | 62 of 64 |
+| CimPal | 1.75 s | 1.56 s | 0.59 s * | 0.73 s | 0.72 s | 58 of 64 |
+| fastrdf (maplib) | 2.66 s | 3.35 s | 2.04 s | 3.31 s | 2.97 s | 63 of 64 |
+| Apache Jena SHACL | 2.69 s | 2.29 s | 0.79 s * | 1.18 s | 1.18 s | 58 of 64 |
+| Eclipse RDF4J | 3.10 s | 2.41 s * | 0.78 s | 1.37 s | 1.36 s * | 62 of 64 |
+| TopBraid SHACL | 4.25 s | 3.58 s | 0.94 s | 0.93 s | 0.91 s | 64 of 64 |
+| GraphDB | 7.79 s | 6.14 s * | 2.15 s * | 2.37 s | 2.28 s * | 56 of 64 |
+| rudof | 9.90 s | 10.40 s | 1.14 s * | 16.28 s * | 13.33 s * | 55 of 64 |
+| pySHACL | 89.05 s | 137.42 s | 66.02 s | – | – | 62 of 64 |
+| cimoxide | – | – | 0.86 s * | 0.46 s * | 0.44 s * | 35 of 59 |
+
+\* Not exactly the expected results.
+
+### Without loading the data
+
+For data that is already in the engine. The shapes are in both tables, because some engines process them only while they validate. An engine that loads and validates in one call has no time here.
+
+| Engine | RealGrid, whole model | RealGrid EQ | CGM, whole model | Svedala, whole model | Espheim, whole model | Entries with the expected results |
+|--------|---|---|---|---|---|---|
+| CimPal | 0.21 s | 0.29 s | 0.31 s * | 0.60 s | 0.60 s | 58 of 64 |
+| triplets | 0.99 s | 2.96 s | 1.73 s * | 2.48 s | 2.38 s | 62 of 64 |
+| Apache Jena SHACL | 1.14 s | 1.06 s | 0.53 s * | 1.06 s | 1.06 s | 58 of 64 |
+| Eclipse RDF4J | 1.31 s | 1.01 s * | 0.49 s | 1.23 s | 1.23 s * | 62 of 64 |
+| fastrdf (maplib) | 2.31 s | 3.12 s | 1.82 s | 3.21 s | 2.87 s | 63 of 64 |
+| TopBraid SHACL | 2.60 s | 2.28 s | 0.68 s | 0.82 s | 0.80 s | 64 of 64 |
+| GraphDB | 3.15 s | 2.78 s * | 1.22 s * | 2.00 s | 1.90 s * | 56 of 64 |
+| rudof | 6.86 s | 7.99 s | 0.73 s * | 16.09 s * | 13.15 s * | 55 of 64 |
+| pySHACL | 72.51 s | 119.86 s | 64.16 s | – | – | 62 of 64 |
+| cimoxide | – | – | – | – | – | 35 of 59 |
+
+\* Not exactly the expected results.
+
+### All steps
+
 | Entry | Engine | Total | Load | Shapes | Validate | Peak Memory (MB) | Results |
 |-------|--------|-------|------|--------|----------|------------------|---------|
 | RealGrid, whole model (1,080,282 triples) | triplets | 1.09 s | 100.4 ms | 566.8 ms | 424.8 ms | 806.8 | none expected, skips 6 rules |
