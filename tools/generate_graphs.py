@@ -377,8 +377,8 @@ def plot_validation(tools, output_dir):
         ax.grid(axis="x", alpha=0.3)
 
     axes[-1, 0].set_xlabel("Load data, load shapes, validate (log scale)")
-    fig.suptitle("SHACL Validation", fontsize=14, fontweight="bold")
-    plt.tight_layout(rect=(0, 0, 1, 0.99))
+    fig.suptitle("SHACL Validation", fontsize=14, fontweight="bold", y=0.998)
+    plt.tight_layout(rect=(0, 0, 1, 0.988))
     plt.savefig(output_dir / "validation_comparison.svg", format="svg", bbox_inches="tight")
     print("   → validation_comparison.svg")
     plt.close()
