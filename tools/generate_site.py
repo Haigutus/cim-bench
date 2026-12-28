@@ -16,8 +16,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark_data import (average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
-                            load_benchmarks, load_validation, results_text, score, step_time, validation_note)
+from benchmark_data import (OVERVIEWS, average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
+                            load_benchmarks, load_validation, results_text, score, step_time, validation_note,
+                            validation_overview)
 
 REPO_URL = "https://github.com/Haigutus/cim-bench"
 
@@ -265,6 +266,15 @@ def validation_section(tools):
              f'<p class="note">Validation with the official ENTSO-E shapes. {esc(validation_note(tools))} '
              f'<strong>Compare times only between engines with the expected results.</strong> '
              f'<a href="{REPO_URL}/blob/master/validation/README.md">How it works</a></p>']
+
+    for title, skip_load, text in OVERVIEWS:
+        labels, overview = validation_overview(tools, skip_load)
+        rows = [(tools[name]["tags"], tool_cell(name, tools[name]["color"]) + "".join(
+                    '<td class="num" data-v="1e99">–</td>' if seconds is None else
+                    f'<td class="num" data-v="{seconds}">{seconds:.2f} s{mark}</td>' for seconds, mark in times)
+                 + f'<td class="num">{same}</td>') for name, times, same in overview]
+        parts.append(f'<h3>{esc(title)}</h3><p class="note">{esc(text)} * Not exactly the expected results.</p>')
+        parts.append(table_html([("Engine", False)] + [(label, True) for label in labels] + [("As expected", True)], rows))
 
     manifests = sorted({manifest for tool in tools.values() for manifest in tool["manifests"]})
     rows = []

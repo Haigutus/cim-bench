@@ -167,6 +167,39 @@ def score(result):
     return text + "".join(f", {count} × {reason}" for reason, count in reasons.items())
 
 
+OVERVIEWS = [
+    ("Load the data, load the shapes, validate", False,
+     "From the files to the results. The start of Java or Python is not included."),
+    ("Without loading the data", True,
+     "For data that is already in the engine. The shapes are in both tables, because some engines process them only "
+     "while they validate. An engine that loads and validates in one call has no time here."),
+]
+
+
+def validation_overview(tools, skip_load):
+    """
+    One row per engine with its times for the whole models and for files of more than 500,000 triples.
+
+    Returns:
+        (labels of the entries, rows), rows is a list of (tool, [(seconds or None, "" or " *")], "62 of 64"),
+        fastest for the largest entry first. " *" marks a result that is not the expected one
+    """
+    entries = [entry for entry in large_entries(tools) if "whole model" in entry[2] or entry[3] > 500_000]
+    rows = []
+    for tool, data in tools.items():
+        times = []
+        for manifest, name, *_ in entries:
+            entry = data["manifests"].get(manifest, {"entries": {}})["entries"].get(name)
+            if not entry or entry["time"] is None or skip_load and not entry["steps"]["load"]:
+                times.append((None, ""))
+            else:
+                times.append((entry["time"] - skip_load * entry["steps"]["load"], " *" * bool(difference(entry))))
+        ran = [result for result in data["manifests"].values()
+               if any(entry["time"] is not None for entry in result["entries"].values())]
+        rows.append((tool, times, f"{sum(r['same'] for r in ran)} of {sum(len(r['entries']) for r in ran)}"))
+    return [entry[2] for entry in entries], sorted(rows, key=lambda row: [seconds or float("inf") for seconds, _ in row[1]])
+
+
 def validation_note(tools):
     """How to read the times of the validation."""
     xml = ", ".join(sorted(name for name, tool in tools.items() if tool["input"] == "CIM XML"))
