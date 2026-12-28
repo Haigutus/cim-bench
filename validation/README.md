@@ -70,8 +70,11 @@ validate.
 - **triplets, cimoxide and fastrdf read CIM XML, the others read N-Quads** that triplets wrote before. Writing
   them is not part of any time.
 - **Not timed:** a first round as warm-up, the start of Python, the JVM and the engine's libraries.
-- **Threads:** every engine uses its defaults. fastrdf, triplets and CimPal use several cores, GraphDB's free license
-  only one. The machine has 24 threads.
+- **Threads and settings:** these are first results, and not every engine has its fastest setting yet. The machine has
+  24 threads. fastrdf, triplets and CimPal use several cores with their defaults, GraphDB's free license only one.
+  RDF4J runs with `Bulk`, which switches off its parallel validation and its cache. In a short test on a busy machine,
+  its [documented setting](https://rdf4j.org/documentation/programming/shacl/#performance) with both was 3 to 5 times
+  faster without the time for loading, and triplets with `max_workers=8` up to 1.5 times. The findings were the same.
 
 The whole benchmark takes about 3 hours, 2 of them for pySHACL. To leave it
 out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide`.
