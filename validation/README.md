@@ -69,7 +69,7 @@ total, each of the three steps, and the peak memory of one round in a process of
 - **Threads:** every engine uses its defaults. fastrdf, triplets and CimPal use several cores, GraphDB's free license
   only one.
 
-The whole benchmark takes 3 to 4 hours (estimate), of which pySHACL needs the most. To leave it
+The whole benchmark takes about 3 hours, 2 of them for pySHACL. To leave it
 out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide`.
 
 ## Engines
