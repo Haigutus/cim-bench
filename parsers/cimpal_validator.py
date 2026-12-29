@@ -30,6 +30,7 @@ class Validator(JenaShacl):
     def validate(self):
         from eu.griddigit.cimpal.core.utils import ValidationTools
         from java.lang import Runtime
-        # CimPal's own default. Its SHACLValidator does the same, but loads the files in the same call
-        workers = max(1, Runtime.getRuntime().availableProcessors() - 1)
+        # Its SHACLValidator does the same, but loads the files in the same call. The default is one
+        # worker less, so none in parallel on two cores
+        workers = Runtime.getRuntime().availableProcessors()
         self.report = ValidationTools.validateJenaTargetShapes(self.shapes, self.data.getGraph(), workers).getModel()

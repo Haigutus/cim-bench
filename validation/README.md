@@ -19,7 +19,8 @@ The shapes are ENTSO-E's own, pinned as submodules in [`data/shapes`](../data/sh
 ```bash
 ./docker/setup.sh triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide pyshacl
 ./docker/validation.sh benchmark                      # time all engines, refresh reports and site
-./docker/validation.sh benchmark --quick topbraid     # does it work? The times are not usable
+./docker/validation.sh scenarios                      # time the ways an engine is used, see below
+./docker/validation.sh scenarios --quick topbraid     # does it work? The times are not usable
 
 ./docker/validation.sh prepare                        # inputs of the engines, to validation/build
 ./docker/validation.sh check pyshacl relicapgrid cgm  # validate one entry, compare the results
@@ -50,9 +51,51 @@ Not in ReliCapGrid's validation, but in the whole-model rules here: ENTSO-E's sh
 for references between profiles and for inverse associations, and the rules for the file header. ReliCapGrid
 reports only the results for files of the area itself. Here a model also has those for the boundary data.
 
-## What is measured
+## Scenarios: how an engine is used
 
-One round is what a user does: load the data, load the shapes, validate. The reports show the
+A benchmark usually times the same model again and again, but nobody validates like that. So
+`./docker/validation.sh scenarios` measures what a user waits for:
+
+| Scenario | Question | How | Models |
+|---|---|---|---|
+| **One-off** | I have a model, when do I have the results? | A new process, from its start to the results. 5 processes, or as many as start in 3 minutes | Svedala, common grid model, RealGrid |
+| **Service** | A system validates models all day. How long does the next one take? | A process first validates the other ReliCapGrid grids, which have the same rules, for 40 seconds. Then it gets a model that it has not seen. 3 processes | Svedala, Espheim |
+| **More cores** | Do more cores help? | The service with 2, 4 and 8 cores. Also a large file with simple rules: no other grid here has its rules, so the process gets the same file again, and 5 rounds are timed | Svedala, RealGrid EQ |
+
+- **Loading is part of the time**, because a new model is never in the engine already. The reports show every step.
+  The steps are not the same work in every engine: triplets gives the values their datatypes while it validates,
+  TopBraid, RDF4J and fastrdf process the rules while they validate.
+- **Every engine reads the best format it can.** triplets, cimoxide and fastrdf read CIM XML. The others need N-Quads with
+  datatypes. Writing them is not in the time of any engine, the reports show how long it takes with triplets. That is
+  a lower limit: `tools/prepare_validation.py` also merges the graphs of the files.
+- **2 cores** for the comparison. With one core, Java uses another garbage collector and its compiler competes
+  with the validation. All cores of a run have the same speed: a processor with fast and slow cores uses its
+  largest group of equal ones. So the times are longer than on the fast cores of the same machine.
+- **40 seconds are enough for Java to warm up:** after 80 seconds, RDF4J and CimPal are not faster.
+- **The service keeps the rules** if the engine can use them for the next model. RDF4J, GraphDB and fastrdf have them in the
+  same store as the data, and load them again. For Svedala this takes about 0.1 seconds with RDF4J, less with
+  fastrdf, and about 0.2 seconds with GraphDB.
+- **The time is from the run with the median total**, so its steps add up. The reports also show the fastest and slowest.
+- **An engine that needs more than 2 minutes** for a one-off validation of a grid has no other scenarios with it. The limit for one
+  process is 5 minutes.
+
+### Settings
+
+Every engine has its fastest documented setting. It is the same for all models of a scenario, and does not change the
+results: checked on all 64 entries. Java runs with its default options: with only the fast compiler
+(`-XX:TieredStopAtLevel=1`), a one-off validation of Svedala was up to 30 % faster with Jena and RDF4J, but one of RealGrid 30 to 60 % slower.
+
+| Engine | Setting |
+|---|---|
+| RDF4J | `ParallelValidation` and `CacheEnabled` ([documentation](https://rdf4j.org/documentation/programming/shacl/#performance)). `Bulk` alone switches both off |
+| Jena, CimPal | `GraphMemFactory.createGraphMemIndexedSet()` as the store of the data, instead of the default one |
+| CimPal | As many workers as cores. Its default is one less, so on 2 cores it does nothing in parallel |
+| triplets | `max_workers`: the number of cores, but not more than 4 |
+| TopBraid, fastrdf, rudof, GraphDB, pySHACL, cimoxide | The defaults, no faster setting found |
+
+## What the benchmark of all entries measures
+
+One round is: load the data, load the shapes, validate. The reports show the
 total, each of the three steps, and the peak memory of one round in a process of its own.
 Two tables give an overview: the total, and the time without loading the data, for data that is already in the
 engine. The second is the fairer comparison of the engines, because they do not all load the same format.
@@ -70,11 +113,9 @@ validate.
 - **triplets, cimoxide and fastrdf read CIM XML, the others read N-Quads** that triplets wrote before. Writing
   them is not part of any time.
 - **Not timed:** a first round as warm-up, the start of Python, the JVM and the engine's libraries.
-- **Threads and settings:** these are first results, and not every engine has its fastest setting yet. The machine has
-  24 threads. fastrdf, triplets and CimPal use several cores with their defaults, GraphDB's free license only one.
-  RDF4J runs with `Bulk`, which switches off its parallel validation and its cache. In a short test on a busy machine,
-  its [documented setting](https://rdf4j.org/documentation/programming/shacl/#performance) with both was 3 to 5 times
-  faster without the time for loading, and triplets with `max_workers=8` up to 1.5 times. The findings were the same.
+- **Threads:** all 24 of the machine. RDF4J, CimPal, fastrdf and triplets use several, GraphDB's free license only one core.
+- **The published times of 28 December 2026 are older than the [settings](#settings) above.** In short tests, RDF4J is 3 to 5 times
+  faster with them on 24 threads, without the time for loading, Jena and CimPal up to 1.5 times.
 
 The whole benchmark takes about 3 hours, 2 of them for pySHACL. To leave it
 out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide`.
@@ -92,7 +133,7 @@ out, name the other engines: `./docker/validation.sh benchmark triplets topbraid
 | GraphDB 10.8.14 | 4 of 5, 52 of 59 | Has the engine of RDF4J 4.3, with the same two differences. Also does not run a SPARQL rule of a property without a value |
 | rudof 0.3.50 | 5 of 5, 50 of 59 | The 9 others are whole models. There it misses the results of two rules, `PROF10-EQ` and `All-DanglingReferences`: 3 to 7 results per area, 23 of 4,496 in the common grid model |
 | triplets 0.3.1 | 5 of 5, 57 of 59 | The 2 others contain a URI that starts with a space ([relicapgrid#429](https://github.com/entsoe/relicapgrid/issues/429)). triplets reports it, the reference does not. It does not run up to 6 rules per entry, for difference models and `Statements`, and lists them itself; the reports show how many. None of them has results here |
-| cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only, and the mRID rule not on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
+| cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only: all 2,195 results that it misses in Svedala are of this rule. It also does not run the mRID rule on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
 
 Not included:
 - **dotNetRDF** 3.5.2: works on single files, but fails on whole models. Its SPARQL parser rejects `<=0` in one of ENTSO-E's rules.
@@ -118,7 +159,7 @@ Not included:
    their first 6 digits are, and of an IRI only the last part counts, because engines write them
    differently. triplets does not report the path, cimoxide not the path, value and constraint type.
    cimoxide decides itself which rules it runs, and results of rules that are not in the entry are left out.
-   `benchmarks/shacl_validation.py` does the same with a clock.
+   `benchmarks/shacl_validation.py` does the same with a clock, `benchmarks/validation_scenarios.py` runs the scenarios.
 
 **To add an engine:** write `parsers/{tool}_validator.py` with a `Validator` class (see
 `parsers/shacl_validator.py`), and add a `{tool}-validation` service to `docker/docker-compose.yml`.

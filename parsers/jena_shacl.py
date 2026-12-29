@@ -8,6 +8,8 @@ from validation import FIELDS
 
 
 class JenaShacl(ShaclValidator):
+    KEEPS_RULES = True
+
     def __init__(self):
         if not jpype.isJVMStarted():
             jpype.startJVM(classpath=["/app/lib/*"], convertStrings=False)
@@ -16,9 +18,17 @@ class JenaShacl(ShaclValidator):
     def get_tags(cls):
         return ["validator", "java"]
 
-    def load(self, entry):
+    def read(self, path):
+        """A file as a Jena model. This store compares values as text and is faster than the default one."""
+        from org.apache.jena.graph import GraphMemFactory
+        from org.apache.jena.rdf.model import ModelFactory
         from org.apache.jena.riot import RDFDataMgr
-        self.data = RDFDataMgr.loadModel(str(entry["data"]))
+        model = ModelFactory.createModelForGraph(GraphMemFactory.createGraphMemIndexedSet())
+        RDFDataMgr.read(model, str(path))
+        return model
+
+    def load(self, entry):
+        self.data = self.read(entry["data"])
 
     def count_triples(self):
         return self.data.size()

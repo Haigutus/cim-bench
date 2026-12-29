@@ -122,7 +122,8 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 ./docker/run_single.sh triplets svedala
 
 # SHACL validation: separate engines and data, see validation/README.md
-./docker/validation.sh benchmark
+./docker/validation.sh benchmark    # every file and model, with the results compared
+./docker/validation.sh scenarios    # one-off, as a service, with 2, 4 and 8 cores
 
 # Regenerate reports/comparison/graphs/site without running anything
 ./docker/generate_outputs.sh

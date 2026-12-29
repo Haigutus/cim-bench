@@ -32,6 +32,11 @@ def term(text):
 
 
 class Validator(ShaclValidator):
+    KEEPS_RULES = True
+
+    def __init__(self):
+        self.rudof = Rudof(RudofConfig())
+
     @classmethod
     def get_version(cls):
         return version("pyrudof")
@@ -49,7 +54,7 @@ class Validator(ShaclValidator):
         return ["validator", "query", "python", "rust"]
 
     def load(self, entry):
-        self.rudof = Rudof(RudofConfig())
+        self.rudof.reset_data()  # of the model before
         self.rudof.read_data(str(entry["data"]), format=RDFFormat.NQuads, reader_mode=ReaderMode.Strict)
 
     def compile(self, entry):

@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 import matplotlib
 from pathlib import Path
 
-from benchmark_data import (average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
-                            load_benchmarks, load_validation)
+from benchmark_data import (STEPS, average_query, by_time, dataset_label, difference, export_label, format_time,
+                            large_entries, load_benchmarks, load_scenarios, load_validation, scenario_records)
 
 matplotlib.use('Agg')
 
@@ -384,6 +384,45 @@ def plot_validation(tools, output_dir):
     plt.close()
 
 
+def plot_scenarios(tools, output_dir):
+    """Time per step for one model: a new process, and a process that has the rules and is warm."""
+    one_off = scenario_records(tools, "one-off")
+    label, cores = next(key for key in one_off if key in scenario_records(tools, "service"))
+    panels = [("One-off: start, load, validate", one_off[label, cores]),
+              ("Service: the next model", scenario_records(tools, "service")[label, cores])]
+    panels = [(title, [(tool, record) for tool, record in records if record["time"]]) for title, records in panels]
+    if not all(records for _, records in panels):
+        return
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 1.8 + 0.42 * max(len(records) for _, records in panels)), sharex=True)
+    for ax, (title, records) in zip(axes, panels):
+        names = [tool + " *" * bool(difference(record)) for tool, record in records]
+        left = [0] * len(records)
+        for step, (step_name, color, _) in STEPS.items():
+            seconds = [record["steps"].get(step, 0) for _, record in records]
+            ax.barh(names, seconds, left=left, height=0.62, color=color, edgecolor="white", linewidth=1.5, label=step_name)
+            left = [done + more for done, more in zip(left, seconds)]
+        for i, total in enumerate(left):
+            ax.annotate(f"{total:.1f} s", (total, i), xytext=(5, 0), textcoords="offset points", va="center", fontsize=10)
+        ax.invert_yaxis()
+        ax.set_title(title, fontsize=12, fontweight="bold", loc="left")
+        ax.xaxis.set_major_formatter(lambda seconds, _: f"{seconds:g} s")
+        ax.grid(axis="x", alpha=0.25)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(length=0)
+        ax.margins(x=0.12)
+    if any(difference(record) for _, records in panels for _, record in records):
+        fig.text(0.99, 0.01, "* Not exactly the expected results", ha="right", fontsize=9)
+    handles, names = axes[0].get_legend_handles_labels()
+    fig.legend(handles, names, loc="lower center", ncols=len(STEPS), frameon=False)
+    fig.suptitle(f"SHACL validation of {label}, {cores} cores", fontsize=14, fontweight="bold")
+    plt.tight_layout(rect=(0, 0.05, 1, 1))
+    plt.savefig(output_dir / "validation_scenarios.svg", format="svg", bbox_inches="tight")
+    print("   → validation_scenarios.svg")
+    plt.close()
+
+
 def main(results_dir=None):
     if results_dir is None:
         results_dir = Path("results")
@@ -418,6 +457,8 @@ def main(results_dir=None):
     if validation := load_validation(results_dir):
         print("   SHACL validation:")
         plot_validation(validation, graphs_dir)
+    if scenarios := load_scenarios(results_dir):
+        plot_scenarios(scenarios, graphs_dir)
 
     print(f"\n✅ Graph generation complete!\n   Location: {graphs_dir}/")
 

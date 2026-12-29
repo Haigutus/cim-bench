@@ -21,6 +21,7 @@ class Rdf4jShacl(ShaclValidator):
     """The subclass opens self.connection in load()."""
 
     NOTE = "reports equal results once"
+    HINTS = ()  # names of the PerformanceHint to validate with
 
     @classmethod
     def get_tags(cls):
@@ -52,8 +53,10 @@ class Rdf4jShacl(ShaclValidator):
 
     def validate(self):
         from org.eclipse.rdf4j.sail.shacl import ShaclSail
+        settings = ShaclSail.TransactionSettings
         self.report = None
-        self.connection.begin(ShaclSail.TransactionSettings.ValidationApproach.Bulk)
+        self.connection.begin(settings.ValidationApproach.Bulk,
+                              *(getattr(settings.PerformanceHint, name) for name in self.HINTS))
         try:
             self.connection.commit()
         except jpype.JException as error:

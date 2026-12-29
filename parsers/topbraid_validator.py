@@ -22,9 +22,12 @@ class Validator(JenaShacl):
     def get_color(cls):
         return "#17becf"
 
-    def compile(self, entry):
+    def read(self, path):  # its older Jena does not have the faster store
         from org.apache.jena.riot import RDFDataMgr
-        self.shapes = RDFDataMgr.loadModel(str(entry["shapes"]))
+        return RDFDataMgr.loadModel(str(path))
+
+    def compile(self, entry):
+        self.shapes = self.read(entry["shapes"])
 
     def validate(self):
         from org.topbraid.shacl.validation import ValidationUtil

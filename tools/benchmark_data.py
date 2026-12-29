@@ -231,6 +231,121 @@ def results_text(entry):
     return (difference(entry) or correct) + skipped
 
 
+def load_scenarios(results_dir):
+    """The results of benchmarks/validation_scenarios.py. Returns: dict tool -> content of its file"""
+    files = sorted(Path(results_dir).glob("*_validation_scenarios.json"))
+    return {tool["display_name"]: tool for tool in (json.loads(file.read_text()) for file in files)}
+
+
+def scenario_records(tools, scenario):
+    """
+    Returns:
+        dict: (label of the entry, cores) -> [(tool, record)], fastest first and those without a time last
+    """
+    found = defaultdict(list)
+    for tool, data in tools.items():
+        for record in data["records"]:
+            # The service with 2 cores is also the start of the scaling
+            if record["scenario"] == scenario or scenario == "scaling" and record["scenario"] == "service":
+                found[record["label"], record["cores"]].append((tool, record))
+    return {key: sorted(records, key=lambda item: item[1]["time"] or float("inf")) for key, records in found.items()}
+
+
+def scenario_cell(record):
+    """(sort value, text) of the time of a record."""
+    if not record or record["time"] is None:
+        return float("inf"), "–"
+    return record["time"], f"{record['time']:.2f} s" + " *" * bool(difference(record))
+
+
+def scenario_tables(tools):
+    """
+    The tables of the scenarios, for Markdown and HTML.
+
+    Returns:
+        list of (title, text, headers, rows). rows: list of (tool, [(sort value, text)]), fastest first
+    """
+    def rows(scenario, columns, more=lambda records: []):
+        """columns: keys of scenario_records()"""
+        records = scenario_records(tools, scenario)
+        by_tool = {tool: [dict(records[column]).get(tool) for column in columns] for tool in tools}
+        table = [(tool, [scenario_cell(record) for record in found] + more(found)) for tool, found in by_tool.items()]
+        return sorted(table, key=lambda row: [value for value, _ in row[1]])
+
+    def per_minute(records):
+        seconds = records[0] and records[0]["time"]
+        return [(-60 / seconds, f"{60 / seconds:.0f}") if seconds else (0, "–")]
+
+    def gain(records):
+        """How many times faster with the most cores than with the fewest."""
+        first, last = records[0] and records[0]["time"], records[-1] and records[-1]["time"]
+        return [(-first / last, f"{first / last:.1f} ×") if first and last else (0, "–")]
+
+    one_off, service = [*scenario_records(tools, "one-off")], [*scenario_records(tools, "service")]
+    cores = one_off[0][1]
+    tables = [
+        ("One-off: a new process validates one model",
+         f"From the start of the process to the results, with {cores} cores: start of Python or Java, load the data, load "
+         "the rules, validate. For a user who checks a model now and then.",
+         [label for label, _ in one_off], rows("one-off", one_off)),
+        ("Service: a running process gets a new model",
+         f"The process has validated other grids with the same rules, and never this one. {cores} cores. Load the data, "
+         "validate, and load the rules if the engine cannot keep them. For a central system that gets models all day. "
+         f"Models per minute are for {service[0][0]}.",
+         [label for label, _ in service] + ["Models per minute"], rows("service", service, per_minute)),
+    ]
+    scaling = scenario_records(tools, "scaling")
+    for label in dict.fromkeys(label for label, count in scaling if count != cores):
+        columns = sorted(key for key in scaling if key[0] == label)
+        new = (label, cores) in service
+        tables.append((
+            f"More cores: {label}",
+            "The service of the table above." if new else
+            "A large file with simple rules. No other grid here has its rules, so the process gets the same file again and again.",
+            [f"{count} cores" for _, count in columns] + ["Gain"], rows("scaling", columns, gain)))
+    return tables
+
+
+def scenario_details(tools):
+    """Every step of the one-off and the service, as rows (scenario, label, tool, record, cells): text of the
+    start, load, rules, validate, total, the fastest and slowest total, and the results."""
+    found = []
+    for scenario in ("one-off", "service"):
+        for (label, _), records in scenario_records(tools, scenario).items():
+            for tool, record in records:
+                if record["time"] is None:
+                    found.append((scenario, label, tool, record, ["–"] * 7 + [record["reason"]]))
+                    continue
+                steps = [f"{record['steps'][step]:.2f} s" if record["steps"].get(step) else "–"
+                         for step in STEPS]
+                totals = record["totals"]
+                found.append((scenario, label, tool, record, [
+                    *steps, f"{record['time']:.2f} s", f"{totals[0]:.2f} to {totals[-1]:.2f} s",
+                    f"{record['peak_memory_mb']:,}" if scenario == "one-off" else "–", results_text(record)]))
+    return found
+
+
+# step -> (name, color on white, color on black)
+STEPS = {"start": ("Start", "#257de0", "#338ced"), "load": ("Load the data", "#f47230", "#e76624"),
+         "compile": ("Load the rules", "#00b894", "#00a888"), "validate": ("Validate", "#f2a600", "#d28e05")}
+DETAIL_HEADERS = ["Start", "Load", "Rules", "Validate", "Total", "Range", "Memory (MB)", "Results"]
+
+
+def scenario_note(tools):
+    """How to read the times of the scenarios."""
+    newest = max(tools.values(), key=lambda tool: tool["datetime"])
+    speed = f" of {newest['cpu_ghz']} GHz" if newest["cpu_ghz"] else ""
+    xml = ", ".join(sorted(name for name, tool in tools.items() if tool["input"] == "CIM XML"))
+    conversions = [f"{record['time']:.1f} s for {record['label']}" for tool in tools.values() for record in tool["records"]
+                   if record["scenario"] == "conversion" and record["time"]]
+    text = (f"All engines run on the same cores{speed}, each with its fastest documented setting. "
+            f"{xml} read CIM XML, the others N-Quads. ")
+    if conversions:
+        text += f"Writing N-Quads from CIM XML is not in any time, with triplets it takes at least {' and '.join(conversions)}. "
+    return text + "* Not exactly the expected results." + "".join(
+        f" {name}: {tool['note']}." for name, tool in sorted(tools.items()) if tool["note"])
+
+
 def dataset_label(dataset, dataset_sizes):
     """Human label for a dataset, with size when known."""
     if dataset in dataset_sizes:

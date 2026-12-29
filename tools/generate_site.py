@@ -16,8 +16,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark_data import (OVERVIEWS, average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
-                            load_benchmarks, load_validation, results_text, score, step_time, validation_note,
+from benchmark_data import (DETAIL_HEADERS, OVERVIEWS, STEPS, average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
+                            load_benchmarks, load_scenarios, load_validation, results_text, scenario_details, scenario_note,
+                            scenario_records, scenario_tables, score, step_time, validation_note,
                             validation_overview)
 
 REPO_URL = "https://github.com/Haigutus/cim-bench"
@@ -63,6 +64,13 @@ td.num, th.num { text-align:right; }
           white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .btrack { flex:1; background:var(--track); border-radius:4px; height:16px; }
 .bbar { height:16px; border-radius:0 4px 4px 0; min-width:2px; }
+.bbar.stack { display:flex; gap:2px; border-radius:0; }
+.bbar.stack span { min-width:1px; }
+.bbar.stack span:last-child { border-radius:0 4px 4px 0; }
+.key { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 6px 0 14px; }
+""" + "\n".join(
+    [f".s-{step} {{ background:{light}; }}" for step, (_, light, _) in STEPS.items()] + ["@media (prefers-color-scheme: dark) {"]
+    + [f"  .s-{step} {{ background:{dark}; }}" for step, (_, _, dark) in STEPS.items()] + ["}"]) + """
 .bval { flex:0 0 90px; font-size:13px; color:var(--ink2); font-variant-numeric:tabular-nums; }
 """
 
@@ -151,6 +159,25 @@ def bar_chart(title, entries, fmt, log=False):
     )
     suffix = " (log scale)" if log else ""
     return f'<h3>{esc(title)}{suffix}</h3><div class="chart">{rows}</div>'
+
+
+def step_chart(title, records, tools):
+    """Bars like bar_chart(), divided into the steps. records: list of (tool, record), fastest first"""
+    records = [(tool, record) for tool, record in records if record["time"]]
+    if not records:
+        return ""
+    longest = records[-1][1]["time"]
+    rows = "".join(
+        f'<div class="brow" data-tags="{esc(",".join(tools[tool]["tags"]))}">'
+        f'<span class="blabel">{esc(tool + " *" * bool(difference(record)))}</span>'
+        f'<div class="btrack"><div class="bbar stack" style="width:{100 * record["time"] / longest:.1f}%">'
+        + "".join(f'<span class="s-{step}" style="flex:{seconds}" title="{name}: {seconds:.2f} s"></span>'
+                  for step, (name, *_) in STEPS.items() if (seconds := record["steps"].get(step)))
+        + f'</div></div><span class="bval">{record["time"]:.2f} s</span></div>'
+        for tool, record in records)
+    legend = "".join(f'<span class="key s-{step}"></span>{esc(name)}' for step, (name, *_) in STEPS.items()
+                     if any(record["steps"].get(step) for _, record in records))
+    return f'<h3>{esc(title)}</h3><p class="note">{legend}</p><div class="chart">{rows}</div>'
 
 
 def mem_fmt(v):
@@ -258,6 +285,31 @@ def cli_section(cli_data, dataset_sizes):
     return "".join(parts)
 
 
+def scenarios_section(tools):
+    """The scenarios of the SHACL validation: tables, and the steps as charts."""
+    if not tools:
+        return ""
+    parts = ["<h2>SHACL validation: one-off, service and more cores</h2>",
+             f'<p class="note">Validation with the official ENTSO-E shapes. {esc(scenario_note(tools))} '
+             f'<a href="{REPO_URL}/blob/master/validation/README.md">How it works</a></p>']
+    for title, text, headers, rows in scenario_tables(tools):
+        cells = [(tools[tool]["tags"], tool_cell(tool, tools[tool]["color"]) + "".join(
+                     f'<td class="num" data-v="{min(value, 1e99)}">{esc(text)}</td>' for value, text in found))
+                 for tool, found in rows]
+        parts += [f'<h3>{esc(title)}</h3><p class="note">{esc(text)}</p>',
+                  table_html([("Engine", False)] + [(header, True) for header in headers], cells)]
+    for scenario in ("one-off", "service"):
+        for (label, _), records in scenario_records(tools, scenario).items():
+            parts.append(step_chart(f"{scenario.capitalize()}: {label}", records, tools))
+    rows = [(tools[tool]["tags"], f"<td>{esc(scenario)}</td><td>{esc(label)}</td>" + tool_cell(tool, tools[tool]["color"])
+             + "".join(f'<td class="num">{esc(cell)}</td>' for cell in cells))
+            for scenario, label, tool, _, cells in scenario_details(tools)]
+    parts += ["<h3>Where the time goes</h3>",
+              table_html([("Scenario", False), ("Model", False), ("Engine", False)]
+                         + [(header, True) for header in DETAIL_HEADERS], rows)]
+    return "".join(parts)
+
+
 def validation_section(tools):
     """SHACL validation: one table and chart for each large entry, and how many results are right."""
     if not tools:
@@ -315,9 +367,9 @@ def main(results_dir="results-docker", output_dir="docs"):
     results_dir, output_dir = Path(results_dir), Path(output_dir)
     data, cli_data, dataset_sizes, meta = load_benchmarks(results_dir)
 
-    validation = load_validation(results_dir)
+    validation, scenarios = load_validation(results_dir), load_scenarios(results_dir)
 
-    all_tags = sorted({t for ds in [*data.values(), *cli_data.values(), validation]
+    all_tags = sorted({t for ds in [*data.values(), *cli_data.values(), validation, scenarios]
                        for tool in ds.values() for t in tool["tags"]})
     machine = meta.get("machine_info", {})
     env = (f"{machine.get('cpu', {}).get('brand_raw', 'unknown CPU')} · "
@@ -327,6 +379,7 @@ def main(results_dir="results-docker", output_dir="docs"):
 
     sections = [dataset_section(ds, data[ds], dataset_sizes)
                 for ds in sorted(data, key=lambda d: dataset_sizes.get(d, 0), reverse=True)]
+    sections.append(scenarios_section(scenarios))
     sections.append(validation_section(validation))
     sections.append(cli_section(cli_data, dataset_sizes))
 

@@ -14,6 +14,8 @@ from rdf4j_shacl import Rdf4jShacl
 
 
 class Validator(Rdf4jShacl):
+    HINTS = ("ParallelValidation", "CacheEnabled")  # Bulk alone switches both off
+
     def __init__(self):
         if not jpype.isJVMStarted():
             jpype.startJVM(classpath=["/app/lib/*"], convertStrings=False)
