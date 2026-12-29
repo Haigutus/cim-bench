@@ -27,6 +27,8 @@ def parse(path, format):
 
 
 class Validator(ShaclValidator):
+    KEEPS_RULES = True
+
     @classmethod
     def get_version(cls):
         return version("pyshacl")

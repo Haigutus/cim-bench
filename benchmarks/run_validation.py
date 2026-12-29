@@ -18,11 +18,11 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "parsers"))
 from validation import BUILD, compare, load_entries
 
 
-def run(validator, entry):
-    """Returns: dict step -> seconds."""
+def run(validator, entry, compile=True):
+    """Returns: dict step -> seconds. compile: False if the validator has the shapes from an entry before."""
     seconds = {}
     for step, function in (("load", lambda: validator.load(entry)),
-                           ("compile", lambda: validator.compile(entry)),
+                           ("compile", lambda: compile and validator.compile(entry)),
                            ("validate", validator.validate)):
         start = perf_counter()
         function()

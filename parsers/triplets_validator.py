@@ -5,9 +5,11 @@ Reads CIM XML itself.
 """
 
 import logging
+import os
 from importlib.metadata import version
 
 import triplets
+from triplets.export import export_to_nquads
 from triplets.validation import shacl
 
 from cgmes_schema import cgmes_schema
@@ -20,6 +22,7 @@ class Validator(ShaclValidator):
     # The report has one property also for a path of several. The shape implies the path.
     INPUT = "CIM XML"
     NOT_REPORTED = ("resultPath",)
+    KEEPS_RULES = True
 
     def __init__(self):
         # Else only the first round reads the schema and compiles the shapes
@@ -46,13 +49,20 @@ class Validator(ShaclValidator):
         self.schema = cgmes_schema(entry["cgmes_version"])
         self.data = triplets.parse([str(path) for path in entry["files"]], return_type="polars")
 
+    @staticmethod
+    def convert(entry, target):
+        data = triplets.parse([str(path) for path in entry["files"]], return_type="polars")
+        export_to_nquads(data, target, rdf_map=cgmes_schema(entry["cgmes_version"]))
+
     def compile(self, entry):
         self.shapes = shacl.compile(str(entry["shapes"]))
 
     def validate(self):
         # lexical: warnings of triplets' own, about "1" for a float
         self.report = shacl.validate(self.data, self.shapes, rdf_map=self.schema, rdf_map_scope="*",
-                                     engine="polars", lexical=False)
+                                     engine="polars", lexical=False,
+                                     # more than 4 are not faster
+                                     max_workers=min(4, len(os.sched_getaffinity(0))))
 
     def count_triples(self):
         # The table has more rows than the XML has triples: triplets adds objects that

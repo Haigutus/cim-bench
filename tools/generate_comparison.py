@@ -10,8 +10,9 @@ import json
 import sys
 from pathlib import Path
 
-from benchmark_data import (OVERVIEWS, by_time, large_entries, load_validation, results_text, score, step_time,
-                            validation_note, validation_overview)
+from benchmark_data import (DETAIL_HEADERS, OVERVIEWS, by_time, large_entries, load_scenarios, load_validation, results_text,
+                            scenario_details, scenario_note, scenario_tables, score, step_time, validation_note,
+                            validation_overview)
 
 
 def format_time(seconds):
@@ -51,6 +52,20 @@ def get_library_name(benchmark_data, json_file):
 def extract_load_benchmark(benchmarks):
     """The load of a tool, or None if it failed."""
     return next((bench for bench in benchmarks if "_load_" in bench["name"]), None)
+
+
+def scenarios_section(tools):
+    """Markdown lines of the scenarios of the SHACL validation."""
+    lines = ["## SHACL Validation: One-off, Service and More Cores\n", f"{scenario_note(tools)}\n".replace("*", "\\*")]
+    for title, text, headers, rows in scenario_tables(tools):
+        lines += [f"### {title}\n", f"{text}\n", f"| Engine | {' | '.join(headers)} |", "|--------|" + "---|" * len(headers)]
+        lines += [f"| {tool} | {' | '.join(text for _, text in cells)} |" for tool, cells in rows]
+        lines.append("")
+    lines += ["### Where the time goes\n", f"| Scenario | Model | Engine | {' | '.join(DETAIL_HEADERS)} |",
+              "|---|---|---|" + "---|" * len(DETAIL_HEADERS)]
+    lines += [f"| {scenario} | {label} | {tool} | {' | '.join(cells)} |"
+              for scenario, label, tool, _, cells in scenario_details(tools)]
+    return lines + [""]
 
 
 def validation_section(tools):
@@ -215,6 +230,8 @@ def generate_comparison_report(json_files):
 
         report.append("")
 
+    if scenarios := load_scenarios(Path(json_files[0]).parent):
+        report += scenarios_section(scenarios)
     if validation := load_validation(Path(json_files[0]).parent):
         report += validation_section(validation)
 

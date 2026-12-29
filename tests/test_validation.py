@@ -8,12 +8,13 @@ from urllib.parse import urldefrag
 import pytest
 
 ROOT = Path(__file__).parent.parent
-sys.path[:0] = [str(ROOT / "parsers"), str(ROOT / "tools")]
+sys.path[:0] = [str(ROOT / "parsers"), str(ROOT / "tools"), str(ROOT / "benchmarks")]
 
-from benchmark_data import load_validation
+from benchmark_data import load_scenarios, load_validation
 from cim_xml import count_triples
-from generate_comparison import validation_section
+from generate_comparison import scenarios_section, validation_section
 from validation import compare
+from validation_scenarios import middle
 
 ROW = ('<urn:uuid:1b65>', '<http://iec.ch/TC57/CIM100#Equipment.inService>', '"30"^^<http://www.w3.org/2001/XMLSchema#integer>',
        '<http://a/shapes#Rule>', '<http://www.w3.org/ns/shacl#MinCountConstraintComponent>', '<http://www.w3.org/ns/shacl#Violation>')
@@ -132,6 +133,35 @@ def test_overview_with_and_without_loading(tmp_path):
     assert "| Engine | EQ | Grid, whole model | Entries with the expected results |" in report
     assert "| Engine | 2.00 s | 2.00 s * | 2 of 3 |" in report
     assert "| Engine | 0.50 s | – | 2 of 3 |" in report
+
+
+def test_time_of_a_scenario_is_from_one_run():
+    runs = [{"load": 1, "validate": 9}, {"load": 3, "validate": 1}, {"load": 2, "validate": 3}]
+    assert middle(runs) == {"steps": {"load": 2, "validate": 3}, "time": 5, "totals": [4, 5, 10]}
+
+
+def test_scenario_tables(tmp_path):
+    def record(scenario, cores, label, seconds, missing=0, **more):
+        return {"scenario": scenario, "cores": cores, "label": label, "time": seconds, "expected_results": 7,
+                "totals": [seconds], "steps": {"load": 0.5, "compile": 0, "validate": seconds - 0.5}, "peak_memory_mb": 1234,
+                "missing_results": missing, "extra_results": 0, "skipped_rules": 0, **more}
+
+    def tool(name, factor, missing=0, records=()):
+        content = {"display_name": name, "color": "#000", "tags": [], "library_version": "1", "input": "CIM XML", "note": "",
+                   "datetime": "2026", "cpu_ghz": 3.3, "records": [
+                       record("one-off", 2, "Grid", 8 * factor, missing), record("service", 2, "Grid", 2 * factor),
+                       record("scaling", 4, "Grid", factor), *records]}
+        (tmp_path / f"{name}_validation_scenarios.json").write_text(json.dumps(content))
+
+    tool("Slow", 2, missing=1, records=[{"scenario": "conversion", "time": 0.5, "label": "Grid", "cores": 2}])
+    tool("Fast", 1, records=[{**record("one-off", 2, "Large", 1), "time": None, "reason": "more than 5 minutes"}])
+    lines = scenarios_section(load_scenarios(tmp_path))
+    assert lines.index("| Fast | 8.00 s | – |") < lines.index("| Slow | 16.00 s * | – |")
+    assert "| Slow | 4.00 s | 15 |" in lines  # models per minute
+    assert "| Fast | 2.00 s | 1.00 s | 2.0 × |" in lines  # the service is the start of the scaling
+    assert "| one-off | Grid | Slow | – | 0.50 s | – | 15.50 s | 16.00 s | 16.00 to 16.00 s | 1,234 | 1 missing |" in lines
+    assert any(line.endswith("| more than 5 minutes |") for line in lines)
+    assert "0.5 s for Grid" in lines[1]
 
 
 @pytest.mark.parametrize("name", ["realgrid", "relicapgrid"])

@@ -30,7 +30,8 @@ SH = "http://www.w3.org/ns/shacl#"
 
 class Validator(ShaclValidator):
     INPUT = "CIM XML"
-    NOTE = "runs its own version of most rules, and only the SPARQL rules of the shapes"
+    NOTE = ("runs its own version of most rules, and only the SPARQL rules of the shapes. On whole models it leaves out, "
+            "by choice, a rule with a known error that gives almost all results here")
     CGMES_VERSIONS = ("3.0",)
     NOT_REPORTED = ("resultPath", "value", "sourceConstraintComponent")
 

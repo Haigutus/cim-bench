@@ -10,6 +10,8 @@ set -e
 #        ./docker/validation.sh benchmark [--quick] [tool ...]
 #            Time all engines, or some, and refresh reports, graphs and site.
 #            --quick: one round, results in temp/quick, the times are not usable
+#        ./docker/validation.sh scenarios [--quick] [tool ...]
+#            The same for the ways an engine is used: one-off, as a service, with more cores
 #        ./docker/validation.sh expected
 #            Write new expected results: those of TopBraid that fastrdf or
 #            pySHACL confirms. Takes hours, because pySHACL is slow
@@ -28,9 +30,11 @@ case "$1" in
         shift 2
         $COMPOSE run --rm "$tool-validation" python run_validation.py "$tool" "$@"
         ;;
-    benchmark)
+    benchmark|scenarios)
+        family="$1"
         shift
-        if [ "$1" = "--quick" ]; then source docker/quick_mode.sh; shift; fi
+        quick=()
+        if [ "$1" = "--quick" ]; then source docker/quick_mode.sh; quick=(--quick); shift; fi
         export RESULTS_DIR="${RESULTS_DIR:-$PWD/results-docker}"
         mkdir -p "$RESULTS_DIR"
         [ $# -gt 0 ] || set -- $($COMPOSE config --services | sed -n 's/-validation$//p')
@@ -38,7 +42,9 @@ case "$1" in
         # One after the other: engines at the same time would slow each other down
         FAILED=()
         for tool in "$@"; do
-            $COMPOSE run --rm "$tool-validation" || FAILED+=("$tool")
+            command=()  # that of the service
+            [ "$family" = benchmark ] || command=(python validation_scenarios.py "$tool" "${quick[@]}")
+            $COMPOSE run --rm "$tool-validation" "${command[@]}" || FAILED+=("$tool")
         done
         ./docker/generate_outputs.sh "$RESULTS_DIR"
         [ ${#FAILED[@]} -eq 0 ] || { echo "✗ Failing tests, see the output above: ${FAILED[*]}"; exit 1; }
@@ -58,7 +64,7 @@ case "$1" in
         exit $CONFIRMED
         ;;
     *)
-        sed -n '4,17s/^# \?//p' "$0"
+        sed -n '4,19s/^# \?//p' "$0"
         exit 1
         ;;
 esac
