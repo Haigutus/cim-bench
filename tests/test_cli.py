@@ -30,3 +30,5 @@ def test_cimgo_validation(memory):
     for report, code in [("", 1), ("[]", 1), ("{}", 0), ('[{"Severity":"sh:Violation"}]', 0)]:
         with pytest.raises(ValueError):
             validate(report, code)
+    with pytest.raises(subprocess.CalledProcessError):
+        validate('[{"Severity":"sh:Violation"}]', 2)

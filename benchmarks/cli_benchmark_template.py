@@ -7,7 +7,7 @@ Their results are tagged extra_info["tool_type"] = "cli" so reports and
 graphs keep them in a separate family (not comparable with libraries).
 
 Usage in benchmark file:
-    from cimgo_adapter import DISPLAY_NAME, COLOR, get_cimgo_bin, validate_cmd, convert_cmd
+    from cimgo_adapter import DISPLAY_NAME, COLOR, check_validation, get_cimgo_bin, validate_cmd, convert_cmd
     from cli_benchmark_template import create_cli_benchmarks
 
     create_cli_benchmarks(
@@ -16,6 +16,7 @@ Usage in benchmark file:
         color=COLOR,
         binary=get_cimgo_bin(),
         operations={"validate": validate_cmd, "convert": convert_cmd},
+        report_checks={"validate": check_validation},
         dataset_key="svedala_igm_cgmes_3",
         dataset_name="svedala",
     )
