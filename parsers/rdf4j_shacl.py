@@ -1,5 +1,7 @@
 """What the two SHACL engines with the ShaclSail of Eclipse RDF4J have in common (RDF4J and GraphDB)."""
 
+from abc import abstractmethod
+
 import jpype
 
 from shacl_validator import ShaclValidator
@@ -18,26 +20,37 @@ def iri(text):
 
 
 class Rdf4jShacl(ShaclValidator):
-    """The subclass opens self.connection in load()."""
-
     NOTE = "reports equal results once"
     HINTS = ()  # names of the PerformanceHint to validate with
+    KEEPS_RULES = True
+    connection = None
+
+    @abstractmethod
+    def connect(self):
+        """Make an empty store with a ShaclSail. Returns: a connection to it."""
 
     @classmethod
     def get_tags(cls):
         return ["validator", "query", "triplestore", "java"]
 
-    def add(self, *what):
-        """Add without a validation, which would otherwise be part of the commit."""
+    def begin(self):
+        """Begin a transaction without a validation, which would otherwise be part of the commit."""
         from org.eclipse.rdf4j.sail.shacl import ShaclSail
         self.connection.begin(ShaclSail.TransactionSettings.ValidationApproach.Disabled)
-        self.connection.add(*what)
-        self.connection.commit()
 
-    def add_data(self, entry):
+    def load(self, entry):
+        """Load the data. In a store with the model before, it replaces that one and the shapes stay."""
         from java.io import File
+        from org.eclipse.rdf4j.model import Resource
         from org.eclipse.rdf4j.rio import RDFFormat
-        self.add(File(str(entry["data"])), RDFFormat.NQUADS)
+        new = self.connection is None
+        if new:
+            self.connection = self.connect()
+        self.begin()
+        if not new:
+            self.connection.clear(jpype.JArray(Resource)([None]))  # the graph without a name
+        self.connection.add(File(str(entry["data"])), RDFFormat.NQUADS)
+        self.connection.commit()
 
     def compile(self, entry):
         from java.io import FileInputStream
@@ -49,7 +62,9 @@ class Rdf4jShacl(ShaclValidator):
             for statement in list(shapes.filter(None, iri(SH + name), None)):
                 if node_shapes.contains(statement.getSubject()):
                     shapes.remove(statement)
-        self.add(shapes, iri(SHAPE_GRAPH))
+        self.begin()
+        self.connection.add(shapes, iri(SHAPE_GRAPH))
+        self.connection.commit()
 
     def validate(self):
         from org.eclipse.rdf4j.sail.shacl import ShaclSail

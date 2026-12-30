@@ -156,10 +156,11 @@ def test_scenario_tables(tmp_path):
     tool("Slow", 2, missing=1, records=[{"scenario": "conversion", "time": 0.5, "label": "Grid", "cores": 2}])
     tool("Fast", 1, records=[{**record("one-off", 2, "Large", 1), "time": None, "reason": "more than 5 minutes"}])
     lines = scenarios_section(load_scenarios(tmp_path))
-    assert lines.index("| Fast | 8.00 s | – |") < lines.index("| Slow | 16.00 s * | – |")
-    assert "| Slow | 4.00 s | 15 |" in lines  # models per minute
+    assert lines.index("| Fast | 8.00 s | – |") < lines.index("| Slow | 16.00 s (1 missing) | – |")
+    assert "| Slow | 4.00 s |" in lines
     assert "| Fast | 2.00 s | 1.00 s | 2.0 × |" in lines  # the service is the start of the scaling
-    assert "| one-off | Grid | Slow | – | 0.50 s | – | 15.50 s | 16.00 s | 16.00 to 16.00 s | 1,234 | 1 missing |" in lines
+    assert "| one-off, 2 cores | Grid | Slow | – | 0.50 s | – | 15.50 s | 16.00 s | 16.00 to 16.00 s | 1,234 | 1 missing |" in lines
+    assert sum(line.startswith("| scaling, 4 cores | Grid |") for line in lines) == 2  # the range also for more cores
     assert any(line.endswith("| more than 5 minutes |") for line in lines)
     assert "0.5 s for Grid" in lines[1]
 

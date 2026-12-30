@@ -15,8 +15,7 @@ class ShaclValidator(ABC):
     NOTE = ""
     # Fields of a result (validation.FIELDS) that the engine does not report
     NOT_REPORTED = ()
-    # True if load() and validate() can follow again with the next model, without compile().
-    # The others have the rules in the same store as the data
+    # True if load() can replace the model and validate() follow, without compile() again
     KEEPS_RULES = False
     # convert(entry, target): write the CIM XML files as N-Quads. Only for the tool that prepares the data
     convert = None

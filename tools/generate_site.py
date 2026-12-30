@@ -16,8 +16,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark_data import (DETAIL_HEADERS, OVERVIEWS, STEPS, average_query, by_time, dataset_label, difference, export_label, format_time, large_entries,
-                            load_benchmarks, load_scenarios, load_validation, results_text, scenario_details, scenario_note,
+from benchmark_data import (DETAIL_HEADERS, OVERVIEWS, STEPS, average_query, by_time, cut_at, dataset_label, difference, export_label, format_time,
+                            large_entries, load_benchmarks, load_scenarios, load_validation, results_text, scenario_cell, scenario_details, scenario_note,
                             scenario_records, scenario_tables, score, step_time, validation_note,
                             validation_overview)
 
@@ -72,6 +72,7 @@ td.num, th.num { text-align:right; }
     [f".s-{step} {{ background:{light}; }}" for step, (_, light, _) in STEPS.items()] + ["@media (prefers-color-scheme: dark) {"]
     + [f"  .s-{step} {{ background:{dark}; }}" for step, (_, _, dark) in STEPS.items()] + ["}"]) + """
 .bval { flex:0 0 90px; font-size:13px; color:var(--ink2); font-variant-numeric:tabular-nums; }
+.steps .bval { flex-basis:230px; }
 """
 
 JS = """
@@ -166,18 +167,22 @@ def step_chart(title, records, tools):
     records = [(tool, record) for tool, record in records if record["time"]]
     if not records:
         return ""
-    longest = records[-1][1]["time"]
+    longest = cut_at(records)
+
+    def text(record):
+        return scenario_cell(record)[1] + " (bar cut)" * (record["time"] > longest)
+
     rows = "".join(
         f'<div class="brow" data-tags="{esc(",".join(tools[tool]["tags"]))}">'
-        f'<span class="blabel">{esc(tool + " *" * bool(difference(record)))}</span>'
-        f'<div class="btrack"><div class="bbar stack" style="width:{100 * record["time"] / longest:.1f}%">'
+        f'<span class="blabel">{esc(tool)}</span>'
+        f'<div class="btrack"><div class="bbar stack" style="width:{min(100, 100 * record["time"] / longest):.1f}%">'
         + "".join(f'<span class="s-{step}" style="flex:{seconds}" title="{name}: {seconds:.2f} s"></span>'
                   for step, (name, *_) in STEPS.items() if (seconds := record["steps"].get(step)))
-        + f'</div></div><span class="bval">{record["time"]:.2f} s</span></div>'
+        + f'</div></div><span class="bval">{esc(text(record))}</span></div>'
         for tool, record in records)
     legend = "".join(f'<span class="key s-{step}"></span>{esc(name)}' for step, (name, *_) in STEPS.items()
                      if any(record["steps"].get(step) for _, record in records))
-    return f'<h3>{esc(title)}</h3><p class="note">{legend}</p><div class="chart">{rows}</div>'
+    return f'<h3>{esc(title)}</h3><p class="note">{legend}</p><div class="chart steps">{rows}</div>'
 
 
 def mem_fmt(v):

@@ -61,6 +61,8 @@ class GraphDBAdapter(Rdf4jAdapter):
             # Quiet logback's DEBUG default (it dumps the license on every load)
             jvm_args = (["-Dlogback.configurationFile=/app/logback.xml"]
                         if Path("/app/logback.xml").exists() else [])
+            # It stops when less than about 5 % of the disk is free. A benchmark needs some 100 MB, so 1 % is enough
+            jvm_args.append("-Dgraphdb.health.minimal.free.storage.fatal=1")
             jpype.startJVM(*jvm_args, classpath=[classpath], convertStrings=False)
             GraphDBAdapter._jvm_started = True
 

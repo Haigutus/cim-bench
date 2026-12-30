@@ -56,7 +56,7 @@ def extract_load_benchmark(benchmarks):
 
 def scenarios_section(tools):
     """Markdown lines of the scenarios of the SHACL validation."""
-    lines = ["## SHACL Validation: One-off, Service and More Cores\n", f"{scenario_note(tools)}\n".replace("*", "\\*")]
+    lines = ["## SHACL Validation: One-off, Service and More Cores\n", f"{scenario_note(tools)}\n"]
     for title, text, headers, rows in scenario_tables(tools):
         lines += [f"### {title}\n", f"{text}\n", f"| Engine | {' | '.join(headers)} |", "|--------|" + "---|" * len(headers)]
         lines += [f"| {tool} | {' | '.join(text for _, text in cells)} |" for tool, cells in rows]
