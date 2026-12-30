@@ -1,0 +1,186 @@
+{
+ "library": "pyshacl",
+ "display_name": "pySHACL",
+ "color": "#bcbd22",
+ "tags": [
+  "validator",
+  "python"
+ ],
+ "library_version": "0.40.2",
+ "input": "N-Quads",
+ "note": "",
+ "datetime": "2026-12-30T10:05:58+00:00",
+ "cpus": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "cpu_ghz": 3.3,
+ "records": [
+  {
+   "scenario": "one-off",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": null,
+   "reason": "more than 5 minutes"
+  },
+  {
+   "scenario": "one-off",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "cgm",
+   "label": "CGM, whole model",
+   "triples": 178320,
+   "expected_results": 4496,
+   "time": 98.222,
+   "ready": 1261362.903651855,
+   "models_before": 0,
+   "rounds": [
+    {
+     "load": 2.764,
+     "compile": 0.07,
+     "validate": 95.237
+    }
+   ],
+   "peak_memory_mb": 356,
+   "results": 4496,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.151,
+   "other_cpus": 0.14,
+   "steps": {
+    "start": 0.151,
+    "load": 2.764,
+    "compile": 0.07,
+    "validate": 95.237
+   },
+   "totals": [
+    96.136,
+    98.222
+   ]
+  },
+  {
+   "scenario": "one-off",
+   "cores": 2,
+   "dataset": "realgrid",
+   "entry": "model",
+   "label": "RealGrid, whole model",
+   "triples": 1080282,
+   "expected_results": 0,
+   "time": 120.544,
+   "ready": 1261585.769234559,
+   "models_before": 0,
+   "rounds": [
+    {
+     "load": 19.224,
+     "compile": 0.181,
+     "validate": 100.87
+    }
+   ],
+   "peak_memory_mb": 1402,
+   "results": 0,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.152,
+   "other_cpus": 0.12,
+   "steps": {
+    "start": 0.15,
+    "load": 19.246,
+    "compile": 0.181,
+    "validate": 100.967
+   },
+   "totals": [
+    120.427,
+    120.544
+   ]
+  },
+  {
+   "scenario": "service",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": null,
+   "reason": "not run, one-off: more than 5 minutes"
+  },
+  {
+   "scenario": "service",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "espheim",
+   "label": "Espheim, whole model",
+   "triples": 83931,
+   "expected_results": 2106,
+   "time": null,
+   "reason": "not run, one-off: more than 5 minutes"
+  },
+  {
+   "scenario": "scaling",
+   "cores": 2,
+   "dataset": "realgrid",
+   "entry": "eq",
+   "label": "RealGrid EQ",
+   "triples": 892139,
+   "expected_results": 31,
+   "time": null,
+   "reason": "not run, one-off: more than 2 minutes"
+  },
+  {
+   "scenario": "scaling",
+   "cores": 4,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": null,
+   "reason": "not run, one-off: more than 5 minutes"
+  },
+  {
+   "scenario": "scaling",
+   "cores": 4,
+   "dataset": "realgrid",
+   "entry": "eq",
+   "label": "RealGrid EQ",
+   "triples": 892139,
+   "expected_results": 31,
+   "time": null,
+   "reason": "not run, one-off: more than 2 minutes"
+  },
+  {
+   "scenario": "scaling",
+   "cores": 8,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": null,
+   "reason": "not run, one-off: more than 5 minutes"
+  },
+  {
+   "scenario": "scaling",
+   "cores": 8,
+   "dataset": "realgrid",
+   "entry": "eq",
+   "label": "RealGrid EQ",
+   "triples": 892139,
+   "expected_results": 31,
+   "time": null,
+   "reason": "not run, one-off: more than 2 minutes"
+  }
+ ]
+}

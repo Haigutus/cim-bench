@@ -1,0 +1,461 @@
+{
+ "library": "cimpal",
+ "display_name": "CimPal",
+ "color": "#e377c2",
+ "tags": [
+  "validator",
+  "java"
+ ],
+ "library_version": "2026.10.30.3",
+ "input": "N-Quads",
+ "note": "",
+ "datetime": "2026-12-30T08:06:07+00:00",
+ "cpus": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "cpu_ghz": 3.3,
+ "records": [
+  {
+   "scenario": "one-off",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": 6.226,
+   "ready": 1253811.44141136,
+   "models_before": 0,
+   "rounds": [
+    {
+     "load": 0.846,
+     "compile": 1.575,
+     "validate": 3.559
+    }
+   ],
+   "peak_memory_mb": 940,
+   "results": 2215,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.204,
+   "other_cpus": 0.08,
+   "steps": {
+    "start": 0.215,
+    "load": 0.835,
+    "compile": 1.621,
+    "validate": 3.555
+   },
+   "totals": [
+    6.057,
+    6.184,
+    6.226,
+    6.337,
+    6.586
+   ]
+  },
+  {
+   "scenario": "one-off",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "cgm",
+   "label": "CGM, whole model",
+   "triples": 178320,
+   "expected_results": 4496,
+   "time": 4.573,
+   "ready": 1253838.852495166,
+   "models_before": 0,
+   "rounds": [
+    {
+     "load": 1.085,
+     "compile": 0.742,
+     "validate": 2.56
+    }
+   ],
+   "peak_memory_mb": 735,
+   "results": 4495,
+   "missing_results": 1,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.209,
+   "other_cpus": 0.23,
+   "steps": {
+    "start": 0.222,
+    "load": 1.003,
+    "compile": 0.742,
+    "validate": 2.606
+   },
+   "totals": [
+    4.556,
+    4.566,
+    4.573,
+    4.596,
+    4.748
+   ]
+  },
+  {
+   "scenario": "one-off",
+   "cores": 2,
+   "dataset": "realgrid",
+   "entry": "model",
+   "label": "RealGrid, whole model",
+   "triples": 1080282,
+   "expected_results": 0,
+   "time": 5.131,
+   "ready": 1253865.312545848,
+   "models_before": 0,
+   "rounds": [
+    {
+     "load": 2.484,
+     "compile": 0.351,
+     "validate": 2.078
+    }
+   ],
+   "peak_memory_mb": 1552,
+   "results": 0,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.218,
+   "other_cpus": 0.17,
+   "steps": {
+    "start": 0.218,
+    "load": 2.484,
+    "compile": 0.351,
+    "validate": 2.078
+   },
+   "totals": [
+    4.675,
+    4.829,
+    5.131,
+    5.314,
+    5.896
+   ]
+  },
+  {
+   "scenario": "service",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": 0.655,
+   "ready": 1253953.691267385,
+   "models_before": 203,
+   "rounds": [
+    {
+     "load": 0.152,
+     "compile": 0.0,
+     "validate": 0.506
+    }
+   ],
+   "peak_memory_mb": 3525,
+   "results": 2215,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.217,
+   "other_cpus": 0.15,
+   "steps": {
+    "load": 0.159,
+    "compile": 0.0,
+    "validate": 0.496
+   },
+   "totals": [
+    0.653,
+    0.655,
+    0.658
+   ]
+  },
+  {
+   "scenario": "service",
+   "cores": 2,
+   "dataset": "relicapgrid",
+   "entry": "espheim",
+   "label": "Espheim, whole model",
+   "triples": 83931,
+   "expected_results": 2106,
+   "time": 0.641,
+   "ready": 1254079.286202717,
+   "models_before": 210,
+   "rounds": [
+    {
+     "load": 0.138,
+     "compile": 0.0,
+     "validate": 0.504
+    }
+   ],
+   "peak_memory_mb": 3554,
+   "results": 2106,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.216,
+   "other_cpus": 0.12,
+   "steps": {
+    "load": 0.14,
+    "compile": 0.0,
+    "validate": 0.501
+   },
+   "totals": [
+    0.632,
+    0.641,
+    0.642
+   ]
+  },
+  {
+   "scenario": "scaling",
+   "cores": 2,
+   "dataset": "realgrid",
+   "entry": "eq",
+   "label": "RealGrid EQ",
+   "triples": 892139,
+   "expected_results": 31,
+   "time": 1.897,
+   "ready": 1254121.306439,
+   "models_before": 18,
+   "rounds": [
+    {
+     "load": 1.102,
+     "compile": 0.0,
+     "validate": 0.664
+    },
+    {
+     "load": 1.285,
+     "compile": 0.0,
+     "validate": 0.754
+    },
+    {
+     "load": 1.098,
+     "compile": 0.0,
+     "validate": 1.013
+    },
+    {
+     "load": 1.103,
+     "compile": 0.0,
+     "validate": 0.794
+    },
+    {
+     "load": 1.277,
+     "compile": 0.0,
+     "validate": 0.617
+    }
+   ],
+   "peak_memory_mb": 12791,
+   "results": 31,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.211,
+   "other_cpus": 0.22,
+   "steps": {
+    "load": 1.103,
+    "compile": 0.0,
+    "validate": 0.794
+   },
+   "totals": [
+    1.766,
+    1.894,
+    1.897,
+    2.039,
+    2.111
+   ]
+  },
+  {
+   "scenario": "scaling",
+   "cores": 4,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": 0.47,
+   "ready": 1254254.922261489,
+   "models_before": 329,
+   "rounds": [
+    {
+     "load": 0.15,
+     "compile": 0.0,
+     "validate": 0.332
+    }
+   ],
+   "peak_memory_mb": 3731,
+   "results": 2215,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.19,
+   "other_cpus": 0.11,
+   "steps": {
+    "load": 0.15,
+    "compile": 0.0,
+    "validate": 0.32
+   },
+   "totals": [
+    0.466,
+    0.47,
+    0.482
+   ]
+  },
+  {
+   "scenario": "scaling",
+   "cores": 4,
+   "dataset": "realgrid",
+   "entry": "eq",
+   "label": "RealGrid EQ",
+   "triples": 892139,
+   "expected_results": 31,
+   "time": 1.544,
+   "ready": 1254296.687601831,
+   "models_before": 24,
+   "rounds": [
+    {
+     "load": 1.112,
+     "compile": 0.0,
+     "validate": 0.44
+    },
+    {
+     "load": 1.12,
+     "compile": 0.0,
+     "validate": 0.365
+    },
+    {
+     "load": 1.125,
+     "compile": 0.0,
+     "validate": 0.419
+    },
+    {
+     "load": 1.113,
+     "compile": 0.0,
+     "validate": 0.362
+    },
+    {
+     "load": 1.12,
+     "compile": 0.0,
+     "validate": 0.444
+    }
+   ],
+   "peak_memory_mb": 7636,
+   "results": 31,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.192,
+   "other_cpus": 0.1,
+   "steps": {
+    "load": 1.125,
+    "compile": 0.0,
+    "validate": 0.419
+   },
+   "totals": [
+    1.475,
+    1.485,
+    1.544,
+    1.552,
+    1.564
+   ]
+  },
+  {
+   "scenario": "scaling",
+   "cores": 8,
+   "dataset": "relicapgrid",
+   "entry": "svedala",
+   "label": "Svedala, whole model",
+   "triples": 84705,
+   "expected_results": 2215,
+   "time": 0.401,
+   "ready": 1254428.150484178,
+   "models_before": 399,
+   "rounds": [
+    {
+     "load": 0.161,
+     "compile": 0.0,
+     "validate": 0.24
+    }
+   ],
+   "peak_memory_mb": 3146,
+   "results": 2215,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.193,
+   "other_cpus": 0.08,
+   "steps": {
+    "load": 0.161,
+    "compile": 0.0,
+    "validate": 0.24
+   },
+   "totals": [
+    0.368,
+    0.401,
+    0.534
+   ]
+  },
+  {
+   "scenario": "scaling",
+   "cores": 8,
+   "dataset": "realgrid",
+   "entry": "eq",
+   "label": "RealGrid EQ",
+   "triples": 892139,
+   "expected_results": 31,
+   "time": 1.366,
+   "ready": 1254469.627659116,
+   "models_before": 27,
+   "rounds": [
+    {
+     "load": 1.177,
+     "compile": 0.0,
+     "validate": 0.196
+    },
+    {
+     "load": 1.103,
+     "compile": 0.0,
+     "validate": 0.248
+    },
+    {
+     "load": 1.101,
+     "compile": 0.0,
+     "validate": 0.224
+    },
+    {
+     "load": 1.193,
+     "compile": 0.0,
+     "validate": 0.183
+    },
+    {
+     "load": 1.106,
+     "compile": 0.0,
+     "validate": 0.26
+    }
+   ],
+   "peak_memory_mb": 6189,
+   "results": 31,
+   "missing_results": 0,
+   "extra_results": 0,
+   "skipped_rules": 0,
+   "start": 0.192,
+   "other_cpus": 0.09,
+   "steps": {
+    "load": 1.106,
+    "compile": 0.0,
+    "validate": 0.26
+   },
+   "totals": [
+    1.325,
+    1.351,
+    1.366,
+    1.373,
+    1.376
+   ]
+  }
+ ]
+}
