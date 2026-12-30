@@ -55,7 +55,7 @@
 
 ## SHACL Validation: One-off, Service and More Cores
 
-All engines run on the same cores of 3.3 GHz, each with the fastest documented setting that needs no preparation. cimoxide, fastrdf (maplib), triplets read CIM XML, the others N-Quads. Writing N-Quads from CIM XML is not in any time, with triplets it takes at least 0.1 s for Svedala, whole model and 0.5 s for RealGrid EQ. Missing or extra: compared with the expected results. Apache Jena SHACL: uses one CPU core. Eclipse RDF4J: reports equal results once. GraphDB: reports equal results once, the free license uses one CPU core. cimoxide: runs its own version of most rules, and only the SPARQL rules of the shapes. On whole models it leaves out, by choice, a rule with a known error that gives almost all results here.
+All engines run on the same cores of 3.3 GHz, each with the fastest documented setting that needs no preparation. cimoxide, fastrdf (maplib), triplets read CIM XML, the others N-Quads. Writing N-Quads from CIM XML is not in any time, with triplets it takes at least 0.1 s for Svedala, whole model and 0.5 s for RealGrid EQ. Missing or extra: compared with the expected results. Apache Jena SHACL: uses one CPU core. CimPal: Jena's engine on all CPU cores. Eclipse RDF4J: reports equal results once. GraphDB: reports equal results once, the free license uses one CPU core. TopBraid SHACL: uses one CPU core. cimoxide: runs its own version of most rules, and only the SPARQL rules of the shapes. On whole models it leaves out, by choice, a rule with a known error that gives almost all results here.
 
 ### One-off: a new process validates one model
 
@@ -95,6 +95,8 @@ The process has validated other grids with the same rules, and never this one. 2
 
 The service of the table above. An engine that uses one core (see the notes) has a gain only by chance.
 
+![More cores: Svedala, whole model](graphs/validation_scaling_svedala_whole_model.svg)
+
 | Engine | 2 cores | 4 cores | 8 cores | Gain |
 |--------|---|---|---|---|
 | cimoxide | 0.65 s (2,195 missing) | 0.63 s (2,195 missing) | 0.63 s (2,195 missing) | 1.0 × |
@@ -111,6 +113,8 @@ The service of the table above. An engine that uses one core (see the notes) has
 ### More cores: RealGrid EQ
 
 A large file with simple rules. No other grid here has its rules, so the process gets the same file again and again.
+
+![More cores: RealGrid EQ](graphs/validation_scaling_realgrid_eq.svg)
 
 | Engine | 2 cores | 4 cores | 8 cores | Gain |
 |--------|---|---|---|---|
@@ -232,7 +236,7 @@ A large file with simple rules. No other grid here has its rules, so the process
 
 ## SHACL Validation
 
-Total: load the data, load the shapes, validate. Input: CIM XML for cimoxide, fastrdf (maplib), triplets. For the others N-Quads that triplets wrote before. A step without a time (–) is part of Validate. An entry where no results are expected shows how fast an engine is, but not that it is correct. Apache Jena SHACL: uses one CPU core. Eclipse RDF4J: reports equal results once. GraphDB: reports equal results once, the free license uses one CPU core. cimoxide: runs its own version of most rules, and only the SPARQL rules of the shapes. Compare times only between engines with the expected results.
+Total: load the data, load the shapes, validate. Input: CIM XML for cimoxide, fastrdf (maplib), triplets. For the others N-Quads that triplets wrote before. A step without a time (–) is part of Validate. An entry where no results are expected shows how fast an engine is, but not that it is correct. Apache Jena SHACL: uses one CPU core. CimPal: Jena's engine on all CPU cores. Eclipse RDF4J: reports equal results once. GraphDB: reports equal results once, the free license uses one CPU core. TopBraid SHACL: uses one CPU core. cimoxide: runs its own version of most rules, and only the SPARQL rules of the shapes. Compare times only between engines with the expected results.
 
 ### Load the data, load the shapes, validate
 

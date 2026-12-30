@@ -82,6 +82,10 @@ A benchmark usually times the same model again and again, but nobody validates l
   The JSON files say how many CPUs other programs used meanwhile (`other_cpus`, not exact, so it can be just below 0).
 - **RealGrid EQ is timed in one process per number of cores**, so small differences between them can be chance: rudof
   needs 12.8 seconds with 8 cores, and 11.8 with 4.
+- **More cores help an engine that checks several rules at the same time.** Jena and TopBraid check one shape after the
+  other. CimPal gives every shape to a pool of threads, and each thread runs Jena's engine. For Svedala, without
+  loading, Jena takes 0.93, 0.92 and 0.90 seconds with 2, 4 and 8 cores, and CimPal 0.50, 0.32 and 0.24. With one
+  thread CimPal is as fast as Jena. Loading takes 0.16 seconds with any number of cores, so the whole gain is 1.6 times.
 - **An engine that needs more than 2 minutes** for a one-off validation of a grid has no other scenarios with it. The limit for one
   process is 5 minutes.
 

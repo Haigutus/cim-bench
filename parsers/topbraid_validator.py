@@ -10,6 +10,8 @@ from jena_shacl import JenaShacl
 
 
 class Validator(JenaShacl):
+    NOTE = "uses one CPU core"
+
     @classmethod
     def get_version(cls):
         return next(Path("/app/lib").glob("shacl-*.jar")).stem.removeprefix("shacl-")

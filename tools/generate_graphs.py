@@ -6,8 +6,9 @@ import matplotlib.pyplot as plt
 import matplotlib
 from pathlib import Path
 
-from benchmark_data import (STEPS, average_query, by_time, cut_at, dataset_label, difference, export_label, format_time,
-                            large_entries, load_benchmarks, load_scenarios, load_validation, scenario_records)
+from benchmark_data import (CORE_COLORS, STEPS, average_query, by_time, cut_at, dataset_label, difference, export_label,
+                            format_time, large_entries, load_benchmarks, load_scenarios, load_validation, log_axis,
+                            scaling_charts, scenario_records)
 
 matplotlib.use('Agg')
 
@@ -424,6 +425,48 @@ def plot_scenarios(tools, output_dir):
     plt.close()
 
 
+def plot_scaling(chart, output_dir):
+    """Three dots for each engine, one below the other: the time with few, more and many cores."""
+    cores, rows = chart["cores"], chart["rows"]
+    low, high, ticks = log_axis([seconds for _, _, times in rows for seconds in times])
+    height = 1.9 + 0.8 * len(rows)
+    fig, ax = plt.subplots(figsize=(10.8, height))
+    fig.subplots_adjust(left=0.27, right=0.86, top=1 - 1.05 / height, bottom=0.8 / height)
+    ax.set(xscale="log", xlim=(low, high), ylim=(len(rows) - 0.5, -0.5), yticks=[])
+    ax.set_xticks(ticks, [f"{tick:g} s" for tick in ticks])
+    ax.minorticks_off()
+    ax.tick_params(length=0, labelsize=11, colors="#59636e")
+    ax.grid(axis="x", color="#e1e4e8")
+    ax.set_axisbelow(True)
+    ax.spines[:].set_visible(False)
+    beside = {"transform": ax.get_yaxis_transform(), "va": "center"}
+    for y, (tool, text, times) in enumerate(rows):
+        shade = "#f6f8fa" if y % 2 == 0 else "white"
+        ax.axhspan(y - 0.5, y + 0.5, xmin=-0.42, xmax=1.2, color=shade, zorder=0, clip_on=False)
+        heights = [y + 0.27 * (i - (len(times) - 1) / 2) for i in range(len(times))]
+        ax.plot(times, heights, color="#b9b9b9", linewidth=1.5, zorder=2)
+        for i, (seconds, at, (color, _)) in enumerate(zip(times, heights, CORE_COLORS)):
+            last = i == len(times) - 1
+            ax.plot(seconds, at, "o", markersize=10, color=color, markeredgecolor="white", zorder=3)
+            ax.annotate(f"{seconds:.2f} s", (seconds, at), xytext=(10, 0), textcoords="offset points", va="center", fontsize=10,
+                        color="#1f2328" if last else "#59636e", fontweight="bold" if last else "normal",
+                        bbox={"facecolor": shade, "edgecolor": "none", "pad": 0.5}, zorder=1)
+        ax.text(-0.4, y - 0.13 * len(text), tool, fontsize=13, fontweight="bold", **beside)
+        ax.text(-0.4, y + 0.2, "\n".join(text), fontsize=9, color="#59636e", **beside)
+        ax.text(1.18, y, f"{times[0] / times[-1]:.1f} ×", ha="right", fontsize=17, fontweight="bold", **beside)
+    ax.text(1.18, -0.7, f"{cores[0]} → {cores[-1]} cores", ha="right", fontsize=10, color="#59636e", **beside)
+    dots = [plt.Line2D([], [], marker="o", linewidth=0, markersize=10, color=color) for color, _ in CORE_COLORS[:len(cores)]]
+    fig.legend(dots, [f"{count} cores" for count in cores], loc="upper left", bbox_to_anchor=(0.012, 1 - 0.42 / height),
+               ncols=len(cores), frameon=False, fontsize=11, handletextpad=0.2, columnspacing=1.5)
+    fig.text(0.024, 1 - 0.28 / height, f"SHACL validation in a running service: {chart['label']} (log scale)",
+             fontsize=14, fontweight="bold", va="center")
+    fig.text(0.024, 0.12 / height, "Load the data and validate, and load the rules if the engine cannot keep them.\n"
+             + " ".join(f"{tool}: {reason}." for tool, reason in chart["without"].items()), fontsize=9, color="#59636e")
+    fig.savefig(output_dir / chart["file"], format="svg")
+    print(f"   → {chart['file']}")
+    plt.close()
+
+
 def main(results_dir=None):
     if results_dir is None:
         results_dir = Path("results")
@@ -460,6 +503,8 @@ def main(results_dir=None):
         plot_validation(validation, graphs_dir)
     if scenarios := load_scenarios(results_dir):
         plot_scenarios(scenarios, graphs_dir)
+        for chart in scaling_charts(scenarios):
+            plot_scaling(chart, graphs_dir)
 
     print(f"\n✅ Graph generation complete!\n   Location: {graphs_dir}/")
 

@@ -17,6 +17,7 @@ CGMES (Common Grid Model Exchange Standard) XML/RDF files, each in its own conta
 ![Memory Usage](results-docker/graphs/memory_comparison.svg)
 ![Export Performance](results-docker/graphs/export_comparison.svg)
 ![SHACL Validation](results-docker/graphs/validation_scenarios.svg)
+![SHACL Validation With More Cores](results-docker/graphs/validation_scaling_svedala_whole_model.svg)
 
 ### Measurement notes
 

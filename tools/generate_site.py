@@ -16,9 +16,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark_data import (DETAIL_HEADERS, OVERVIEWS, STEPS, average_query, by_time, cut_at, dataset_label, difference, export_label, format_time,
-                            large_entries, load_benchmarks, load_scenarios, load_validation, results_text, scenario_cell, scenario_details, scenario_note,
-                            scenario_records, scenario_tables, score, step_time, validation_note,
+from benchmark_data import (CORE_COLORS, DETAIL_HEADERS, OVERVIEWS, STEPS, average_query, by_time, cut_at, dataset_label,
+                            difference, export_label, format_time, large_entries, load_benchmarks, load_scenarios,
+                            load_validation, log_axis, results_text, scaling_charts, scenario_cell, scenario_details,
+                            scenario_note, scenario_records, scenario_tables, score, step_time, validation_note,
                             validation_overview)
 
 REPO_URL = "https://github.com/Haigutus/cim-bench"
@@ -69,10 +70,40 @@ td.num, th.num { text-align:right; white-space:nowrap; }
 .bbar.stack span:last-child { border-radius:0 4px 4px 0; }
 .key { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 6px 0 14px; }
 """ + "\n".join(
-    [f".s-{step} {{ background:{light}; }}" for step, (_, light, _) in STEPS.items()] + ["@media (prefers-color-scheme: dark) {"]
-    + [f"  .s-{step} {{ background:{dark}; }}" for step, (_, _, dark) in STEPS.items()] + ["}"]) + """
+    [f".s-{step} {{ background:{light}; }}" for step, (_, light, _) in STEPS.items()]
+    + [f".c-{i} {{ background:{light}; }}" for i, (light, _) in enumerate(CORE_COLORS)] + ["@media (prefers-color-scheme: dark) {"]
+    + [f"  .s-{step} {{ background:{dark}; }}" for step, (_, _, dark) in STEPS.items()]
+    + [f"  .c-{i} {{ background:{dark}; }}" for i, (_, dark) in enumerate(CORE_COLORS)] + ["}"]) + """
 .bval { flex:0 0 90px; font-size:13px; color:var(--ink2); font-variant-numeric:tabular-nums; }
 .steps .bval { flex-basis:230px; }
+.scaling { min-width:640px; }
+.srow { display:flex; align-items:center; border-radius:6px; padding:0 12px; }
+.scaling .srow:nth-child(even) { background:var(--card); }
+.srow > .name { flex:0 0 190px; font-weight:600; font-size:14px; line-height:1.3; }
+.srow > .name span { display:block; font-weight:400; font-size:12px; color:var(--ink2); }
+.srow > .gain { flex:0 0 90px; text-align:right; font-weight:600; font-size:18px; font-variant-numeric:tabular-nums; }
+.plot { position:relative; flex:1; height:62px; }
+.plot svg { position:absolute; width:100%; height:100%; }
+.plot polyline { fill:none; stroke:var(--ink2); opacity:.45; stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.plot i { position:absolute; top:0; bottom:0; border-left:1px solid var(--line); opacity:.6; }
+.plot b { position:absolute; width:12px; height:12px; margin:-6px; border-radius:50%; }
+.plot em { position:absolute; transform:translate(11px,-50%); font-style:normal; font-size:12px; color:var(--ink2);
+           white-space:nowrap; font-variant-numeric:tabular-nums; }
+.plot em.last { color:var(--ink); font-weight:600; }
+.srow.axis, .srow.head { background:none !important; color:var(--ink2); font-size:12px; }
+.srow.axis { margin-bottom:14px; }
+.srow.axis .name { font-size:12px; font-weight:400; }
+.srow.axis .plot { height:22px; }
+.srow.axis span { position:absolute; transform:translateX(-50%); }
+.srow.head .gain { font-size:12px; font-weight:400; white-space:nowrap; }
+.key.round { border-radius:50%; }
+@media (max-width:640px) {
+  .scaling { min-width:340px; }
+  .srow { padding:0 6px; }
+  .srow > .name { flex-basis:112px; font-size:13px; }
+  .srow > .gain { flex-basis:78px; font-size:15px; }
+  .key.round { margin:0 4px 0 6px; }
+}
 """
 
 JS = """
@@ -183,6 +214,34 @@ def step_chart(title, records, tools):
     legend = "".join(f'<span class="key s-{step}"></span>{esc(name)}' for step, (name, *_) in STEPS.items()
                      if any(record["steps"].get(step) for _, record in records))
     return f'<h3>{esc(title)}</h3><p class="note">{legend}</p><div class="chart steps">{rows}</div>'
+
+
+def scaling_chart(chart, tools):
+    """Dots like the SVG of plot_scaling(): one below the other for few, more and many cores, on a log axis."""
+    low, high, ticks = log_axis([seconds for _, _, times in chart["rows"] for seconds in times])
+    cores = chart["cores"]
+
+    def x(seconds):
+        return round(100 * math.log(seconds / low) / math.log(high / low), 2)
+
+    grid = "".join(f'<i style="left:{x(tick)}%"></i>' for tick in ticks)
+    rows = []
+    for tool, text, times in chart["rows"]:
+        points = [(x(seconds), round(50 + 29 * (i - (len(times) - 1) / 2), 1), seconds) for i, seconds in enumerate(times)]
+        dots = "".join(
+            f'<b class="c-{i}" style="left:{left}%;top:{top}%" title="{cores[i]} cores: {seconds:.2f} s"></b>'
+            f'<em{" class=last" * (i == len(times) - 1)} style="left:{left}%;top:{top}%">{seconds:.2f} s</em>'
+            for i, (left, top, seconds) in enumerate(points))
+        line = " ".join(f"{left},{top}" for left, top, _ in points)
+        rows.append(
+            f'<div class="srow" data-tags="{esc(",".join(tools[tool]["tags"]))}"><div class="name">{esc(tool)}<span>{esc(", ".join(text))}</span></div>'
+            f'<div class="plot">{grid}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="{line}"/></svg>{dots}</div>'
+            f'<div class="gain">{times[0] / times[-1]:.1f} ×</div></div>')
+    legend = "".join(f'<span class="key round c-{i}"></span>{count} cores' for i, count in enumerate(cores))
+    axis = "".join(f'<span style="left:{x(tick)}%">{tick:g} s</span>' for tick in ticks)
+    return (f'<div class="tablewrap"><div class="scaling"><div class="srow head"><div class="name"></div><div class="plot" style="height:auto">{legend}</div>'
+            f'<div class="gain">{cores[0]} → {cores[-1]} cores</div></div>{"".join(rows)}'
+            f'<div class="srow axis"><div class="name">Log scale</div><div class="plot">{axis}</div><div class="gain"></div></div></div></div>')
 
 
 def mem_fmt(v):
@@ -297,11 +356,12 @@ def scenarios_section(tools):
     parts = ["<h2>SHACL validation: one-off, service and more cores</h2>",
              f'<p class="note">Validation with the official ENTSO-E shapes. {esc(scenario_note(tools))} '
              f'<a href="{REPO_URL}/blob/master/validation/README.md">How it works</a></p>']
-    for title, text, headers, rows in scenario_tables(tools):
+    charts = {chart["label"]: chart for chart in scaling_charts(tools)}
+    for title, text, headers, rows, label in scenario_tables(tools):
         cells = [(tools[tool]["tags"], tool_cell(tool, tools[tool]["color"]) + "".join(
                      f'<td class="num" data-v="{min(value, 1e99)}">{esc(text)}</td>' for value, text in found))
                  for tool, found in rows]
-        parts += [f'<h3>{esc(title)}</h3><p class="note">{esc(text)}</p>',
+        parts += [f'<h3>{esc(title)}</h3><p class="note">{esc(text)}</p>', scaling_chart(charts[label], tools) if label in charts else "",
                   table_html([("Engine", False)] + [(header, True) for header in headers], cells)]
     for scenario in ("one-off", "service"):
         for (label, _), records in scenario_records(tools, scenario).items():

@@ -10,7 +10,7 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path[:0] = [str(ROOT / "parsers"), str(ROOT / "tools"), str(ROOT / "benchmarks")]
 
-from benchmark_data import load_scenarios, load_validation
+from benchmark_data import load_scenarios, load_validation, scaling_charts
 from cim_xml import count_triples
 from generate_comparison import scenarios_section, validation_section
 from validation import compare
@@ -146,19 +146,22 @@ def test_scenario_tables(tmp_path):
                 "totals": [seconds], "steps": {"load": 0.5, "compile": 0, "validate": seconds - 0.5}, "peak_memory_mb": 1234,
                 "missing_results": missing, "extra_results": 0, "skipped_rules": 0, **more}
 
-    def tool(name, factor, missing=0, records=()):
-        content = {"display_name": name, "color": "#000", "tags": [], "library_version": "1", "input": "CIM XML", "note": "",
+    def tool(name, factor, missing=0, records=(), note=""):
+        content = {"display_name": name, "color": "#000", "tags": [], "library_version": "1", "input": "CIM XML", "note": note,
                    "datetime": "2026", "cpu_ghz": 3.3, "records": [
                        record("one-off", 2, "Grid", 8 * factor, missing), record("service", 2, "Grid", 2 * factor),
                        record("scaling", 4, "Grid", factor), *records]}
         (tmp_path / f"{name}_validation_scenarios.json").write_text(json.dumps(content))
 
-    tool("Slow", 2, missing=1, records=[{"scenario": "conversion", "time": 0.5, "label": "Grid", "cores": 2}])
+    tool("Slow", 2, missing=1, note="slow, uses one CPU core", records=[{"scenario": "conversion", "time": 0.5, "label": "Grid", "cores": 2}])
     tool("Fast", 1, records=[{**record("one-off", 2, "Large", 1), "time": None, "reason": "more than 5 minutes"}])
     lines = scenarios_section(load_scenarios(tmp_path))
     assert lines.index("| Fast | 8.00 s | – |") < lines.index("| Slow | 16.00 s (1 missing) | – |")
     assert "| Slow | 4.00 s |" in lines
     assert "| Fast | 2.00 s | 1.00 s | 2.0 × |" in lines  # the service is the start of the scaling
+    assert "![More cores: Grid](graphs/validation_scaling_grid.svg)\n" in lines
+    chart, = scaling_charts(load_scenarios(tmp_path))
+    assert chart["rows"] == [("Fast", [], [2, 1]), ("Slow", ["uses one CPU core"], [4, 2])]
     assert "| one-off, 2 cores | Grid | Slow | – | 0.50 s | – | 15.50 s | 16.00 s | 16.00 to 16.00 s | 1,234 | 1 missing |" in lines
     assert sum(line.startswith("| scaling, 4 cores | Grid |") for line in lines) == 2  # the range also for more cores
     assert any(line.endswith("| more than 5 minutes |") for line in lines)
