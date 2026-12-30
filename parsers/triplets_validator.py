@@ -58,11 +58,12 @@ class Validator(ShaclValidator):
         self.shapes = shacl.compile(str(entry["shapes"]))
 
     def validate(self):
-        # lexical: warnings of triplets' own, about "1" for a float
-        self.report = shacl.validate(self.data, self.shapes, rdf_map=self.schema, rdf_map_scope="*",
-                                     engine="polars", lexical=False,
-                                     # more than 4 are not faster
-                                     max_workers=min(4, len(os.sched_getaffinity(0))))
+        with triplets.cache_scope():  # else the SPARQL store of every model stays in memory. The shapes stay
+            # lexical: warnings of triplets' own, about "1" for a float
+            self.report = shacl.validate(self.data, self.shapes, rdf_map=self.schema, rdf_map_scope="*",
+                                         engine="polars", lexical=False,
+                                         # more than 4 are not faster
+                                         max_workers=min(4, len(os.sched_getaffinity(0))))
 
     def count_triples(self):
         # The table has more rows than the XML has triples: triplets adds objects that

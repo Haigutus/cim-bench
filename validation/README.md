@@ -58,7 +58,7 @@ A benchmark usually times the same model again and again, but nobody validates l
 
 | Scenario | Question | How | Models |
 |---|---|---|---|
-| **One-off** | I have a model, when do I have the results? | A new process, from its start to the results. 5 processes, or as many as start in 3 minutes | Svedala, common grid model, RealGrid |
+| **One-off** | I have a model, when do I have the results? | A new process, from its start to the results. The files are in memory already, and the engine has run once in its container. 5 processes, or as many as start in 3 minutes | Svedala, common grid model, RealGrid |
 | **Service** | A system validates models all day. How long does the next one take? | A process first validates the other ReliCapGrid grids, which have the same rules, for 40 seconds. Then it gets a model that it has not seen. 3 processes | Svedala, Espheim |
 | **More cores** | Do more cores help? | The service with 2, 4 and 8 cores. Also a large file with simple rules: no other grid here has its rules, so the process gets the same file again, and 5 rounds are timed | Svedala, RealGrid EQ |
 
@@ -67,23 +67,28 @@ A benchmark usually times the same model again and again, but nobody validates l
   TopBraid, RDF4J and fastrdf process the rules while they validate.
 - **Every engine reads the best format it can.** triplets, cimoxide and fastrdf read CIM XML. The others need N-Quads with
   datatypes. Writing them is not in the time of any engine, the reports show how long it takes with triplets. That is
-  a lower limit: `tools/prepare_validation.py` also merges the graphs of the files.
+  a lower limit: `tools/prepare_validation.py` also merges the graphs of the files. Compare it with the time of the
+  fastest engines in the service: there it is not small.
 - **2 cores** for the comparison. With one core, Java uses another garbage collector and its compiler competes
   with the validation. All cores of a run have the same speed: a processor with fast and slow cores uses its
   largest group of equal ones. So the times are longer than on the fast cores of the same machine.
 - **40 seconds are enough for Java to warm up:** after 80 seconds, RDF4J and CimPal are not faster.
-- **The service keeps the rules** if the engine can use them for the next model. RDF4J, GraphDB and fastrdf have them in the
-  same store as the data, and load them again. For Svedala this takes about 0.1 seconds with RDF4J, less with
-  fastrdf, and about 0.2 seconds with GraphDB.
+- **The service keeps the rules** if the engine can use them for the next model. RDF4J and GraphDB keep their store with
+  the rules, and only replace the data. For GraphDB this saves about 0.5 seconds per model, for RDF4J nothing.
+  fastrdf has no way to keep what it makes of the rules: it does that again in every validation, about 1 of its
+  2.4 seconds for Svedala.
 - **The time is from the run with the median total**, so its steps add up. The reports also show the fastest and slowest.
+  The JSON files say how many CPUs other programs used meanwhile (`other_cpus`).
 - **An engine that needs more than 2 minutes** for a one-off validation of a grid has no other scenarios with it. The limit for one
   process is 5 minutes.
 
 ### Settings
 
-Every engine has its fastest documented setting. It is the same for all models of a scenario, and does not change the
-results: checked on all 64 entries. Java runs with its default options: with only the fast compiler
+Every engine has its fastest documented setting that needs no preparation. It is the same for all models of a scenario, and
+does not change the results: checked on all 64 entries. Java runs with its default options: with only the fast compiler
 (`-XX:TieredStopAtLevel=1`), a one-off validation of Svedala was up to 30 % faster with Jena and RDF4J, but one of RealGrid 30 to 60 % slower.
+Not used, because it needs a training run first: Java 25 can save a start-up cache (`-XX:AOTCacheOutput`), which makes
+the one-off about 1 to 1.5 seconds faster.
 
 | Engine | Setting |
 |---|---|

@@ -49,10 +49,9 @@ class Validator(Rdf4jShacl):
     def get_color(cls):
         return GraphDBAdapter.get_color()
 
-    def load(self, entry):
+    def connect(self):
         self.store._create_repository(REPO_CONFIG_TTL)
-        self.connection = self.store.connection
-        self.add_data(entry)
+        return self.store.connection
 
     def read_report(self, error):
         cause = error.getCause()  # GraphDB's exception, around the one of RDF4J

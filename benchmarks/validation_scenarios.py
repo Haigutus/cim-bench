@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import re
+import resource
 import subprocess
 import sys
 import tempfile
@@ -60,19 +61,28 @@ class Failed(Exception):
     """The reason why there is no time."""
 
 
+def other_work():
+    """CPU seconds since the start of the computer that are not from the processes started here."""
+    user, nice, system, _, _, *interrupts = map(int, Path("/proc/stat").read_text().split("\n")[0].split()[1:9])
+    own = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return (user + nice + system + sum(interrupts)) / os.sysconf("SC_CLK_TCK") - own.ru_utime - own.ru_stime
+
+
 def run_process(tool, entry, cpus, *options):
-    """Run validate_once.py. Returns what it prints, with "start" in seconds."""
+    """Run validate_once.py. Returns what it prints, with "start" in seconds, and "other_cpus": how many
+    CPUs all other programs of the computer used meanwhile. With more than about 1, do not use the time."""
     os.sched_setaffinity(0, cpus)  # the process inherits it
     command = [sys.executable, str(Path(__file__).parent / "validate_once.py"), tool, *entry, *map(str, options)]
-    start = monotonic()  # the same clock in all processes
+    others, start = other_work(), monotonic()  # the same clock in all processes
     try:
         output = subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True, timeout=TIME_LIMIT).stdout
     except subprocess.TimeoutExpired:
         raise Failed(f"more than {TIME_LIMIT // 60} minutes")
     except subprocess.CalledProcessError as error:
         raise Failed(f"failed, exit code {error.returncode}")
+    other_cpus = round((other_work() - others) / (monotonic() - start), 2)
     record = json.loads(output.splitlines()[-1])
-    return {**record, "start": round(record["ready"] - start, 3)}
+    return {**record, "start": round(record["ready"] - start, 3), "other_cpus": other_cpus}
 
 
 def middle(runs):
@@ -82,17 +92,21 @@ def middle(runs):
     return {"steps": ordered[len(ordered) // 2], "time": totals[len(totals) // 2], "totals": totals}
 
 
+def busiest(records):
+    return {"other_cpus": max(record["other_cpus"] for record in records)}
+
+
 def one_off(tool, entry, cpus, processes):
-    runs = []
+    records, runs = [], []
     while len(runs) < processes and sum(sum(run.values()) for run in runs) < ONE_OFF_BUDGET:
-        record = run_process(tool, entry, cpus)
-        runs.append({"start": record["start"], **record["rounds"][0]})
-    return {**record, **middle(runs)}
+        records.append(run_process(tool, entry, cpus))
+        runs.append({"start": records[-1]["start"], **records[-1]["rounds"][0]})
+    return {**records[-1], **middle(runs), **busiest(records)}
 
 
 def service(tool, entry, cpus, processes, seconds):
     records = [run_process(tool, entry, cpus, "--after", "others", "--seconds", seconds) for _ in range(processes)]
-    return {**records[-1], **middle([record["rounds"][0] for record in records])}
+    return {**records[-1], **middle([record["rounds"][0] for record in records]), **busiest(records)}
 
 
 def large_file(tool, entry, cpus, rounds, seconds):
@@ -143,7 +157,7 @@ def main():
         except Failed as failed:
             record["reason"] = str(failed)
         records.append(record)
-        print(json.dumps({key: record.get(key) for key in ("scenario", "cores", "label", "time", "steps", "reason")}), flush=True)
+        print(json.dumps({key: record.get(key) for key in ("scenario", "cores", "label", "time", "steps", "other_cpus", "reason")}), flush=True)
 
     # Not timed: compiles the Python files of the libraries, which are not compiled in a new container
     run_process(tool, SMALLEST, cpus[:CORES])

@@ -19,7 +19,6 @@ class Validator(Rdf4jShacl):
     def __init__(self):
         if not jpype.isJVMStarted():
             jpype.startJVM(classpath=["/app/lib/*"], convertStrings=False)
-        self.connection = None
 
     def __del__(self):
         if self.connection is not None:
@@ -39,12 +38,11 @@ class Validator(Rdf4jShacl):
     def get_color(cls):
         return "#2f6f4f"
 
-    def load(self, entry):
+    def connect(self):
         from org.eclipse.rdf4j.repository.sail import SailRepository
         from org.eclipse.rdf4j.sail.memory import MemoryStore
         from org.eclipse.rdf4j.sail.shacl import ShaclSail
         sail = ShaclSail(MemoryStore())
         sail.setValidationResultsLimitTotal(-1)
         sail.setValidationResultsLimitPerConstraint(-1)
-        self.connection = SailRepository(sail).getConnection()
-        self.add_data(entry)
+        return SailRepository(sail).getConnection()
