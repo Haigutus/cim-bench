@@ -13,10 +13,10 @@
 
 ### Validation[Realgrid-Eq]
 
-- **Mean time**: 2.41 s
-- **Min time**: 2.33 s
-- **Max time**: 2.68 s
-- **Std dev**: 150.6 ms
+- **Mean time**: 1.85 s
+- **Min time**: 1.66 s
+- **Max time**: 1.95 s
+- **Std dev**: 118.6 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -35,8 +35,8 @@
 - Triples: 892139
 - Large: True
 - Expected Results: 31
-- Steps: {'load': 1.4026, 'compile': 0.045, 'validate': 0.966}
-- Peak Memory Mb: 1616.0
+- Steps: {'load': 1.5028, 'compile': 0.0456, 'validate': 0.302}
+- Peak Memory Mb: 1621.4
 - Results: 26
 - Missing Results: 5
 - Extra Results: 0
@@ -45,10 +45,10 @@
 
 ### Validation[Realgrid-Ssh]
 
-- **Mean time**: 257.4 ms
-- **Min time**: 240.0 ms
-- **Max time**: 292.7 ms
-- **Std dev**: 22.6 ms
+- **Mean time**: 206.3 ms
+- **Min time**: 204.3 ms
+- **Max time**: 208.8 ms
+- **Std dev**: 2.0 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -67,8 +67,8 @@
 - Triples: 100561
 - Large: True
 - Expected Results: 0
-- Steps: {'load': 0.1784, 'compile': 0.008, 'validate': 0.0708}
-- Peak Memory Mb: 525.5
+- Steps: {'load': 0.16540000000000002, 'compile': 0.0078, 'validate': 0.033}
+- Peak Memory Mb: 541.9
 - Results: 0
 - Missing Results: 0
 - Extra Results: 0
@@ -77,11 +77,11 @@
 
 ### Validation[Realgrid-Tp]
 
-- **Mean time**: 169.0 ms
-- **Min time**: 164.3 ms
-- **Max time**: 172.6 ms
-- **Std dev**: 2.9 ms
-- **Rounds**: 6
+- **Mean time**: 138.9 ms
+- **Min time**: 132.3 ms
+- **Max time**: 145.7 ms
+- **Std dev**: 5.2 ms
+- **Rounds**: 8
 
 **Metrics**:
 - Tool Type: validation
@@ -99,8 +99,8 @@
 - Triples: 84274
 - Large: True
 - Expected Results: 0
-- Steps: {'load': 0.11883333333333333, 'compile': 0.004, 'validate': 0.04633333333333333}
-- Peak Memory Mb: 385.6
+- Steps: {'load': 0.11675, 'compile': 0.004, 'validate': 0.018375}
+- Peak Memory Mb: 452.3
 - Results: 0
 - Missing Results: 0
 - Extra Results: 0
@@ -109,11 +109,11 @@
 
 ### Validation[Realgrid-Sv]
 
-- **Mean time**: 171.6 ms
-- **Min time**: 165.6 ms
-- **Max time**: 187.0 ms
-- **Std dev**: 7.9 ms
-- **Rounds**: 6
+- **Mean time**: 145.0 ms
+- **Min time**: 139.4 ms
+- **Max time**: 158.0 ms
+- **Std dev**: 6.8 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Tool Type: validation
@@ -131,8 +131,8 @@
 - Triples: 69209
 - Large: True
 - Expected Results: 1
-- Steps: {'load': 0.12366666666666666, 'compile': 0.004666666666666667, 'validate': 0.043166666666666666}
-- Peak Memory Mb: 412.4
+- Steps: {'load': 0.12257142857142857, 'compile': 0.005, 'validate': 0.01757142857142857}
+- Peak Memory Mb: 456.4
 - Results: 1
 - Missing Results: 0
 - Extra Results: 0
@@ -141,10 +141,10 @@
 
 ### Validation[Realgrid-Model]
 
-- **Mean time**: 3.10 s
-- **Min time**: 2.96 s
-- **Max time**: 3.21 s
-- **Std dev**: 114.6 ms
+- **Mean time**: 2.23 s
+- **Min time**: 2.15 s
+- **Max time**: 2.32 s
+- **Std dev**: 79.5 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -163,8 +163,8 @@
 - Triples: 1080282
 - Large: True
 - Expected Results: 0
-- Steps: {'load': 1.7932000000000001, 'compile': 0.0588, 'validate': 1.252}
-- Peak Memory Mb: 1134.2
+- Steps: {'load': 1.8428, 'compile': 0.0474, 'validate': 0.344}
+- Peak Memory Mb: 1184.6
 - Results: 0
 - Missing Results: 0
 - Extra Results: 0
@@ -173,11 +173,11 @@
 
 ### Validation[Relicapgrid-Border-Espheim-Portheim]
 
-- **Mean time**: 92.9 ms
-- **Min time**: 77.2 ms
-- **Max time**: 124.8 ms
-- **Std dev**: 17.8 ms
-- **Rounds**: 6
+- **Mean time**: 82.8 ms
+- **Min time**: 70.3 ms
+- **Max time**: 95.9 ms
+- **Std dev**: 7.8 ms
+- **Rounds**: 8
 
 **Metrics**:
 - Tool Type: validation
@@ -195,7 +195,7 @@
 - Triples: 89
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.03383333333333333, 'validate': 0.057999999999999996}
+- Steps: {'load': 0.001, 'compile': 0.036625, 'validate': 0.045125}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -205,11 +205,11 @@
 
 ### Validation[Relicapgrid-Border-Galia-Belgovia]
 
-- **Mean time**: 82.6 ms
-- **Min time**: 76.2 ms
-- **Max time**: 95.1 ms
-- **Std dev**: 7.9 ms
-- **Rounds**: 13
+- **Mean time**: 73.2 ms
+- **Min time**: 64.2 ms
+- **Max time**: 105.8 ms
+- **Std dev**: 10.9 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -227,7 +227,7 @@
 - Triples: 134
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.03438461538461538, 'validate': 0.047}
+- Steps: {'load': 0.0034375, 'compile': 0.0325625, 'validate': 0.0373125}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -237,11 +237,11 @@
 
 ### Validation[Relicapgrid-Border-Galia-Britheim]
 
-- **Mean time**: 78.2 ms
-- **Min time**: 74.5 ms
-- **Max time**: 98.2 ms
-- **Std dev**: 6.4 ms
-- **Rounds**: 12
+- **Mean time**: 69.2 ms
+- **Min time**: 64.2 ms
+- **Max time**: 104.7 ms
+- **Std dev**: 10.1 ms
+- **Rounds**: 15
 
 **Metrics**:
 - Tool Type: validation
@@ -259,7 +259,7 @@
 - Triples: 33
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.03325, 'validate': 0.044}
+- Steps: {'load': 0.001, 'compile': 0.03153333333333334, 'validate': 0.036533333333333334}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -269,11 +269,11 @@
 
 ### Validation[Relicapgrid-Border-Galia-Nordheim]
 
-- **Mean time**: 76.8 ms
-- **Min time**: 73.9 ms
-- **Max time**: 80.5 ms
-- **Std dev**: 2.1 ms
-- **Rounds**: 12
+- **Mean time**: 67.7 ms
+- **Min time**: 63.3 ms
+- **Max time**: 103.5 ms
+- **Std dev**: 9.7 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -291,7 +291,7 @@
 - Triples: 63
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.0315, 'validate': 0.04441666666666667}
+- Steps: {'load': 0.001, 'compile': 0.030875, 'validate': 0.035812500000000004}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -301,11 +301,11 @@
 
 ### Validation[Relicapgrid-Border-Svedala-Belgovia]
 
-- **Mean time**: 76.8 ms
-- **Min time**: 75.7 ms
-- **Max time**: 79.1 ms
-- **Std dev**: 1.2 ms
-- **Rounds**: 11
+- **Mean time**: 69.1 ms
+- **Min time**: 62.3 ms
+- **Max time**: 124.7 ms
+- **Std dev**: 15.0 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -323,7 +323,7 @@
 - Triples: 86
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.03154545454545454, 'validate': 0.04454545454545454}
+- Steps: {'load': 0.001, 'compile': 0.0315625, 'validate': 0.036625000000000005}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -333,10 +333,10 @@
 
 ### Validation[Relicapgrid-Border-Svedala-Espheim]
 
-- **Mean time**: 79.1 ms
-- **Min time**: 73.9 ms
-- **Max time**: 97.6 ms
-- **Std dev**: 6.9 ms
+- **Mean time**: 69.0 ms
+- **Min time**: 63.3 ms
+- **Max time**: 115.8 ms
+- **Std dev**: 13.5 ms
 - **Rounds**: 14
 
 **Metrics**:
@@ -355,7 +355,7 @@
 - Triples: 137
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.031, 'validate': 0.04707142857142857}
+- Steps: {'load': 0.001, 'compile': 0.031214285714285715, 'validate': 0.03685714285714286}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -365,11 +365,11 @@
 
 ### Validation[Relicapgrid-Commondata-Cgm-Cd]
 
-- **Mean time**: 77.2 ms
-- **Min time**: 73.9 ms
-- **Max time**: 96.4 ms
-- **Std dev**: 5.9 ms
-- **Rounds**: 14
+- **Mean time**: 67.2 ms
+- **Min time**: 62.4 ms
+- **Max time**: 106.6 ms
+- **Std dev**: 10.6 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -387,7 +387,7 @@
 - Triples: 176
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.0315, 'validate': 0.04457142857142857}
+- Steps: {'load': 0.001, 'compile': 0.0306875, 'validate': 0.035375000000000004}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -397,10 +397,10 @@
 
 ### Validation[Relicapgrid-Boundary]
 
-- **Mean time**: 215.6 ms
-- **Min time**: 193.8 ms
-- **Max time**: 255.3 ms
-- **Std dev**: 26.2 ms
+- **Mean time**: 183.8 ms
+- **Min time**: 146.7 ms
+- **Max time**: 217.4 ms
+- **Std dev**: 29.0 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -419,7 +419,7 @@
 - Triples: 718
 - Large: False
 - Expected Results: 76
-- Steps: {'load': 0.0062, 'compile': 0.0518, 'validate': 0.15739999999999998}
+- Steps: {'load': 0.006, 'compile': 0.0594, 'validate': 0.1184}
 - Peak Memory Mb: None
 - Results: 76
 - Missing Results: 0
@@ -429,11 +429,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Ssh]
 
-- **Mean time**: 23.3 ms
-- **Min time**: 20.2 ms
-- **Max time**: 44.8 ms
-- **Std dev**: 5.9 ms
-- **Rounds**: 27
+- **Mean time**: 22.6 ms
+- **Min time**: 19.1 ms
+- **Max time**: 38.3 ms
+- **Std dev**: 4.6 ms
+- **Rounds**: 36
 
 **Metrics**:
 - Tool Type: validation
@@ -451,7 +451,7 @@
 - Triples: 559
 - Large: False
 - Expected Results: 24
-- Steps: {'load': 0.0024814814814814816, 'compile': 0.01048148148148148, 'validate': 0.010666666666666666}
+- Steps: {'load': 0.0019722222222222224, 'compile': 0.009833333333333333, 'validate': 0.01113888888888889}
 - Peak Memory Mb: None
 - Results: 24
 - Missing Results: 0
@@ -461,11 +461,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Sv]
 
-- **Mean time**: 16.6 ms
-- **Min time**: 14.6 ms
-- **Max time**: 39.1 ms
-- **Std dev**: 4.2 ms
-- **Rounds**: 57
+- **Mean time**: 17.3 ms
+- **Min time**: 13.9 ms
+- **Max time**: 31.4 ms
+- **Std dev**: 4.4 ms
+- **Rounds**: 56
 
 **Metrics**:
 - Tool Type: validation
@@ -483,7 +483,7 @@
 - Triples: 693
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.002385964912280702, 'compile': 0.0071403508771929825, 'validate': 0.007403508771929824}
+- Steps: {'load': 0.002017857142857143, 'compile': 0.006910714285714286, 'validate': 0.008535714285714285}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -493,11 +493,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Tp]
 
-- **Mean time**: 9.8 ms
-- **Min time**: 8.1 ms
-- **Max time**: 35.7 ms
-- **Std dev**: 3.9 ms
-- **Rounds**: 90
+- **Mean time**: 10.0 ms
+- **Min time**: 8.7 ms
+- **Max time**: 26.5 ms
+- **Std dev**: 3.3 ms
+- **Rounds**: 95
 
 **Metrics**:
 - Tool Type: validation
@@ -515,7 +515,7 @@
 - Triples: 345
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001011111111111111, 'compile': 0.003922222222222222, 'validate': 0.0048222222222222225}
+- Steps: {'load': 0.001, 'compile': 0.004010526315789474, 'validate': 0.004947368421052632}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -525,11 +525,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Eq]
 
-- **Mean time**: 108.6 ms
-- **Min time**: 98.5 ms
-- **Max time**: 128.2 ms
-- **Std dev**: 10.9 ms
-- **Rounds**: 8
+- **Mean time**: 93.5 ms
+- **Min time**: 83.5 ms
+- **Max time**: 113.4 ms
+- **Std dev**: 9.1 ms
+- **Rounds**: 11
 
 **Metrics**:
 - Tool Type: validation
@@ -547,7 +547,7 @@
 - Triples: 2123
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.004, 'compile': 0.04375, 'validate': 0.061}
+- Steps: {'load': 0.004090909090909091, 'compile': 0.04354545454545455, 'validate': 0.046}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -557,10 +557,10 @@
 
 ### Validation[Relicapgrid-Belgovia]
 
-- **Mean time**: 307.6 ms
-- **Min time**: 290.3 ms
-- **Max time**: 320.5 ms
-- **Std dev**: 12.0 ms
+- **Mean time**: 207.6 ms
+- **Min time**: 191.0 ms
+- **Max time**: 235.2 ms
+- **Std dev**: 18.2 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -579,7 +579,7 @@
 - Triples: 3780
 - Large: False
 - Expected Results: 104
-- Steps: {'load': 0.0072, 'compile': 0.0642, 'validate': 0.236}
+- Steps: {'load': 0.0076, 'compile': 0.069, 'validate': 0.1308}
 - Peak Memory Mb: None
 - Results: 104
 - Missing Results: 0
@@ -589,11 +589,11 @@
 
 ### Validation[Relicapgrid-Britheim-Ssh]
 
-- **Mean time**: 22.6 ms
-- **Min time**: 19.3 ms
-- **Max time**: 48.0 ms
-- **Std dev**: 6.2 ms
-- **Rounds**: 49
+- **Mean time**: 20.4 ms
+- **Min time**: 17.4 ms
+- **Max time**: 35.4 ms
+- **Std dev**: 3.4 ms
+- **Rounds**: 42
 
 **Metrics**:
 - Tool Type: validation
@@ -611,7 +611,7 @@
 - Triples: 182
 - Large: False
 - Expected Results: 10
-- Steps: {'load': 0.0010204081632653062, 'compile': 0.009877551020408163, 'validate': 0.011755102040816326}
+- Steps: {'load': 0.001, 'compile': 0.009428571428571429, 'validate': 0.010047619047619047}
 - Peak Memory Mb: None
 - Results: 10
 - Missing Results: 0
@@ -621,11 +621,11 @@
 
 ### Validation[Relicapgrid-Britheim-Sv]
 
-- **Mean time**: 15.2 ms
-- **Min time**: 12.8 ms
-- **Max time**: 36.5 ms
-- **Std dev**: 4.3 ms
-- **Rounds**: 76
+- **Mean time**: 15.5 ms
+- **Min time**: 13.4 ms
+- **Max time**: 29.2 ms
+- **Std dev**: 3.5 ms
+- **Rounds**: 68
 
 **Metrics**:
 - Tool Type: validation
@@ -643,7 +643,7 @@
 - Triples: 158
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.0071842105263157895, 'validate': 0.007210526315789474}
+- Steps: {'load': 0.001, 'compile': 0.007058823529411765, 'validate': 0.007735294117647059}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -653,11 +653,11 @@
 
 ### Validation[Relicapgrid-Britheim-Tp]
 
-- **Mean time**: 9.0 ms
-- **Min time**: 7.6 ms
-- **Max time**: 33.7 ms
-- **Std dev**: 3.2 ms
-- **Rounds**: 119
+- **Mean time**: 9.4 ms
+- **Min time**: 8.0 ms
+- **Max time**: 24.2 ms
+- **Std dev**: 3.0 ms
+- **Rounds**: 113
 
 **Metrics**:
 - Tool Type: validation
@@ -675,7 +675,7 @@
 - Triples: 126
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.00426890756302521, 'validate': 0.004235294117647059}
+- Steps: {'load': 0.001, 'compile': 0.004088495575221239, 'validate': 0.00468141592920354}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -685,11 +685,11 @@
 
 ### Validation[Relicapgrid-Britheim-Eq]
 
-- **Mean time**: 100.9 ms
-- **Min time**: 94.2 ms
-- **Max time**: 124.3 ms
-- **Std dev**: 9.0 ms
-- **Rounds**: 10
+- **Mean time**: 89.0 ms
+- **Min time**: 83.1 ms
+- **Max time**: 101.1 ms
+- **Std dev**: 6.0 ms
+- **Rounds**: 12
 
 **Metrics**:
 - Tool Type: validation
@@ -707,7 +707,7 @@
 - Triples: 732
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.0021, 'compile': 0.0417, 'validate': 0.0576}
+- Steps: {'load': 0.0018333333333333333, 'compile': 0.042166666666666665, 'validate': 0.045}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -717,11 +717,11 @@
 
 ### Validation[Relicapgrid-Britheim]
 
-- **Mean time**: 244.7 ms
-- **Min time**: 227.5 ms
-- **Max time**: 272.4 ms
-- **Std dev**: 17.4 ms
-- **Rounds**: 5
+- **Mean time**: 183.0 ms
+- **Min time**: 172.9 ms
+- **Max time**: 199.3 ms
+- **Std dev**: 9.6 ms
+- **Rounds**: 6
 
 **Metrics**:
 - Tool Type: validation
@@ -739,7 +739,7 @@
 - Triples: 1314
 - Large: False
 - Expected Results: 21
-- Steps: {'load': 0.0028, 'compile': 0.062, 'validate': 0.1804}
+- Steps: {'load': 0.005833333333333334, 'compile': 0.06383333333333334, 'validate': 0.11316666666666667}
 - Peak Memory Mb: None
 - Results: 21
 - Missing Results: 0
@@ -749,11 +749,11 @@
 
 ### Validation[Relicapgrid-Espheim-Ssh]
 
-- **Mean time**: 47.9 ms
-- **Min time**: 44.4 ms
-- **Max time**: 64.2 ms
-- **Std dev**: 5.5 ms
-- **Rounds**: 20
+- **Mean time**: 45.2 ms
+- **Min time**: 41.7 ms
+- **Max time**: 60.1 ms
+- **Std dev**: 4.8 ms
+- **Rounds**: 21
 
 **Metrics**:
 - Tool Type: validation
@@ -771,7 +771,7 @@
 - Triples: 14742
 - Large: False
 - Expected Results: 326
-- Steps: {'load': 0.0241, 'compile': 0.00895, 'validate': 0.01475}
+- Steps: {'load': 0.023142857142857142, 'compile': 0.00919047619047619, 'validate': 0.012666666666666666}
 - Peak Memory Mb: None
 - Results: 326
 - Missing Results: 0
@@ -781,11 +781,11 @@
 
 ### Validation[Relicapgrid-Espheim-Sv]
 
-- **Mean time**: 53.6 ms
-- **Min time**: 51.5 ms
-- **Max time**: 60.0 ms
-- **Std dev**: 2.6 ms
-- **Rounds**: 20
+- **Mean time**: 54.9 ms
+- **Min time**: 49.1 ms
+- **Max time**: 68.2 ms
+- **Std dev**: 6.6 ms
+- **Rounds**: 21
 
 **Metrics**:
 - Tool Type: validation
@@ -803,7 +803,7 @@
 - Triples: 21815
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.03585, 'compile': 0.0061, 'validate': 0.0114}
+- Steps: {'load': 0.03676190476190476, 'compile': 0.006380952380952381, 'validate': 0.011761904761904762}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -813,11 +813,11 @@
 
 ### Validation[Relicapgrid-Espheim-Tp]
 
-- **Mean time**: 24.6 ms
-- **Min time**: 22.7 ms
-- **Max time**: 39.8 ms
-- **Std dev**: 2.6 ms
-- **Rounds**: 44
+- **Mean time**: 26.1 ms
+- **Min time**: 22.9 ms
+- **Max time**: 38.9 ms
+- **Std dev**: 4.6 ms
+- **Rounds**: 43
 
 **Metrics**:
 - Tool Type: validation
@@ -835,7 +835,7 @@
 - Triples: 10157
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.015318181818181818, 'compile': 0.0038863636363636366, 'validate': 0.005636363636363636}
+- Steps: {'load': 0.015348837209302324, 'compile': 0.003953488372093024, 'validate': 0.007093023255813954}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -845,11 +845,11 @@
 
 ### Validation[Relicapgrid-Espheim-Eq]
 
-- **Mean time**: 189.4 ms
-- **Min time**: 178.4 ms
-- **Max time**: 203.7 ms
-- **Std dev**: 10.0 ms
-- **Rounds**: 6
+- **Mean time**: 163.4 ms
+- **Min time**: 155.2 ms
+- **Max time**: 171.4 ms
+- **Std dev**: 6.0 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Tool Type: validation
@@ -867,7 +867,7 @@
 - Triples: 46974
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.07216666666666667, 'compile': 0.0445, 'validate': 0.07283333333333333}
+- Steps: {'load': 0.07614285714285714, 'compile': 0.04328571428571429, 'validate': 0.044}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -877,10 +877,10 @@
 
 ### Validation[Relicapgrid-Espheim]
 
-- **Mean time**: 1.36 s
-- **Min time**: 1.29 s
-- **Max time**: 1.40 s
-- **Std dev**: 40.2 ms
+- **Mean time**: 574.8 ms
+- **Min time**: 534.2 ms
+- **Max time**: 635.9 ms
+- **Std dev**: 41.4 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -899,8 +899,8 @@
 - Triples: 83931
 - Large: True
 - Expected Results: 2106
-- Steps: {'load': 0.131, 'compile': 0.057800000000000004, 'validate': 1.1712}
-- Peak Memory Mb: 977.7
+- Steps: {'load': 0.1396, 'compile': 0.061200000000000004, 'validate': 0.3734}
+- Peak Memory Mb: 1244.7
 - Results: 2105
 - Missing Results: 1
 - Extra Results: 0
@@ -909,10 +909,10 @@
 
 ### Validation[Relicapgrid-Galia-Ssh]
 
-- **Mean time**: 21.2 ms
-- **Min time**: 19.9 ms
-- **Max time**: 36.6 ms
-- **Std dev**: 2.4 ms
+- **Mean time**: 20.8 ms
+- **Min time**: 18.0 ms
+- **Max time**: 34.5 ms
+- **Std dev**: 2.1 ms
 - **Rounds**: 49
 
 **Metrics**:
@@ -931,7 +931,7 @@
 - Triples: 416
 - Large: False
 - Expected Results: 15
-- Steps: {'load': 0.001, 'compile': 0.009346938775510204, 'validate': 0.01053061224489796}
+- Steps: {'load': 0.001, 'compile': 0.009795918367346938, 'validate': 0.010122448979591837}
 - Peak Memory Mb: None
 - Results: 15
 - Missing Results: 0
@@ -941,11 +941,11 @@
 
 ### Validation[Relicapgrid-Galia-Sv]
 
-- **Mean time**: 15.0 ms
-- **Min time**: 13.7 ms
-- **Max time**: 33.9 ms
-- **Std dev**: 2.4 ms
-- **Rounds**: 67
+- **Mean time**: 15.7 ms
+- **Min time**: 13.8 ms
+- **Max time**: 32.8 ms
+- **Std dev**: 3.1 ms
+- **Rounds**: 66
 
 **Metrics**:
 - Tool Type: validation
@@ -963,7 +963,7 @@
 - Triples: 509
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.006970149253731343, 'validate': 0.006880597014925373}
+- Steps: {'load': 0.001090909090909091, 'compile': 0.007, 'validate': 0.00746969696969697}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -973,11 +973,11 @@
 
 ### Validation[Relicapgrid-Galia-Tp]
 
-- **Mean time**: 8.6 ms
-- **Min time**: 7.8 ms
-- **Max time**: 21.1 ms
-- **Std dev**: 1.2 ms
-- **Rounds**: 115
+- **Mean time**: 9.2 ms
+- **Min time**: 7.9 ms
+- **Max time**: 27.3 ms
+- **Std dev**: 2.6 ms
+- **Rounds**: 97
 
 **Metrics**:
 - Tool Type: validation
@@ -995,7 +995,7 @@
 - Triples: 254
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.003991304347826087, 'validate': 0.004104347826086957}
+- Steps: {'load': 0.001, 'compile': 0.003948453608247423, 'validate': 0.004463917525773196}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1005,10 +1005,10 @@
 
 ### Validation[Relicapgrid-Galia-Eq]
 
-- **Mean time**: 96.0 ms
-- **Min time**: 94.8 ms
-- **Max time**: 98.4 ms
-- **Std dev**: 1.3 ms
+- **Mean time**: 88.2 ms
+- **Min time**: 84.7 ms
+- **Max time**: 98.9 ms
+- **Std dev**: 3.9 ms
 - **Rounds**: 11
 
 **Metrics**:
@@ -1027,7 +1027,7 @@
 - Triples: 2049
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.003, 'compile': 0.04072727272727273, 'validate': 0.051909090909090905}
+- Steps: {'load': 0.0032727272727272726, 'compile': 0.04090909090909091, 'validate': 0.04390909090909091}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1037,11 +1037,11 @@
 
 ### Validation[Relicapgrid-Galia]
 
-- **Mean time**: 238.4 ms
-- **Min time**: 237.1 ms
-- **Max time**: 241.2 ms
-- **Std dev**: 1.7 ms
-- **Rounds**: 5
+- **Mean time**: 173.4 ms
+- **Min time**: 167.9 ms
+- **Max time**: 185.5 ms
+- **Std dev**: 6.3 ms
+- **Rounds**: 6
 
 **Metrics**:
 - Tool Type: validation
@@ -1059,7 +1059,7 @@
 - Triples: 3393
 - Large: False
 - Expected Results: 80
-- Steps: {'load': 0.005, 'compile': 0.0586, 'validate': 0.17459999999999998}
+- Steps: {'load': 0.005833333333333334, 'compile': 0.059833333333333336, 'validate': 0.10816666666666666}
 - Peak Memory Mb: None
 - Results: 80
 - Missing Results: 0
@@ -1071,8 +1071,8 @@
 
 - **Mean time**: 20.6 ms
 - **Min time**: 18.6 ms
-- **Max time**: 34.3 ms
-- **Std dev**: 2.0 ms
+- **Max time**: 34.4 ms
+- **Std dev**: 2.8 ms
 - **Rounds**: 53
 
 **Metrics**:
@@ -1091,7 +1091,7 @@
 - Triples: 144
 - Large: False
 - Expected Results: 9
-- Steps: {'load': 0.001, 'compile': 0.009735849056603773, 'validate': 0.010283018867924529}
+- Steps: {'load': 0.001, 'compile': 0.00990566037735849, 'validate': 0.010264150943396227}
 - Peak Memory Mb: None
 - Results: 9
 - Missing Results: 0
@@ -1101,11 +1101,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala-Sv]
 
-- **Mean time**: 14.1 ms
-- **Min time**: 12.6 ms
-- **Max time**: 24.7 ms
-- **Std dev**: 1.3 ms
-- **Rounds**: 76
+- **Mean time**: 15.1 ms
+- **Min time**: 13.7 ms
+- **Max time**: 34.3 ms
+- **Std dev**: 3.4 ms
+- **Rounds**: 69
 
 **Metrics**:
 - Tool Type: validation
@@ -1123,7 +1123,7 @@
 - Triples: 166
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.006934210526315789, 'validate': 0.006394736842105263}
+- Steps: {'load': 0.001, 'compile': 0.007014492753623189, 'validate': 0.007594202898550725}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1133,11 +1133,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala-Tp]
 
-- **Mean time**: 8.3 ms
-- **Min time**: 7.4 ms
-- **Max time**: 9.6 ms
-- **Std dev**: 251.8 μs
-- **Rounds**: 119
+- **Mean time**: 9.2 ms
+- **Min time**: 8.2 ms
+- **Max time**: 28.6 ms
+- **Std dev**: 2.9 ms
+- **Rounds**: 116
 
 **Metrics**:
 - Tool Type: validation
@@ -1155,7 +1155,7 @@
 - Triples: 122
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.003991596638655462, 'validate': 0.004016806722689076}
+- Steps: {'load': 0.001, 'compile': 0.004017241379310345, 'validate': 0.004629310344827586}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1165,11 +1165,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala-Eq]
 
-- **Mean time**: 93.6 ms
-- **Min time**: 91.3 ms
-- **Max time**: 96.9 ms
-- **Std dev**: 1.6 ms
-- **Rounds**: 10
+- **Mean time**: 85.3 ms
+- **Min time**: 82.1 ms
+- **Max time**: 98.4 ms
+- **Std dev**: 4.5 ms
+- **Rounds**: 12
 
 **Metrics**:
 - Tool Type: validation
@@ -1187,7 +1187,7 @@
 - Triples: 598
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.001, 'compile': 0.0407, 'validate': 0.0513}
+- Steps: {'load': 0.001, 'compile': 0.04083333333333333, 'validate': 0.043000000000000003}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1197,11 +1197,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala]
 
-- **Mean time**: 213.4 ms
-- **Min time**: 210.2 ms
-- **Max time**: 217.2 ms
-- **Std dev**: 2.6 ms
-- **Rounds**: 5
+- **Mean time**: 168.1 ms
+- **Min time**: 162.8 ms
+- **Max time**: 181.1 ms
+- **Std dev**: 6.0 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Tool Type: validation
@@ -1219,7 +1219,7 @@
 - Triples: 1261
 - Large: False
 - Expected Results: 30
-- Steps: {'load': 0.0022, 'compile': 0.058, 'validate': 0.1528}
+- Steps: {'load': 0.002285714285714286, 'compile': 0.06042857142857143, 'validate': 0.105}
 - Peak Memory Mb: None
 - Results: 30
 - Missing Results: 0
@@ -1229,11 +1229,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Ssh]
 
-- **Mean time**: 20.3 ms
-- **Min time**: 18.8 ms
-- **Max time**: 22.1 ms
-- **Std dev**: 758.1 μs
-- **Rounds**: 49
+- **Mean time**: 20.8 ms
+- **Min time**: 18.7 ms
+- **Max time**: 33.3 ms
+- **Std dev**: 2.6 ms
+- **Rounds**: 50
 
 **Metrics**:
 - Tool Type: validation
@@ -1251,7 +1251,7 @@
 - Triples: 238
 - Large: False
 - Expected Results: 14
-- Steps: {'load': 0.001, 'compile': 0.009510204081632653, 'validate': 0.009979591836734693}
+- Steps: {'load': 0.00126, 'compile': 0.00984, 'validate': 0.0101}
 - Peak Memory Mb: None
 - Results: 14
 - Missing Results: 0
@@ -1261,11 +1261,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Sv]
 
-- **Mean time**: 14.4 ms
-- **Min time**: 13.1 ms
-- **Max time**: 30.9 ms
-- **Std dev**: 2.1 ms
-- **Rounds**: 66
+- **Mean time**: 15.0 ms
+- **Min time**: 13.2 ms
+- **Max time**: 28.2 ms
+- **Std dev**: 2.0 ms
+- **Rounds**: 65
 
 **Metrics**:
 - Tool Type: validation
@@ -1283,7 +1283,7 @@
 - Triples: 225
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.006924242424242425, 'validate': 0.006651515151515151}
+- Steps: {'load': 0.001, 'compile': 0.006969230769230769, 'validate': 0.007246153846153847}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1293,11 +1293,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Tp]
 
-- **Mean time**: 8.5 ms
-- **Min time**: 7.9 ms
-- **Max time**: 22.1 ms
-- **Std dev**: 1.3 ms
-- **Rounds**: 115
+- **Mean time**: 9.5 ms
+- **Min time**: 8.4 ms
+- **Max time**: 22.6 ms
+- **Std dev**: 2.3 ms
+- **Rounds**: 45
 
 **Metrics**:
 - Tool Type: validation
@@ -1315,7 +1315,7 @@
 - Triples: 178
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.001, 'compile': 0.004, 'validate': 0.004130434782608695}
+- Steps: {'load': 0.001, 'compile': 0.004044444444444444, 'validate': 0.004733333333333333}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1325,10 +1325,10 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Eq]
 
-- **Mean time**: 92.0 ms
-- **Min time**: 90.1 ms
-- **Max time**: 94.5 ms
-- **Std dev**: 1.4 ms
+- **Mean time**: 90.7 ms
+- **Min time**: 86.0 ms
+- **Max time**: 102.2 ms
+- **Std dev**: 5.7 ms
 - **Rounds**: 11
 
 **Metrics**:
@@ -1347,7 +1347,7 @@
 - Triples: 984
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.002, 'compile': 0.040363636363636365, 'validate': 0.049818181818181824}
+- Steps: {'load': 0.002, 'compile': 0.04281818181818182, 'validate': 0.04572727272727273}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1357,11 +1357,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia]
 
-- **Mean time**: 220.6 ms
-- **Min time**: 215.7 ms
-- **Max time**: 232.2 ms
-- **Std dev**: 6.6 ms
-- **Rounds**: 5
+- **Mean time**: 172.5 ms
+- **Min time**: 166.3 ms
+- **Max time**: 190.3 ms
+- **Std dev**: 9.4 ms
+- **Rounds**: 6
 
 **Metrics**:
 - Tool Type: validation
@@ -1379,7 +1379,7 @@
 - Triples: 1734
 - Large: False
 - Expected Results: 21
-- Steps: {'load': 0.003, 'compile': 0.061599999999999995, 'validate': 0.1558}
+- Steps: {'load': 0.003, 'compile': 0.064, 'validate': 0.10533333333333333}
 - Peak Memory Mb: None
 - Results: 21
 - Missing Results: 0
@@ -1389,11 +1389,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Ssh]
 
-- **Mean time**: 20.1 ms
-- **Min time**: 18.5 ms
-- **Max time**: 34.9 ms
-- **Std dev**: 2.1 ms
-- **Rounds**: 53
+- **Mean time**: 19.8 ms
+- **Min time**: 18.0 ms
+- **Max time**: 35.2 ms
+- **Std dev**: 3.0 ms
+- **Rounds**: 54
 
 **Metrics**:
 - Tool Type: validation
@@ -1411,7 +1411,7 @@
 - Triples: 41
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0007924528301886792, 'compile': 0.009716981132075472, 'validate': 0.010056603773584905}
+- Steps: {'load': 0.0009814814814814814, 'compile': 0.009407407407407408, 'validate': 0.009796296296296296}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1421,11 +1421,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Sv]
 
-- **Mean time**: 14.0 ms
-- **Min time**: 12.8 ms
-- **Max time**: 29.5 ms
-- **Std dev**: 1.9 ms
-- **Rounds**: 71
+- **Mean time**: 15.2 ms
+- **Min time**: 13.3 ms
+- **Max time**: 29.4 ms
+- **Std dev**: 3.2 ms
+- **Rounds**: 70
 
 **Metrics**:
 - Tool Type: validation
@@ -1443,7 +1443,7 @@
 - Triples: 38
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0004507042253521127, 'compile': 0.007225352112676057, 'validate': 0.006042253521126761}
+- Steps: {'load': 0.0008428571428571429, 'compile': 0.007314285714285714, 'validate': 0.0075}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1453,11 +1453,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Tp]
 
-- **Mean time**: 8.1 ms
-- **Min time**: 7.5 ms
-- **Max time**: 8.6 ms
-- **Std dev**: 145.6 μs
-- **Rounds**: 121
+- **Mean time**: 9.0 ms
+- **Min time**: 7.7 ms
+- **Max time**: 31.3 ms
+- **Std dev**: 3.1 ms
+- **Rounds**: 120
 
 **Metrics**:
 - Tool Type: validation
@@ -1475,7 +1475,7 @@
 - Triples: 21
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 5.785123966942149e-05, 'compile': 0.003991735537190083, 'validate': 0.004}
+- Steps: {'load': 0.00025, 'compile': 0.0038916666666666665, 'validate': 0.0047083333333333335}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1485,11 +1485,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Eq]
 
-- **Mean time**: 91.3 ms
-- **Min time**: 88.2 ms
-- **Max time**: 96.4 ms
-- **Std dev**: 2.1 ms
-- **Rounds**: 11
+- **Mean time**: 84.6 ms
+- **Min time**: 81.8 ms
+- **Max time**: 93.9 ms
+- **Std dev**: 3.2 ms
+- **Rounds**: 12
 
 **Metrics**:
 - Tool Type: validation
@@ -1507,7 +1507,7 @@
 - Triples: 124
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.001, 'compile': 0.04045454545454546, 'validate': 0.050090909090909096}
+- Steps: {'load': 0.001, 'compile': 0.04175, 'validate': 0.042083333333333334}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1517,11 +1517,11 @@
 
 ### Validation[Relicapgrid-Nordheim]
 
-- **Mean time**: 205.1 ms
-- **Min time**: 202.6 ms
-- **Max time**: 209.2 ms
-- **Std dev**: 2.8 ms
-- **Rounds**: 5
+- **Mean time**: 168.0 ms
+- **Min time**: 162.0 ms
+- **Max time**: 180.0 ms
+- **Std dev**: 6.0 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Tool Type: validation
@@ -1539,7 +1539,7 @@
 - Triples: 430
 - Large: False
 - Expected Results: 10
-- Steps: {'load': 0.001, 'compile': 0.0586, 'validate': 0.1454}
+- Steps: {'load': 0.001, 'compile': 0.06085714285714285, 'validate': 0.10571428571428572}
 - Peak Memory Mb: None
 - Results: 10
 - Missing Results: 0
@@ -1549,11 +1549,11 @@
 
 ### Validation[Relicapgrid-Svedala-Ssh]
 
-- **Mean time**: 47.3 ms
-- **Min time**: 45.7 ms
-- **Max time**: 65.3 ms
-- **Std dev**: 4.1 ms
-- **Rounds**: 21
+- **Mean time**: 45.5 ms
+- **Min time**: 43.5 ms
+- **Max time**: 48.2 ms
+- **Std dev**: 1.4 ms
+- **Rounds**: 22
 
 **Metrics**:
 - Tool Type: validation
@@ -1571,7 +1571,7 @@
 - Triples: 15899
 - Large: False
 - Expected Results: 279
-- Steps: {'load': 0.02423809523809524, 'compile': 0.008714285714285714, 'validate': 0.014523809523809524}
+- Steps: {'load': 0.024772727272727273, 'compile': 0.008772727272727272, 'validate': 0.011636363636363636}
 - Peak Memory Mb: None
 - Results: 279
 - Missing Results: 0
@@ -1582,10 +1582,10 @@
 ### Validation[Relicapgrid-Svedala-Sv]
 
 - **Mean time**: 50.3 ms
-- **Min time**: 48.9 ms
-- **Max time**: 51.7 ms
-- **Std dev**: 767.2 μs
-- **Rounds**: 19
+- **Min time**: 46.9 ms
+- **Max time**: 64.5 ms
+- **Std dev**: 5.2 ms
+- **Rounds**: 20
 
 **Metrics**:
 - Tool Type: validation
@@ -1603,7 +1603,7 @@
 - Triples: 20571
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.032842105263157895, 'compile': 0.006157894736842105, 'validate': 0.011}
+- Steps: {'load': 0.0336, 'compile': 0.00615, 'validate': 0.0106}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1613,11 +1613,11 @@
 
 ### Validation[Relicapgrid-Svedala-Tp]
 
-- **Mean time**: 24.6 ms
-- **Min time**: 23.4 ms
-- **Max time**: 29.9 ms
-- **Std dev**: 1.1 ms
-- **Rounds**: 43
+- **Mean time**: 26.4 ms
+- **Min time**: 24.0 ms
+- **Max time**: 43.3 ms
+- **Std dev**: 3.7 ms
+- **Rounds**: 41
 
 **Metrics**:
 - Tool Type: validation
@@ -1635,7 +1635,7 @@
 - Triples: 10649
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.015209302325581394, 'compile': 0.0038372093023255815, 'validate': 0.005651162790697674}
+- Steps: {'load': 0.01578048780487805, 'compile': 0.003878048780487805, 'validate': 0.0066585365853658535}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1645,11 +1645,11 @@
 
 ### Validation[Relicapgrid-Svedala-Eq]
 
-- **Mean time**: 189.5 ms
-- **Min time**: 175.7 ms
-- **Max time**: 227.3 ms
-- **Std dev**: 19.9 ms
-- **Rounds**: 6
+- **Mean time**: 160.8 ms
+- **Min time**: 156.4 ms
+- **Max time**: 164.0 ms
+- **Std dev**: 2.5 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Tool Type: validation
@@ -1667,7 +1667,7 @@
 - Triples: 47710
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.07516666666666666, 'compile': 0.044333333333333336, 'validate': 0.07}
+- Steps: {'load': 0.075, 'compile': 0.04071428571428572, 'validate': 0.04471428571428571}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1677,10 +1677,10 @@
 
 ### Validation[Relicapgrid-Svedala]
 
-- **Mean time**: 1.37 s
-- **Min time**: 1.34 s
-- **Max time**: 1.44 s
-- **Std dev**: 43.3 ms
+- **Mean time**: 555.8 ms
+- **Min time**: 546.3 ms
+- **Max time**: 570.4 ms
+- **Std dev**: 9.7 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -1699,8 +1699,8 @@
 - Triples: 84705
 - Large: True
 - Expected Results: 2215
-- Steps: {'load': 0.1322, 'compile': 0.0586, 'validate': 1.1745999999999999}
-- Peak Memory Mb: 987.1
+- Steps: {'load': 0.1388, 'compile': 0.0596, 'validate': 0.357}
+- Peak Memory Mb: 1285.5
 - Results: 2215
 - Missing Results: 0
 - Extra Results: 0
@@ -1709,11 +1709,11 @@
 
 ### Validation[Relicapgrid-Cgm-Belgovia-Ssh]
 
-- **Mean time**: 21.0 ms
-- **Min time**: 19.8 ms
-- **Max time**: 21.9 ms
-- **Std dev**: 398.4 μs
-- **Rounds**: 49
+- **Mean time**: 21.3 ms
+- **Min time**: 19.6 ms
+- **Max time**: 33.1 ms
+- **Std dev**: 2.1 ms
+- **Rounds**: 48
 
 **Metrics**:
 - Tool Type: validation
@@ -1731,7 +1731,7 @@
 - Triples: 560
 - Large: False
 - Expected Results: 24
-- Steps: {'load': 0.001, 'compile': 0.009571428571428571, 'validate': 0.010061224489795918}
+- Steps: {'load': 0.001, 'compile': 0.010354166666666666, 'validate': 0.009958333333333333}
 - Peak Memory Mb: None
 - Results: 24
 - Missing Results: 0
@@ -1742,10 +1742,10 @@
 ### Validation[Relicapgrid-Cgm-Britheim-Ssh]
 
 - **Mean time**: 20.7 ms
-- **Min time**: 20.0 ms
-- **Max time**: 33.3 ms
-- **Std dev**: 1.9 ms
-- **Rounds**: 48
+- **Min time**: 17.6 ms
+- **Max time**: 35.5 ms
+- **Std dev**: 3.1 ms
+- **Rounds**: 50
 
 **Metrics**:
 - Tool Type: validation
@@ -1763,7 +1763,7 @@
 - Triples: 183
 - Large: False
 - Expected Results: 10
-- Steps: {'load': 0.001, 'compile': 0.009895833333333333, 'validate': 0.010270833333333333}
+- Steps: {'load': 0.001, 'compile': 0.00974, 'validate': 0.01038}
 - Peak Memory Mb: None
 - Results: 10
 - Missing Results: 0
@@ -1774,9 +1774,9 @@
 ### Validation[Relicapgrid-Cgm-Espheim-Ssh]
 
 - **Mean time**: 45.1 ms
-- **Min time**: 43.0 ms
-- **Max time**: 60.1 ms
-- **Std dev**: 3.4 ms
+- **Min time**: 41.6 ms
+- **Max time**: 64.1 ms
+- **Std dev**: 5.0 ms
 - **Rounds**: 22
 
 **Metrics**:
@@ -1795,7 +1795,7 @@
 - Triples: 14717
 - Large: False
 - Expected Results: 326
-- Steps: {'load': 0.02209090909090909, 'compile': 0.008727272727272728, 'validate': 0.01390909090909091}
+- Steps: {'load': 0.02327272727272727, 'compile': 0.009045454545454546, 'validate': 0.012636363636363637}
 - Peak Memory Mb: None
 - Results: 326
 - Missing Results: 0
@@ -1805,11 +1805,11 @@
 
 ### Validation[Relicapgrid-Cgm-Galia-Ssh]
 
-- **Mean time**: 20.8 ms
-- **Min time**: 19.9 ms
-- **Max time**: 21.8 ms
-- **Std dev**: 318.9 μs
-- **Rounds**: 51
+- **Mean time**: 21.2 ms
+- **Min time**: 17.9 ms
+- **Max time**: 36.0 ms
+- **Std dev**: 2.7 ms
+- **Rounds**: 49
 
 **Metrics**:
 - Tool Type: validation
@@ -1827,7 +1827,7 @@
 - Triples: 417
 - Large: False
 - Expected Results: 15
-- Steps: {'load': 0.001, 'compile': 0.009686274509803921, 'validate': 0.01}
+- Steps: {'load': 0.0010612244897959184, 'compile': 0.00983673469387755, 'validate': 0.010387755102040817}
 - Peak Memory Mb: None
 - Results: 15
 - Missing Results: 0
@@ -1837,11 +1837,11 @@
 
 ### Validation[Relicapgrid-Cgm-Hvdc-Espheim-Svedala-Ssh]
 
-- **Mean time**: 20.5 ms
-- **Min time**: 18.8 ms
-- **Max time**: 35.1 ms
-- **Std dev**: 2.2 ms
-- **Rounds**: 49
+- **Mean time**: 20.8 ms
+- **Min time**: 18.0 ms
+- **Max time**: 35.8 ms
+- **Std dev**: 3.2 ms
+- **Rounds**: 54
 
 **Metrics**:
 - Tool Type: validation
@@ -1859,7 +1859,7 @@
 - Triples: 147
 - Large: False
 - Expected Results: 9
-- Steps: {'load': 0.001, 'compile': 0.009653061224489796, 'validate': 0.010285714285714285}
+- Steps: {'load': 0.001, 'compile': 0.010037037037037037, 'validate': 0.010333333333333333}
 - Peak Memory Mb: None
 - Results: 9
 - Missing Results: 0
@@ -1869,11 +1869,11 @@
 
 ### Validation[Relicapgrid-Cgm-Hvdc-Nordheim-Galia-Ssh]
 
-- **Mean time**: 20.5 ms
-- **Min time**: 18.9 ms
-- **Max time**: 35.6 ms
-- **Std dev**: 2.3 ms
-- **Rounds**: 48
+- **Mean time**: 20.9 ms
+- **Min time**: 18.8 ms
+- **Max time**: 36.2 ms
+- **Std dev**: 2.9 ms
+- **Rounds**: 50
 
 **Metrics**:
 - Tool Type: validation
@@ -1891,7 +1891,7 @@
 - Triples: 239
 - Large: False
 - Expected Results: 14
-- Steps: {'load': 0.001, 'compile': 0.009458333333333332, 'validate': 0.010291666666666668}
+- Steps: {'load': 0.001, 'compile': 0.00986, 'validate': 0.01046}
 - Peak Memory Mb: None
 - Results: 14
 - Missing Results: 0
@@ -1901,10 +1901,10 @@
 
 ### Validation[Relicapgrid-Cgm-Sv]
 
-- **Mean time**: 96.0 ms
-- **Min time**: 94.5 ms
-- **Max time**: 99.3 ms
-- **Std dev**: 1.4 ms
+- **Mean time**: 90.5 ms
+- **Min time**: 88.1 ms
+- **Max time**: 93.5 ms
+- **Std dev**: 1.7 ms
 - **Rounds**: 11
 
 **Metrics**:
@@ -1923,7 +1923,7 @@
 - Triples: 43989
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.07163636363636364, 'compile': 0.006545454545454545, 'validate': 0.01790909090909091}
+- Steps: {'load': 0.07454545454545454, 'compile': 0.006272727272727273, 'validate': 0.009909090909090909}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1933,11 +1933,11 @@
 
 ### Validation[Relicapgrid-Cgm-Tp]
 
-- **Mean time**: 41.2 ms
-- **Min time**: 40.5 ms
-- **Max time**: 42.8 ms
-- **Std dev**: 486.3 μs
-- **Rounds**: 25
+- **Mean time**: 42.7 ms
+- **Min time**: 40.3 ms
+- **Max time**: 63.1 ms
+- **Std dev**: 4.5 ms
+- **Rounds**: 24
 
 **Metrics**:
 - Tool Type: validation
@@ -1955,7 +1955,7 @@
 - Triples: 21687
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.03032, 'compile': 0.00348, 'validate': 0.007}
+- Steps: {'load': 0.030583333333333334, 'compile': 0.0032916666666666667, 'validate': 0.008458333333333333}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1966,10 +1966,10 @@
 ### Validation[Relicapgrid-Cgm-Nordheim-Ssh]
 
 - **Mean time**: 20.2 ms
-- **Min time**: 18.6 ms
-- **Max time**: 35.9 ms
-- **Std dev**: 2.2 ms
-- **Rounds**: 54
+- **Min time**: 18.1 ms
+- **Max time**: 35.5 ms
+- **Std dev**: 3.1 ms
+- **Rounds**: 52
 
 **Metrics**:
 - Tool Type: validation
@@ -1987,7 +1987,7 @@
 - Triples: 42
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0007592592592592593, 'compile': 0.01011111111111111, 'validate': 0.009925925925925927}
+- Steps: {'load': 0.0009230769230769231, 'compile': 0.009884615384615384, 'validate': 0.009846153846153846}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1997,10 +1997,10 @@
 
 ### Validation[Relicapgrid-Cgm-Svedala-Ssh]
 
-- **Mean time**: 47.6 ms
-- **Min time**: 45.7 ms
-- **Max time**: 64.5 ms
-- **Std dev**: 3.9 ms
+- **Mean time**: 45.8 ms
+- **Min time**: 43.6 ms
+- **Max time**: 52.0 ms
+- **Std dev**: 1.8 ms
 - **Rounds**: 21
 
 **Metrics**:
@@ -2019,7 +2019,7 @@
 - Triples: 15900
 - Large: False
 - Expected Results: 279
-- Steps: {'load': 0.024142857142857143, 'compile': 0.008904761904761905, 'validate': 0.014714285714285714}
+- Steps: {'load': 0.025380952380952383, 'compile': 0.008666666666666666, 'validate': 0.011619047619047619}
 - Peak Memory Mb: None
 - Results: 279
 - Missing Results: 0
@@ -2029,10 +2029,10 @@
 
 ### Validation[Relicapgrid-Cgm]
 
-- **Mean time**: 776.6 ms
-- **Min time**: 766.3 ms
-- **Max time**: 790.0 ms
-- **Std dev**: 10.0 ms
+- **Mean time**: 494.3 ms
+- **Min time**: 478.6 ms
+- **Max time**: 515.4 ms
+- **Std dev**: 13.4 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -2051,8 +2051,8 @@
 - Triples: 178320
 - Large: True
 - Expected Results: 4496
-- Steps: {'load': 0.29059999999999997, 'compile': 0.0166, 'validate': 0.4696}
-- Peak Memory Mb: 767.4
+- Steps: {'load': 0.29919999999999997, 'compile': 0.017, 'validate': 0.1782}
+- Peak Memory Mb: 760.5
 - Results: 4496
 - Missing Results: 0
 - Extra Results: 0

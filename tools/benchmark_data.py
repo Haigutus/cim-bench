@@ -205,8 +205,7 @@ def validation_note(tools):
     """How to read the times of the validation."""
     xml = ", ".join(sorted(name for name, tool in tools.items() if tool["input"] == "CIM XML"))
     inputs = f"Input: CIM XML for {xml}. For the others N-Quads that triplets wrote before. " if xml else ""
-    return ("First results: some engines have a faster setting that is not used yet, see validation/README.md. "
-            f"Total: load the data, load the shapes, validate. {inputs}"
+    return (f"Total: load the data, load the shapes, validate. {inputs}"
             "A step without a time (–) is part of Validate. An entry where no results are expected shows how fast "
             "an engine is, but not that it is correct."
             + "".join(f" {name}: {tool['note']}." for name, tool in sorted(tools.items()) if tool["note"]))
