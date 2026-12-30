@@ -31,10 +31,12 @@ def main():
     validator, has_rules = engine(), False
     ready = time.monotonic()  # Python, the libraries and the JVM have started
 
+    keeps_rules = engine.KEEPS_RULES and not (engine.KEEPS_STORE and arguments.after == "same")
+
     def validate(entry):
         """The next model, with the rules of the one before if the engine can keep them."""
         nonlocal validator, has_rules
-        if has_rules and not engine.KEEPS_RULES:
+        if has_rules and not keeps_rules:
             validator, has_rules = None, False
         gc.collect()
         validator = validator or engine()

@@ -17,6 +17,8 @@ class ShaclValidator(ABC):
     NOT_REPORTED = ()
     # True if load() can replace the model and validate() follow, without compile() again
     KEEPS_RULES = False
+    # True if it keeps the rules in the store of the data. That store already knows the values of a repeated model
+    KEEPS_STORE = False
     # convert(entry, target): write the CIM XML files as N-Quads. Only for the tool that prepares the data
     convert = None
     # CGMES versions whose official shapes the engine can use
