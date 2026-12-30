@@ -54,7 +54,7 @@ th, td { text-align:left; padding:6px 12px 6px 0; border-bottom:1px solid var(--
 th { color:var(--ink2); font-weight:600; cursor:pointer; white-space:nowrap; user-select:none; }
 th:hover { color:var(--ink); }
 th .dir { font-size:10px; }
-td.num, th.num { text-align:right; }
+td.num, th.num { text-align:right; white-space:nowrap; }
 .hidden { display:none !important; }
 .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; }
 .tool { white-space:nowrap; font-weight:600; }
