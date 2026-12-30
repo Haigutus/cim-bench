@@ -66,13 +66,31 @@ def get_binary_version(binary):
         return None
 
 
-def run_command(cmd):
-    """Run a CLI command, discarding output (return code intentionally ignored:
-    e.g. `cimgo validate` exits 1 when violations are found)."""
-    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def run_command(cmd, check_report=None, *, memory=False):
+    """Check every invocation, including the separate peak RSS run."""
+    if not memory:
+        result = subprocess.run(cmd, stdout=subprocess.PIPE if check_report else subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL)
+    elif check_report:
+        # Polling RSS without draining a pipe can block a verbose validator.
+        with tempfile.TemporaryFile() as report:
+            peak, code = measure_peak_rss_mb(cmd, stdout=report)
+            report.seek(0)
+            result = subprocess.CompletedProcess(cmd, code, report.read())
+    else:
+        peak, code = measure_peak_rss_mb(cmd)
+        result = subprocess.CompletedProcess(cmd, code)
+
+    if check_report:
+        check_report(result)
+    else:
+        result.check_returncode()
+    if memory:
+        return peak
 
 
-def create_cli_benchmarks(tool_name, display_name, color, binary, operations, dataset_key, dataset_name, tags=None):
+def create_cli_benchmarks(tool_name, display_name, color, binary, operations, dataset_key, dataset_name, tags=None,
+                          report_checks=None):
     """
     Create one benchmark test per CLI operation and inject them into the
     caller's module namespace (mirrors benchmark_template.create_benchmarks).
@@ -85,6 +103,7 @@ def create_cli_benchmarks(tool_name, display_name, color, binary, operations, da
         operations: dict of {operation_name: build_cmd(binary, files, tmp_dir) -> list[str]}
         dataset_key: Key in DATASETS dict
         dataset_name: Short name for dataset (e.g. "svedala")
+        report_checks: optional checks of status and stdout by operation, e.g. cimgo validation
         tags: Capability/language tags for site filtering ("cli" always included)
     """
     import inspect
@@ -109,8 +128,9 @@ def create_cli_benchmarks(tool_name, display_name, color, binary, operations, da
 
             with tempfile.TemporaryDirectory() as tmp:
                 cmd = build_cmd(binary, dataset_files, Path(tmp))
-                peak_mb = measure_peak_rss_mb(cmd)
-                benchmark(run_command, cmd)
+                check_report = (report_checks or {}).get(operation)
+                peak_mb = run_command(cmd, check_report, memory=True)
+                benchmark(run_command, cmd, check_report)
 
             benchmark.extra_info["tool_type"] = "cli"
             benchmark.extra_info["tags"] = tags
