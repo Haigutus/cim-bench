@@ -10,6 +10,8 @@ from jena_shacl import JenaShacl
 
 
 class Validator(JenaShacl):
+    NOTE = "Jena's engine on all CPU cores"
+
     @classmethod
     def get_version(cls):
         return next(Path("/app/lib").glob("CimPal-CLI-*.jar")).stem.removeprefix("CimPal-CLI-")

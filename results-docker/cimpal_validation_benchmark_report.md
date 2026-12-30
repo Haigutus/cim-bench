@@ -31,7 +31,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 2.4.15
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 892139
 - Large: True
 - Expected Results: 31
@@ -63,7 +63,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 2.4.15
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 100561
 - Large: True
 - Expected Results: 0
@@ -95,7 +95,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 2.4.15
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 84274
 - Large: True
 - Expected Results: 0
@@ -127,7 +127,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 2.4.15
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 69209
 - Large: True
 - Expected Results: 1
@@ -159,7 +159,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 2.4.15
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 1080282
 - Large: True
 - Expected Results: 0
@@ -191,7 +191,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 89
 - Large: False
 - Expected Results: 0
@@ -223,7 +223,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 134
 - Large: False
 - Expected Results: 0
@@ -255,7 +255,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 33
 - Large: False
 - Expected Results: 0
@@ -287,7 +287,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 63
 - Large: False
 - Expected Results: 0
@@ -319,7 +319,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 86
 - Large: False
 - Expected Results: 0
@@ -351,7 +351,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 137
 - Large: False
 - Expected Results: 0
@@ -383,7 +383,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 176
 - Large: False
 - Expected Results: 0
@@ -415,7 +415,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 718
 - Large: False
 - Expected Results: 76
@@ -447,7 +447,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 559
 - Large: False
 - Expected Results: 24
@@ -479,7 +479,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 693
 - Large: False
 - Expected Results: 0
@@ -511,7 +511,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 345
 - Large: False
 - Expected Results: 0
@@ -543,7 +543,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 2123
 - Large: False
 - Expected Results: 0
@@ -575,7 +575,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 3780
 - Large: False
 - Expected Results: 104
@@ -607,7 +607,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 182
 - Large: False
 - Expected Results: 10
@@ -639,7 +639,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 158
 - Large: False
 - Expected Results: 0
@@ -671,7 +671,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 126
 - Large: False
 - Expected Results: 0
@@ -703,7 +703,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 732
 - Large: False
 - Expected Results: 1
@@ -735,7 +735,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 1314
 - Large: False
 - Expected Results: 21
@@ -767,7 +767,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 14742
 - Large: False
 - Expected Results: 326
@@ -799,7 +799,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 21815
 - Large: False
 - Expected Results: 0
@@ -831,7 +831,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 10157
 - Large: False
 - Expected Results: 0
@@ -863,7 +863,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 46974
 - Large: False
 - Expected Results: 0
@@ -895,7 +895,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 83931
 - Large: True
 - Expected Results: 2106
@@ -927,7 +927,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 416
 - Large: False
 - Expected Results: 15
@@ -959,7 +959,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 509
 - Large: False
 - Expected Results: 0
@@ -991,7 +991,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 254
 - Large: False
 - Expected Results: 0
@@ -1023,7 +1023,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 2049
 - Large: False
 - Expected Results: 1
@@ -1055,7 +1055,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 3393
 - Large: False
 - Expected Results: 80
@@ -1087,7 +1087,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 144
 - Large: False
 - Expected Results: 9
@@ -1119,7 +1119,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 166
 - Large: False
 - Expected Results: 0
@@ -1151,7 +1151,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 122
 - Large: False
 - Expected Results: 0
@@ -1183,7 +1183,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 598
 - Large: False
 - Expected Results: 1
@@ -1215,7 +1215,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 1261
 - Large: False
 - Expected Results: 30
@@ -1247,7 +1247,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 238
 - Large: False
 - Expected Results: 14
@@ -1279,7 +1279,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 225
 - Large: False
 - Expected Results: 0
@@ -1311,7 +1311,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 178
 - Large: False
 - Expected Results: 0
@@ -1343,7 +1343,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 984
 - Large: False
 - Expected Results: 1
@@ -1375,7 +1375,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 1734
 - Large: False
 - Expected Results: 21
@@ -1407,7 +1407,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 41
 - Large: False
 - Expected Results: 0
@@ -1439,7 +1439,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 38
 - Large: False
 - Expected Results: 0
@@ -1471,7 +1471,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 21
 - Large: False
 - Expected Results: 0
@@ -1503,7 +1503,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 124
 - Large: False
 - Expected Results: 1
@@ -1535,7 +1535,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 430
 - Large: False
 - Expected Results: 10
@@ -1567,7 +1567,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 15899
 - Large: False
 - Expected Results: 279
@@ -1599,7 +1599,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 20571
 - Large: False
 - Expected Results: 0
@@ -1631,7 +1631,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 10649
 - Large: False
 - Expected Results: 0
@@ -1663,7 +1663,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 47710
 - Large: False
 - Expected Results: 0
@@ -1695,7 +1695,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 84705
 - Large: True
 - Expected Results: 2215
@@ -1727,7 +1727,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 560
 - Large: False
 - Expected Results: 24
@@ -1759,7 +1759,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 183
 - Large: False
 - Expected Results: 10
@@ -1791,7 +1791,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 14717
 - Large: False
 - Expected Results: 326
@@ -1823,7 +1823,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 417
 - Large: False
 - Expected Results: 15
@@ -1855,7 +1855,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 147
 - Large: False
 - Expected Results: 9
@@ -1887,7 +1887,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 239
 - Large: False
 - Expected Results: 14
@@ -1919,7 +1919,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 43989
 - Large: False
 - Expected Results: 0
@@ -1951,7 +1951,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 21687
 - Large: False
 - Expected Results: 0
@@ -1983,7 +1983,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 42
 - Large: False
 - Expected Results: 0
@@ -2015,7 +2015,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 15900
 - Large: False
 - Expected Results: 279
@@ -2047,7 +2047,7 @@
 - Library Version: 2026.10.30.3
 - Cgmes Version: 3.0
 - Input: N-Quads
-- Note: 
+- Note: Jena's engine on all CPU cores
 - Triples: 178320
 - Large: True
 - Expected Results: 4496

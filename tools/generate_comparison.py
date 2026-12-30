@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 from benchmark_data import (DETAIL_HEADERS, OVERVIEWS, by_time, large_entries, load_scenarios, load_validation, results_text,
-                            scenario_details, scenario_note, scenario_tables, score, step_time, validation_note,
+                            scaling_charts, scenario_details, scenario_note, scenario_tables, score, step_time, validation_note,
                             validation_overview)
 
 
@@ -57,8 +57,12 @@ def extract_load_benchmark(benchmarks):
 def scenarios_section(tools):
     """Markdown lines of the scenarios of the SHACL validation."""
     lines = ["## SHACL Validation: One-off, Service and More Cores\n", f"{scenario_note(tools)}\n"]
-    for title, text, headers, rows in scenario_tables(tools):
-        lines += [f"### {title}\n", f"{text}\n", f"| Engine | {' | '.join(headers)} |", "|--------|" + "---|" * len(headers)]
+    charts = {chart["label"]: chart["file"] for chart in scaling_charts(tools)}
+    for title, text, headers, rows, label in scenario_tables(tools):
+        lines += [f"### {title}\n", f"{text}\n"]
+        if label in charts:
+            lines.append(f"![{title}](graphs/{charts[label]})\n")
+        lines += [f"| Engine | {' | '.join(headers)} |", "|--------|" + "---|" * len(headers)]
         lines += [f"| {tool} | {' | '.join(text for _, text in cells)} |" for tool, cells in rows]
         lines.append("")
     lines += ["### Where the time goes\n", f"| Scenario | Model | Engine | {' | '.join(DETAIL_HEADERS)} |",

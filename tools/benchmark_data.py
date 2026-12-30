@@ -7,6 +7,7 @@ not comparable. SHACL validation ("validation") has its own loader.
 """
 
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
@@ -270,7 +271,8 @@ def scenario_tables(tools):
     The tables of the scenarios, for Markdown and HTML.
 
     Returns:
-        list of (title, text, headers, rows). rows: list of (tool, [(sort value, text)]), fastest first
+        list of (title, text, headers, rows, model with a chart of scaling_charts()).
+        rows: list of (tool, [(sort value, text)]), fastest first
     """
     def rows(scenario, columns, more=lambda records: []):
         """columns: keys of scenario_records()"""
@@ -291,11 +293,11 @@ def scenario_tables(tools):
          f"From the start of the process to the results, with {cores} cores: start of Python or Java, load the data, load "
          "the rules, validate. For a user who checks a model now and then. The files are already in memory, and the "
          "engine has run once before in its container.",
-         [label for label, _ in one_off], rows("one-off", one_off)),
+         [label for label, _ in one_off], rows("one-off", one_off), None),
         ("Service: a running process gets a new model",
          f"The process has validated other grids with the same rules, and never this one. {cores} cores. Load the data, "
          "validate, and load the rules if the engine cannot keep them. For a central system that gets models all day.",
-         [label for label, _ in service], rows("service", service)),
+         [label for label, _ in service], rows("service", service), None),
     ]
     scaling = scenario_records(tools, "scaling")
     for label in dict.fromkeys(label for label, count in scaling if count != cores):
@@ -305,8 +307,48 @@ def scenario_tables(tools):
             f"More cores: {label}",
             "The service of the table above. An engine that uses one core (see the notes) has a gain only by chance." if new else
             "A large file with simple rules. No other grid here has its rules, so the process gets the same file again and again.",
-            [f"{count} cores" for _, count in columns] + ["Gain"], rows("scaling", columns, gain)))
+            [f"{count} cores" for _, count in columns] + ["Gain"], rows("scaling", columns, gain), label))
     return tables
+
+
+def scaling_charts(tools):
+    """
+    The times with more cores, for a chart.
+
+    Returns:
+        list of dict: one for each model that was timed with several numbers of cores.
+        rows: (tool, [texts below its name], [seconds for each number of cores]), fastest with the most cores first.
+        without: tool -> why it has no time
+    """
+    records = scenario_records(tools, "scaling")
+    charts = []
+    for label in dict.fromkeys(label for label, _ in records):
+        cores = sorted(count for name, count in records if name == label)
+        if len(cores) < 2:
+            continue
+        rows, without = [], {}
+        for tool, data in tools.items():
+            found = [dict(records[label, count]).get(tool) for count in cores]
+            if all(record and record["time"] for record in found):
+                about_cores = [part for part in data["note"].split(", ") if "CPU core" in part]
+                rows.append((tool, [*filter(None, [difference(found[-1])]), *about_cores],
+                             [record["time"] for record in found]))
+            elif reasons := [record["reason"] for record in found if record and not record["time"]]:
+                without[tool] = reasons[0]
+        if rows:
+            charts.append({"label": label, "cores": cores, "rows": sorted(rows, key=lambda row: row[2][-1]), "without": without,
+                           "file": f"validation_scaling_{re.sub(r'[^a-z0-9]+', '_', label.lower())}.svg"})
+    return charts
+
+
+def log_axis(times):
+    """The ends of a log axis with room for a text at every time, and its ticks."""
+    low, high = min(times) / 1.4, max(times) * 1.9
+    return low, high, [tick for tick in (0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30, 100, 300) if low <= tick <= high]
+
+
+# From few to many cores: (color on white, color on black)
+CORE_COLORS = [("#84b9f3", "#1757ac"), ("#257de0", "#338ced"), ("#0e3d7e", "#b6d5f8")]
 
 
 def scenario_details(tools):
