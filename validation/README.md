@@ -73,10 +73,11 @@ A benchmark usually times the same model again and again, but nobody validates l
   with the validation. All cores of a run have the same speed: a processor with fast and slow cores uses its
   largest group of equal ones. So the times are longer than on the fast cores of the same machine.
 - **40 seconds are enough for Java to warm up:** after 80 seconds, RDF4J and CimPal are not faster.
-- **The service keeps the rules** if the engine can use them for the next model. RDF4J and GraphDB keep their store with
-  the rules, and only replace the data. For GraphDB this saves about 0.5 seconds per model, for RDF4J nothing.
-  fastrdf has no way to keep what it makes of the rules: it does that again in every validation, about 1 of its
-  2.4 seconds for Svedala.
+- **The service keeps the rules** if the engine can use them for the next model. GraphDB keeps its store with the
+  rules, and only replaces the data. This saves 0.2 to 0.5 seconds per model. RDF4J gets a new store for every model:
+  to remove the old data takes as long as to load the rules again, about 0.1 seconds. For the large file GraphDB gets
+  a new store too, because the old one already knows the values of a repeated file. fastrdf has no way to keep what it
+  makes of the rules: it does that again in every validation, about 1 of its 2.4 seconds for Svedala.
 - **The time is from the run with the median total**, so its steps add up. The reports also show the fastest and slowest.
   The JSON files say how many CPUs other programs used meanwhile (`other_cpus`).
 - **An engine that needs more than 2 minutes** for a one-off validation of a grid has no other scenarios with it. The limit for one

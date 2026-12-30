@@ -22,7 +22,6 @@ def iri(text):
 class Rdf4jShacl(ShaclValidator):
     NOTE = "reports equal results once"
     HINTS = ()  # names of the PerformanceHint to validate with
-    KEEPS_RULES = True
     connection = None
 
     @abstractmethod

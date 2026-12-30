@@ -30,6 +30,7 @@ REPO_CONFIG_TTL = """
 
 class Validator(Rdf4jShacl):
     NOTE = f"{Rdf4jShacl.NOTE}, the free license uses one CPU core"
+    KEEPS_RULES = KEEPS_STORE = True  # RDF4J is not faster with it: it needs as long to remove the model before
 
     def __init__(self):
         self.store = GraphDBAdapter()
