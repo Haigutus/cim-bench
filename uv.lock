@@ -22,6 +22,7 @@ exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
 certifi = false
+powerio = false
 
 [[package]]
 name = "about-time"
@@ -462,6 +463,7 @@ dependencies = [
     { name = "cimoxide" },
     { name = "fastrdf" },
     { name = "oxrdflib" },
+    { name = "powerio" },
     { name = "psutil" },
     { name = "pypowsybl" },
     { name = "pyrudof" },
@@ -484,6 +486,7 @@ requires-dist = [
     { name = "fastrdf", specifier = ">=0.36" },
     { name = "matplotlib", marker = "extra == 'visualization'", specifier = ">=3.8.0" },
     { name = "oxrdflib", specifier = ">=0.5.0" },
+    { name = "powerio", specifier = ">=0.12.10" },
     { name = "psutil", specifier = ">=7.2.2" },
     { name = "pypowsybl", specifier = ">=1.17" },
     { name = "pyrudof", specifier = ">=0.3.50" },
@@ -2323,6 +2326,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/45/1e/6f8d85c61a7e98b12a595107acbd61a24d9ad743d9d0aab28ef55bb0c06a/polars_runtime_32-2.2.0-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:42252974155821799b161cb9e5166f1764375343cff3d5fbe2212643d0debb8a", size = 52216657, upload-time = "2026-11-24T18:16:15.039Z" },
     { url = "https://files.pythonhosted.org/packages/98/b0/46ba9b0a91334c88d4e5d5108daccaeda1e77726ca11f31357191d7aae69/polars_runtime_32-2.2.0-cp311-abi3-win_amd64.whl", hash = "sha256:3f2d5e0a7d9e03aef11d382b36dc94246ab481b183ec3607a5d92c587f58dacf", size = 51306423, upload-time = "2026-11-24T18:16:18.099Z" },
     { url = "https://files.pythonhosted.org/packages/87/41/67a04da817ce2cfe3cda95c7c3b8b654f01e80bb345905238bff85a6bce9/polars_runtime_32-2.2.0-cp311-abi3-win_arm64.whl", hash = "sha256:4f8ec9b7d419ffbba06226aa127444a8a2e9c9c9aeb6a5fb6d1a00c4f19744fe", size = 45845426, upload-time = "2026-11-24T18:16:57.896Z" },
+]
+
+[[package]]
+name = "powerio"
+version = "0.12.10"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6e/a8/eba4ef1ad239e87eaa63be6763e978a198ded76266b0c71abb5d56fd5275/powerio-0.12.10.tar.gz", hash = "sha256:e8a8a796c2a20b17c38ffe535478b64d777837231b48db69e0a68d8cd1ed200a", size = 4094956, upload-time = "2026-12-31T19:53:11.307Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6d/88/7de66407b32cb5c8d459e86637434d78684f27c2871c410fc99abcf5e17b/powerio-0.12.10-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:272109f7b3d5770288e97f75c665ba16548c8331fba87cf9a4e4dd507e0d5e40", size = 16224070, upload-time = "2026-12-31T19:52:57.5Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/e2/e4614154afe7f527a8d5a7a2381d4db69e8b2f27fa63c1908db5442b7e3b/powerio-0.12.10-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:9310feec7a8732ac47bbf3731f843fa9412f5917f0c6c22b65bacde15ff790ae", size = 14749339, upload-time = "2026-12-31T19:53:00.152Z" },
+    { url = "https://files.pythonhosted.org/packages/15/93/c99a0484e20675e11dbe60eda4c9b8412ea1ad1746dd0920ee2943a5417e/powerio-0.12.10-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:94ded2a2db9d35643b02f1ab58c13faa2da3b437ca57896e71fe52bee6e9ab25", size = 15166120, upload-time = "2026-12-31T19:53:02.431Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/bb/bd404b7949c5606bfb4986f0c33d59c225ecc2579f94c710c719a196044a/powerio-0.12.10-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:decf14622a7414c810015514d9247dde80e6bb21c75fae299dcb14e47276eea0", size = 16771841, upload-time = "2026-12-31T19:53:04.91Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/64/06661ffa68053158eea8e3dc20499d3088e15498792e4f1f2a6f585d2a2c/powerio-0.12.10-cp311-abi3-win_amd64.whl", hash = "sha256:e84e14ea19fab23a86163c7a09d8199f8d9afdd4509e1e5c8fa7559714945b69", size = 17578861, upload-time = "2026-12-31T19:53:07.885Z" },
 ]
 
 [[package]]
