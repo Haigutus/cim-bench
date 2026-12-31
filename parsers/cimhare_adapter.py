@@ -12,6 +12,7 @@ own, but only count them: no object is made in Python. cimhare also has a SPARQL
 engine, which is not used here.
 
 Repository: https://github.com/jeandemanged/cimhare
+Documentation: https://cimhare.readthedocs.io
 """
 import shutil
 
