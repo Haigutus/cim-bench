@@ -17,7 +17,7 @@ and what an engine must find. Their format is based on the
 The shapes are ENTSO-E's own, pinned as submodules in [`data/shapes`](../data/shapes).
 
 ```bash
-./docker/setup.sh triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide pyshacl
+./docker/setup.sh triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide cimhare pyshacl
 ./docker/validation.sh benchmark                      # time all engines, refresh reports and site
 ./docker/validation.sh scenarios                      # time the ways an engine is used, see below
 ./docker/validation.sh scenarios --quick topbraid     # does it work? The times are not usable
@@ -65,7 +65,7 @@ A benchmark usually times the same model again and again, but nobody validates l
 - **Loading is part of the time**, because a new model is never in the engine already. The reports show every step.
   The steps are not the same work in every engine: triplets gives the values their datatypes while it validates,
   TopBraid, RDF4J and fastrdf process the rules while they validate.
-- **Every engine reads the best format it can.** triplets, cimoxide and fastrdf read CIM XML. The others need N-Quads with
+- **Every engine reads the best format it can.** triplets, cimoxide, cimhare and fastrdf read CIM XML. The others need N-Quads with
   datatypes. Writing them is not in the time of any engine, the reports show how long it takes with triplets. That is
   a lower limit: `tools/prepare_validation.py` also merges the graphs of the files. Compare it with the time of the
   fastest engines in the service: there it is not small.
@@ -103,7 +103,7 @@ the one-off about 1 to 1.5 seconds faster.
 | Jena, CimPal | `GraphMemFactory.createGraphMemIndexedSet()` as the store of the data, instead of the default one |
 | CimPal | As many workers as cores. Its default is one less, so on 2 cores it does nothing in parallel |
 | triplets | `max_workers`: the number of cores, but not more than 4 |
-| TopBraid, fastrdf, rudof, GraphDB, pySHACL, cimoxide | The defaults, no faster setting found |
+| TopBraid, fastrdf, rudof, GraphDB, pySHACL, cimoxide, cimhare | The defaults, no faster setting found |
 
 ## What the benchmark of all entries measures
 
@@ -122,7 +122,7 @@ validate.
   for one round.
   cimoxide does not count triples, so its objects are counted. The limit works between the calls of
   Python code: an engine in Java or Rust is stopped only when its call returns.
-- **triplets, cimoxide and fastrdf read CIM XML, the others read N-Quads** that triplets wrote before. Writing
+- **triplets, cimoxide, cimhare and fastrdf read CIM XML, the others read N-Quads** that triplets wrote before. Writing
   them is not part of any time.
 - **Not timed:** a first round as warm-up, the start of Python, the JVM and the engine's libraries.
 - **Threads:** all 24 of the machine. RDF4J, CimPal, fastrdf and triplets use several, GraphDB's free license only one core.
@@ -130,7 +130,7 @@ validate.
   30 December 2026. The others are from 28 December, their settings did not change.
 
 The whole benchmark takes about 3 hours, 2 of them for pySHACL, and the scenarios about 2.5 hours. To leave pySHACL
-out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide`.
+out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide cimhare`.
 
 ## Engines
 
@@ -145,6 +145,7 @@ out, name the other engines: `./docker/validation.sh benchmark triplets topbraid
 | GraphDB 10.8.14 | 4 of 5, 52 of 59 | Has the engine of RDF4J 4.3, with the same two differences. Also does not run a SPARQL rule of a property without a value |
 | rudof 0.3.50 | 5 of 5, 50 of 59 | The 9 others are whole models. There it misses the results of two rules, `PROF10-EQ` and `All-DanglingReferences`: 3 to 7 results per area, 23 of 4,496 in the common grid model |
 | triplets 0.3.1 | 5 of 5, 57 of 59 | The 2 others contain a URI that starts with a space ([relicapgrid#429](https://github.com/entsoe/relicapgrid/issues/429)). triplets reports it, the reference does not. It does not run up to 6 rules per entry, for difference models and `Statements`, and lists them itself; the reports show how many. None of them has results here |
+| cimhare 0.3.0 | 5 of 5, 59 of 59 | Reads CIM XML with the datatypes and the class hierarchy of the CGMES profiles (RDFS). It has a cache of them on disk after its first run, which takes 0.06 to 0.09 seconds longer. That is not in any time. Differs from the standard if a class and its subclass have shapes in the same file: the shapes of the class do not apply to the subclass. No results here depend on that. It does not run one rule with `sh:length`, which is not in SHACL, and lists it itself |
 | cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only: all 2,195 results that it misses in Svedala are of this rule. It also does not run the mRID rule on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
 
 Not included:
