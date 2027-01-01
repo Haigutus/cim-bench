@@ -131,7 +131,7 @@ validate.
   settings did not change.
 
 The whole benchmark takes about 3 hours, 2 of them for pySHACL, and the scenarios about 2.5 hours. To leave pySHACL
-out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide cimhare`.
+out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide cimoxide_builtin cimhare`.
 
 ## Engines
 
@@ -147,7 +147,8 @@ out, name the other engines: `./docker/validation.sh benchmark triplets topbraid
 | rudof 0.3.57 | 5 of 5, 50 of 59 | The 9 others are whole models. There it misses the results of two rules, `PROF10-EQ` and `All-DanglingReferences`: 3 to 7 results per area, 23 of 4,496 in the common grid model |
 | triplets 0.3.2 | 5 of 5, 57 of 59 | The 2 others contain a URI that starts with a space ([relicapgrid#429](https://github.com/entsoe/relicapgrid/issues/429)). triplets reports it, the reference does not. It does not run up to 6 rules per entry, for difference models and `Statements`, and lists them itself; the reports show how many. None of them has results here |
 | cimhare 0.3.0 | 5 of 5, 59 of 59 | Reads CIM XML with the datatypes and the class hierarchy of the CGMES profiles (RDFS). Reading them takes about 0.1 seconds, which is in the time. Its cache of them on disk is switched off. Differs from the standard if a class and its subclass have shapes in the same file: the shapes of the class do not apply to the subclass. No results here depend on that. It does not run one rule with `sh:length`, which is not in SHACL, and lists it itself |
-| cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only: all 2,195 results that it misses in Svedala are of this rule. It also does not run the mRID rule on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
+| cimoxide 0.11.0 | 5 of 5, 58 of 59 | Reads the shape files itself, all of a CGMES version, and decides from the headers of the files which rules apply. In the common and boundary data only one file of six declares the boundary profile, so it does not run two boundary rules on the others: 38 missing. It keeps the rules for the whole process, so every round after the first has a new process, whose start is not timed |
+| cimoxide 0.11.0, built-in rules | not possible, 58 of 59 | The same, but with its own version of the rules, written in Rust, and not the shape files. So its time is not for the same work. Runs in its strict mode, which gives the results of the rules as they are published. Has no rules for CGMES 2.4.15 |
 
 Not included:
 - **dotNetRDF** 3.5.2: works on single files, but fails on whole models. Its SPARQL parser rejects `<=0` in one of ENTSO-E's rules.
