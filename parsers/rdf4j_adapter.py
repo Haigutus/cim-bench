@@ -73,14 +73,12 @@ class Rdf4jAdapter(SparqlAdapter):
             self.connection.add(File(str(path)), BASE_IRI, RDFFormat.RDFXML)
         return self
 
-    def count_rows(self, query):
-        result = self.connection.prepareTupleQuery(query).evaluate()
-        count = 0
-        while result.hasNext():
-            result.next()
-            count += 1
-        result.close()
-        return count
+    def select(self, query):
+        from org.eclipse.rdf4j.query import QueryResults
+        return QueryResults.asList(self.connection.prepareTupleQuery(query).evaluate())
+
+    def read_value(self, row, variable):
+        return str(row.getValue(variable).stringValue())
 
     def get_load_metrics(self, loaded_obj):
         return {"triples": int(loaded_obj.connection.size())}

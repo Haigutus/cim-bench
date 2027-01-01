@@ -2,11 +2,16 @@
 #include <pybind11/stl.h>
 #include <algorithm>
 #include <functional>
+#include <limits>
+#include <list>
 #include <map>
 #include <memory>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <type_traits>
+#include <typeindex>
+#include <unordered_map>
 #include <vector>
 
 #include "IEC61970.hpp"
@@ -50,6 +55,18 @@ static const std::map<std::string, Matcher> MATCHERS = {
     {"BaseVoltage.nominalVoltage", has(&CIMPP::BaseVoltage::nominalVoltage)},
 };
 
+// All properties of the objects of a class, one record per object. It stays in
+// C++, as the results of the Java tools stay in Java: Python reads it for the check.
+struct Table {
+    std::vector<std::map<std::string, std::string>> records;
+};
+
+// The functions of libcimpp that read the properties of a class. CIMWriter uses them too
+struct Getters {
+    std::map<std::string, get_function> values;
+    std::map<std::string, class_get_function> references;
+};
+
 class LibCIMppBenchmark {
 private:
     std::unique_ptr<CIMModel> model;
@@ -86,6 +103,36 @@ public:
         return std::count_if(model->Objects.begin(), model->Objects.end(), matches);
     }
 
+    Table read(const std::string& class_name) {
+        const auto& matches = MATCHERS.at(class_name);
+        std::unordered_map<std::type_index, Getters> getters;
+        std::stringstream stream;
+        stream.precision(std::numeric_limits<double>::digits10);
+        Table table;
+        for (BaseClass* object : model->Objects) {
+            if (!matches(object)) continue;
+            auto [entry, is_new] = getters.try_emplace(typeid(*object));
+            auto& [values, references] = entry->second;
+            if (is_new) {
+                object->addPrimitiveGetFnsToMap(values);
+                object->addEnumGetFnsToMap(values);
+                object->addClassGetFnsToMap(references);
+            }
+            auto& record = table.records.emplace_back();
+            for (const auto& [name, get] : values) {
+                stream.str("");
+                stream.clear();  // a value that the object does not have leaves an error
+                if (get(object, stream)) record[name] = stream.str();
+            }
+            for (const auto& [name, get] : references) {
+                std::list<const BaseClass*> targets;
+                if (!get(object, targets)) continue;
+                for (const BaseClass* target : targets) record[name] += target->getRdfid() + " ";
+            }
+        }
+        return table;
+    }
+
     std::map<std::string, std::string> write(const std::string& output_path) {
         auto classProfileMap = CIMWriter::getClassProfileMap(model->Objects);
         std::map<CGMESProfile, std::string> profileFileMap = CIMWriter::writeFiles(output_path, model->Objects, "libcimpp", classProfileMap);
@@ -100,6 +147,9 @@ public:
 PYBIND11_MODULE(_libcimpp_benchmark, m) {
     m.doc() = "libcimpp benchmark wrapper for Python";
 
+    py::class_<Table>(m, "Table")
+        .def_readonly("records", &Table::records);
+
     py::class_<LibCIMppBenchmark>(m, "LibCIMppBenchmark")
         .def(py::init<>())
         .def("load", &LibCIMppBenchmark::load,
@@ -112,6 +162,9 @@ PYBIND11_MODULE(_libcimpp_benchmark, m) {
         .def("count", &LibCIMppBenchmark::count,
              py::arg("name"),
              "Count the objects of a class, or the objects that have a property")
+        .def("read", &LibCIMppBenchmark::read,
+             py::arg("class_name"),
+             "All properties of the objects of a class and its subclasses")
         .def("write", &LibCIMppBenchmark::write,
              py::arg("output_path"),
              "Write the CIM data to RDF/XML files separated by profiles. Returns written files as mapping of profile to file");

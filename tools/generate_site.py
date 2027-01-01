@@ -317,8 +317,8 @@ def query_table(tools):
             for q in query_types
         )
         rows.append((t["tags"], cells))
-    note = ("Tools with the tag sparql run PowSyBl's queries, the others read their own objects. Compare within a "
-            "group. The chart leaves out a tool that did not run every query.")
+    note = ("Time to get the data of all objects as a table. Tools with the tag sparql run PowSyBl's queries, the "
+            "others read their own objects. Compare within a group. The chart leaves out a tool that did not run every query.")
     return f'<h3>Query performance</h3><p class="note">{esc(note)}</p>' + table_html(headers, rows)
 
 

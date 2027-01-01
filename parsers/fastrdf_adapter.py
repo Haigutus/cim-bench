@@ -78,8 +78,11 @@ class FastrdfAdapter(SparqlAdapter):
             self.model.read(str(path), base_iri=BASE_IRI)
         return self
 
-    def count_rows(self, query):
-        return len(self.model.query(query))  # a polars DataFrame
+    def select(self, query):
+        return self.model.query(query)  # a polars DataFrame
+
+    def get_values(self, table, name):
+        return table[name.split(".")[-1]].to_list()
 
     def export(self, loaded_obj, output_path):
         """Export one CIM XML file per profile.

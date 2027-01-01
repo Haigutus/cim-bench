@@ -35,12 +35,14 @@ from cim_xml import count_objects
 from datasets import DATASETS, dataset_files
 from parser_adapter import IncompleteLoadError, ParserAdapter, QueryUnsupported
 
-# query -> (adapter method, name in the dataset's "expected" values)
+# query -> (adapter method, name in the dataset's "expected" values for the number
+# of rows, name in "totals"). PowSyBl's queries for loads and substations return no
+# number that both datasets have, so there is no total for these
 QUERIES = {
-    "line": ("get_lines_count", "ACLineSegment.r"),
-    "generator": ("get_generators_count", "SynchronousMachine"),
-    "load": ("get_loads_count", "EnergyConsumer.p"),
-    "substation": ("get_substations_count", "Substation"),
+    "line": ("get_lines", "ACLineSegment.r", "ACLineSegment.r"),
+    "generator": ("get_generators", "SynchronousMachine", "RotatingMachine.ratedS"),
+    "load": ("get_loads", "EnergyConsumer.p", None),
+    "substation": ("get_substations", "Substation", None),
 }
 
 # A round slower than this is measured once: five rounds of a query that takes
@@ -110,6 +112,7 @@ def create_benchmarks(adapter, dataset_key, parser_name, dataset_name):
     tool = type(adapter)
     metadata = DATASETS[dataset_key]["_metadata"]
     expected = metadata["expected"]
+    totals = {f"sum of {name}": total for name, total in metadata["totals"].items()}
     labels = {
         "library": parser_name,
         "dataset": dataset_name,
@@ -158,7 +161,7 @@ def create_benchmarks(adapter, dataset_key, parser_name, dataset_name):
             cgmes_version=metadata["cgmes_version"],
             loaded_counts=counts,
             not_comparable=tool.NOT_COMPARABLE,
-            **{f"{query}s": counts[name] for query, (_, name) in QUERIES.items()},
+            **{f"{query}s": counts[name] for query, (_, name, _) in QUERIES.items()},
             **loaded.get_load_metrics(loaded),
         )
         if "java" in dependencies:
@@ -182,18 +185,32 @@ def create_benchmarks(adapter, dataset_key, parser_name, dataset_name):
         yield loaded
         loaded.cleanup()
 
-    def make_query_test(query, method, name):
+    def check_tables(loaded, tables, name, summed):
+        """
+        Returns: (counts, mismatches) of the tables of a query. Counted are the
+        rows that have a name, so a tool must return data and not only a number.
+        """
+        def values(property_name):
+            return [value for table in tables for value in loaded.get_values(table, property_name)]
+
+        found = {name: sum(value not in (None, "") for value in values("IdentifiedObject.name"))}
+        if summed:
+            found[f"sum of {summed}"] = round(sum(float(value or 0) for value in values(summed)), 3)
+        return found, find_mismatches(found, {**expected, **totals}, tool.NOT_COMPARABLE)
+
+    def make_query_test(query, method, name, summed):
         def test_query(benchmark, request, loaded_object):
-            """Time one query, then check the number of rows."""
+            """Time getting the data of all objects, then check the rows and a total."""
             run = getattr(loaded_object, method)
             try:
-                count = measure(benchmark, request.config, lambda: run(loaded_object))
+                tables = measure(benchmark, request.config, lambda: run(loaded_object))
             except QueryUnsupported as e:
                 pytest.skip(f"query not feasible for this tool/dataset: {e}")
-            if wrong := find_mismatches({name: count}, expected, tool.NOT_COMPARABLE):
+            found, wrong = check_tables(loaded_object, tables, name, summed)
+            if wrong:
                 fail(benchmark, f"{parser_name} {method}: {wrong}")
             benchmark.extra_info.update(
-                labels, query_type=f"get_{query}s", **{f"{query}_count": count})
+                labels, query_type=f"get_{query}s", **{f"{query}_count": found[name]}, checked=found)
         return test_query
 
     def test_export(benchmark, request, loaded_object):
@@ -221,8 +238,8 @@ def create_benchmarks(adapter, dataset_key, parser_name, dataset_name):
 
     module["loaded_object"] = loaded_object
     tests = {f"test_{parser_name}_load_{dataset_name}": test_load}
-    for query, (method, name) in QUERIES.items():
-        tests[f"test_{parser_name}_get_{query}s"] = make_query_test(query, method, name)
+    for query, arguments in QUERIES.items():
+        tests[f"test_{parser_name}_get_{query}s"] = make_query_test(query, *arguments)
     if tool.export is not ParserAdapter.export:
         tests[f"test_{parser_name}_export_{dataset_name}"] = test_export
     for test_name, test in tests.items():

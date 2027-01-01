@@ -91,10 +91,13 @@ class OpenCGMESAdapter(SparqlAdapter):
         self.model = ModelFactory.createModelForGraph(union)
         return self
 
-    def count_rows(self, query):
+    def select(self, query):
         from org.apache.jena.query import QueryExecutionFactory, ResultSetFormatter
         with QueryExecutionFactory.create(query, self.model) as execution:
-            return ResultSetFormatter.consume(execution.execSelect())
+            return ResultSetFormatter.toList(execution.execSelect())
+
+    def read_value(self, row, variable):
+        return str(row.getLiteral(variable).getLexicalForm())
 
     def get_load_metrics(self, loaded_obj):
         return {"triples": loaded_obj.model.size()}

@@ -8,9 +8,8 @@ The profiles are read in every load, as triplets and fastrdf read their schema i
 every export. That takes about 0.1 s. cimhare can keep them in a cache on disk and
 then needs 3 ms, but no tool may use a cache from an earlier round.
 
-The queries use the typed objects, as for the other tools with a model of their
-own, but only count them: no object is made in Python. cimhare also has a SPARQL
-engine, which is not used here.
+The queries return pyarrow tables. cimhare also has a SPARQL engine, which is not
+used here.
 
 Repository: https://github.com/jeandemanged/cimhare
 Documentation: https://cimhare.readthedocs.io
@@ -76,17 +75,24 @@ class CimhareAdapter(ParserAdapter):
     def get_load_metrics(self, loaded_obj):
         return {"objects": len(loaded_obj.dataset)}
 
-    def get_lines_count(self, loaded_obj):
-        return len(loaded_obj.dataset.objects("ACLineSegment"))
+    def _table(self, class_name):
+        """All properties of the objects of a class and its subclasses."""
+        return [self.dataset.objects(class_name).to_arrow()]
 
-    def get_generators_count(self, loaded_obj):
-        return len(loaded_obj.dataset.objects("SynchronousMachine"))
+    def get_lines(self, loaded_obj):
+        return loaded_obj._table("ACLineSegment")
 
-    def get_loads_count(self, loaded_obj):
-        return len(loaded_obj.dataset.objects("EnergyConsumer"))  # with its subclasses
+    def get_generators(self, loaded_obj):
+        return loaded_obj._table("SynchronousMachine")
 
-    def get_substations_count(self, loaded_obj):
-        return len(loaded_obj.dataset.objects("Substation"))
+    def get_loads(self, loaded_obj):
+        return loaded_obj._table("EnergyConsumer")
+
+    def get_substations(self, loaded_obj):
+        return loaded_obj._table("Substation")
+
+    def get_values(self, table, name):
+        return table[name.split(".")[-1]].to_pylist()
 
     def export(self, loaded_obj, output_path):
         """Write one CIM XML file per loaded file.

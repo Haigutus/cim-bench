@@ -85,8 +85,11 @@ class PowsyblCgmesAdapter(SparqlAdapter):
         """None: PowSyBl adds its own prefixes, and defining cim: twice is an error."""
         return ""
 
-    def count_rows(self, query):
-        return len(self.model.tripleStore().query(query))
+    def select(self, query):
+        return self.model.tripleStore().query(query)
+
+    def read_value(self, row, variable):
+        return str(row.get(variable))
 
     def export(self, loaded_obj, output_path):
         """Export the model to one CIM XML file per profile."""

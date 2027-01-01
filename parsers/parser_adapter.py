@@ -133,25 +133,42 @@ class ParserAdapter(ABC):
     def cleanup(self) -> None:
         """Release what load() opened (connections, storage). Not timed."""
 
-    @abstractmethod
-    def get_lines_count(self, loaded_obj: Any) -> int:
-        """Get count of lines in loaded dataset."""
-        pass
+    # The four queries. Each call is timed and returns the data of all objects,
+    # with every property that the tool has of them, as a list of finished tables:
+    # one per class or query that the tool needs. A table is what the tool gives
+    # its users: a DataFrame, records, or a complete result in Java, .NET or C++.
+    # Not an iterator, and not only a number: work that is left for later is not
+    # in the time. A tool that cannot give the data raises QueryUnsupported.
 
     @abstractmethod
-    def get_generators_count(self, loaded_obj: Any) -> int:
-        """Get count of generators in loaded dataset."""
-        pass
+    def get_lines(self, loaded_obj: Any) -> list:
+        """Data of all lines."""
 
     @abstractmethod
-    def get_loads_count(self, loaded_obj: Any) -> int:
-        """Get count of loads in loaded dataset."""
-        pass
+    def get_generators(self, loaded_obj: Any) -> list:
+        """Data of all synchronous machines."""
 
     @abstractmethod
-    def get_substations_count(self, loaded_obj: Any) -> int:
-        """Get count of substations in loaded dataset."""
-        pass
+    def get_loads(self, loaded_obj: Any) -> list:
+        """Data of all loads: EnergyConsumer and its subclasses."""
+
+    @abstractmethod
+    def get_substations(self, loaded_obj: Any) -> list:
+        """Data of all substations."""
+
+    def get_values(self, table: Any, name: str) -> list:
+        """
+        One column of a table that a query returned. Not timed: the harness
+        uses it to check the result.
+
+        Args:
+            table: One of the tables. The default reads a list of dicts
+            name: CIM name of the property, e.g. "ACLineSegment.r"
+
+        Returns:
+            One value per row, as text or number. None or "" if there is none
+        """
+        return [row.get(name) for row in table]
 
     def export(self, loaded_obj: Any, output_path: Path) -> None:
         """

@@ -72,17 +72,24 @@ class VeragridAdapter(ParserAdapter):
             objects = [item for item in objects if getattr(item, attribute) is not None]
         return len({item.rdfid for item in objects})
 
-    def get_lines_count(self, loaded_obj):
-        return len(loaded_obj._objects("ACLineSegment"))
+    def _table(self, *class_names):
+        """One dict per object with all its properties, as VeraGrid makes them for its DataFrames."""
+        return [[item.get_dict() for item in self._objects(*class_names)]]
 
-    def get_generators_count(self, loaded_obj):
-        return len(loaded_obj._objects("SynchronousMachine"))
+    def get_lines(self, loaded_obj):
+        return loaded_obj._table("ACLineSegment")
 
-    def get_loads_count(self, loaded_obj):
-        return len(loaded_obj._objects(*LOAD_CLASSES))
+    def get_generators(self, loaded_obj):
+        return loaded_obj._table("SynchronousMachine")
 
-    def get_substations_count(self, loaded_obj):
-        return len(loaded_obj._objects("Substation"))
+    def get_loads(self, loaded_obj):
+        return loaded_obj._table(*LOAD_CLASSES)
+
+    def get_substations(self, loaded_obj):
+        return loaded_obj._table("Substation")
+
+    def get_values(self, table, name):
+        return [row[name.split(".")[-1]] for row in table]
 
     def export(self, loaded_obj, output_path):
         """Export one CIM XML file per profile.

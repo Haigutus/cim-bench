@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "parsers"))
 
-from cim_xml import count_names
+from cim_xml import count_names, sum_values
 from datasets import DATASETS, dataset_files
 
 
@@ -24,6 +24,10 @@ def main():
             wrong += count != expected
             status = "ok" if count == expected else f"EXPECTED {expected}"
             print(f"  {name:41} {count:6}  {status:14} {', '.join(sorted(seen[name]))}")
+        for name, total in sum_values(dataset_files(key), metadata["totals"]).items():
+            expected = metadata["totals"][name]
+            wrong += total != expected
+            print(f"  sum of {name:34} {total:10}  {'ok' if total == expected else f'EXPECTED {expected}'}")
         # Without a name of its own, a file that was not loaded would not be noticed
         for path in dataset_files(key):
             if not any(set(seen[name]) == {path.name} for name in metadata["expected"]):

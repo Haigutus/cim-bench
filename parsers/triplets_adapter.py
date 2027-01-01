@@ -73,22 +73,25 @@ class TripletsAdapter(ParserAdapter):
     def get_load_metrics(self, loaded_obj):
         return {"triplets_count": len(loaded_obj.df)}
 
-    def _count_type(self, type_name):
-        table = self.df.type_tableview(type_name, string_to_number=False)
-        return len(table) if table is not None else 0
+    def _tables(self, *class_names):
+        """One DataFrame per class, with a column for every property."""
+        tables = [self.df.type_tableview(name, string_to_number=False) for name in class_names]
+        return [table for table in tables if table is not None]  # None: no object of the class
 
-    def get_lines_count(self, loaded_obj):
-        return loaded_obj._count_type("ACLineSegment")
+    def get_lines(self, loaded_obj):
+        return loaded_obj._tables("ACLineSegment")
 
-    def get_generators_count(self, loaded_obj):
-        return loaded_obj._count_type("SynchronousMachine")
+    def get_generators(self, loaded_obj):
+        return loaded_obj._tables("SynchronousMachine")
 
-    def get_loads_count(self, loaded_obj):
-        return sum(loaded_obj._count_type(name)
-                   for name in ("ConformLoad", "NonConformLoad", "EnergyConsumer"))
+    def get_loads(self, loaded_obj):
+        return loaded_obj._tables("ConformLoad", "NonConformLoad", "EnergyConsumer")
 
-    def get_substations_count(self, loaded_obj):
-        return loaded_obj._count_type("Substation")
+    def get_substations(self, loaded_obj):
+        return loaded_obj._tables("Substation")
+
+    def get_values(self, table, name):
+        return table[name].to_list()
 
     def export(self, loaded_obj, output_path):
         """Export one CIM XML file per loaded file."""

@@ -74,23 +74,33 @@ class CIMGraphAdapter(ParserAdapter):
             return len(objects)
         return sum(getattr(item, attribute) is not None for item in objects)
 
-    def _count_type(self, *class_names) -> int:
-        return sum(len(self.network.graph.get(getattr(self.cim, name), {})) for name in class_names)
-
     def get_load_metrics(self, loaded_obj):
         return {"objects": sum(len(items) for items in loaded_obj.network.graph.values())}
 
-    def get_lines_count(self, loaded_obj):
-        return loaded_obj._count_type("ACLineSegment")
+    def _table(self, *class_names):
+        """One dict per object with all its properties. Numbers keep their unit.
 
-    def get_generators_count(self, loaded_obj):
-        return loaded_obj._count_type("SynchronousMachine")
+        Not to_dict() of CIM-Graph: it writes every value as text, which takes 15
+        times as long and is of no use for an analysis.
+        """
+        return [[dict(vars(item)) for name in class_names
+                 for item in self.network.graph.get(getattr(self.cim, name), {}).values()]]
 
-    def get_loads_count(self, loaded_obj):
-        return loaded_obj._count_type("ConformLoad", "NonConformLoad", "EnergyConsumer")
+    def get_lines(self, loaded_obj):
+        return loaded_obj._table("ACLineSegment")
 
-    def get_substations_count(self, loaded_obj):
-        return loaded_obj._count_type("Substation")
+    def get_generators(self, loaded_obj):
+        return loaded_obj._table("SynchronousMachine")
+
+    def get_loads(self, loaded_obj):
+        return loaded_obj._table("ConformLoad", "NonConformLoad", "EnergyConsumer")
+
+    def get_substations(self, loaded_obj):
+        return loaded_obj._table("Substation")
+
+    def get_values(self, table, name):
+        values = [row[name.split(".")[-1]] for row in table]
+        return [getattr(value, "value", value) for value in values]  # without the unit
 
     def export(self, loaded_obj, output_path):
         """Export the graph as one CIM XML file."""
