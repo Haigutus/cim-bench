@@ -12,6 +12,9 @@ from benchmark_data import (CORE_COLORS, STEPS, average_query, by_time, cut_at, 
 
 matplotlib.use('Agg')
 
+# The dots of a smaller and of a larger model, from few to many cores
+MODEL_COLORS = [[color for color, _ in CORE_COLORS], ["#f9b27c", "#e06a0c", "#8a3b00"]]
+
 
 def plot_dataset(dataset_name, tools_data, output_dir):
     """Generate comparison and detailed charts for a dataset."""
@@ -467,6 +470,61 @@ def plot_scaling(chart, output_dir):
     plt.close()
 
 
+def plot_cores_and_size(charts, output_dir):
+    """One line for each engine, with the dots of plot_scaling() for a small and for a large model."""
+    rows, notes = {}, {}
+    for chart, colors in zip(charts, MODEL_COLORS):
+        for tool, text, times in chart["rows"]:
+            rows.setdefault(tool, []).append((times, colors))
+            for part in text:
+                notes.setdefault(tool, {}).setdefault(part, []).append(chart["label"])
+    cores = charts[0]["cores"]
+    low, high, ticks = log_axis([seconds for models in rows.values() for times, _ in models for seconds in times])
+    height = 2.6 + 0.8 * len(rows)
+    fig, ax = plt.subplots(figsize=(10.8, height))
+    fig.subplots_adjust(left=0.32, right=0.97, top=1 - 1.45 / height, bottom=1.1 / height)
+    ax.set(xscale="log", xlim=(low, high), ylim=(len(rows) - 0.5, -0.5), yticks=[])
+    ax.set_xticks(ticks, [f"{tick:g} s" for tick in ticks])
+    ax.minorticks_off()
+    ax.tick_params(length=0, labelsize=11, colors="#59636e")
+    ax.grid(axis="x", color="#e1e4e8")
+    ax.set_axisbelow(True)
+    ax.spines[:].set_visible(False)
+    beside = {"transform": ax.get_yaxis_transform(), "va": "center"}
+    for y, (tool, models) in enumerate(rows.items()):
+        shade = "#f6f8fa" if y % 2 == 0 else "white"
+        ax.axhspan(y - 0.5, y + 0.5, xmin=-0.46, xmax=1.02, color=shade, zorder=0, clip_on=False)
+        every = [seconds for times, _ in models for seconds in times]
+        ax.plot([min(every), max(every)], [y + 0.14] * 2, color="#b9b9b9", linewidth=2, zorder=2)
+        # Two groups of dots close to each other: their texts go away from each other
+        close = len(models) > 1 and min(models[1][0]) < 1.5 * max(models[0][0])
+        for i, (times, colors) in enumerate(models):
+            for seconds, color in zip(times, colors):
+                ax.plot(seconds, y + 0.14, "o", markersize=11, color=color, markeredgecolor="white", zorder=3)
+            at, side = (min(times) * max(times)) ** 0.5, "center"
+            if close:
+                at, side = (min(times), "left") if i else (max(times), "right")
+            ax.text(at, y - 0.24, f"{times[0]:.2f} → {times[-1]:.2f} s", ha=side, va="center", fontsize=10.5,
+                    bbox={"facecolor": shade, "edgecolor": "none", "pad": 0.5}, zorder=2.5)
+        text = [part + f" in {labels[0]}" * (len(labels) < len(models)) for part, labels in notes.get(tool, {}).items()]
+        ax.text(-0.45, y - 0.13 * len(text), tool, fontsize=13, fontweight="bold", **beside)
+        ax.text(-0.45, y + 0.2, "\n".join(text), fontsize=9, color="#59636e", **beside)
+    for i, (chart, colors) in enumerate(zip(charts, MODEL_COLORS)):
+        fig.text(0.024 + 0.46 * i, 1 - 0.68 / height, f"{chart['label']}: {chart['triples']:,} triples", fontsize=11, va="center")
+        dots = [plt.Line2D([], [], marker="o", linewidth=0, markersize=10, color=color) for color in colors[:len(cores)]]
+        fig.legend(dots, [f"{count} cores" for count in cores], loc="upper left", frameon=False, fontsize=11,
+                   bbox_to_anchor=(0.012 + 0.46 * i, 1 - 0.78 / height), ncols=len(cores), handletextpad=0.2, columnspacing=1.5)
+    fig.text(0.024, 1 - 0.28 / height, "SHACL validation in a running service: more cores and a larger model (log scale)",
+             fontsize=14, fontweight="bold", va="center")
+    without = [f"Not in {chart['label']}: " + "; ".join(f"{tool} ({reason})" for tool, reason in chart["without"].items())
+               for chart in charts if chart["without"]]
+    fig.text(0.024, 0.12 / height, f"The texts are the times with {cores[0]} → {cores[-1]} cores. Every model has its own rules, "
+             "so the distance between them is not only from the size.\n" + "\n".join(without), fontsize=9, color="#59636e")
+    fig.savefig(output_dir / "validation_cores_and_size.svg", format="svg")
+    print("   → validation_cores_and_size.svg")
+    plt.close()
+
+
 def main(results_dir=None):
     if results_dir is None:
         results_dir = Path("results")
@@ -503,8 +561,11 @@ def main(results_dir=None):
         plot_validation(validation, graphs_dir)
     if scenarios := load_scenarios(results_dir):
         plot_scenarios(scenarios, graphs_dir)
-        for chart in scaling_charts(scenarios):
+        charts = sorted(scaling_charts(scenarios), key=lambda chart: chart["triples"])
+        for chart in charts:
             plot_scaling(chart, graphs_dir)
+        if len(charts) > 1:
+            plot_cores_and_size(charts, graphs_dir)
 
     print(f"\n✅ Graph generation complete!\n   Location: {graphs_dir}/")
 
