@@ -18,6 +18,7 @@ CGMES (Common Grid Model Exchange Standard) XML/RDF files, each in its own conta
 ![Export Performance](results-docker/graphs/export_comparison.svg)
 ![SHACL Validation](results-docker/graphs/validation_scenarios.svg)
 ![SHACL Validation With More Cores](results-docker/graphs/validation_scaling_svedala_whole_model.svg)
+![SHACL Validation With More Cores and a Larger Model](results-docker/graphs/validation_cores_and_size.svg)
 
 ### Measurement notes
 
@@ -32,7 +33,7 @@ CGMES (Common Grid Model Exchange Standard) XML/RDF files, each in its own conta
 
 - **pypowsybl** converts CIM to its own network model. It joins substations that a transformer connects, so it reports 4,791 of the 4,875 substations of RealGrid. All 5,577 voltage levels are there. Its network has no counterpart for base voltages and node references, and has voltages per calculated bus, so these are not compared. For the power of the loads the check is only that it is there.
 - **fastrdf** (until December 2026: maplib) exports CIMXML with its `write_cim_xml()`, one file per profile. What belongs in a file comes from ENTSO-E's profile definitions (RDFS), which are read in every export. No value is lost, but the TP and SV files repeat the names of the terminals from EQ, and every file gets a new header.
-- **rudof** builds an index for queries only when the first query runs. On RealGrid that takes 1.3 s, which is neither in its load time nor in its query times. For RDF/XML it does not use the base IRI that it is given, so the adapter writes it into the first tag of each file, as part of the load. Its lines query takes 225 s on RealGrid and is timed once.
+- **rudof** builds an index for queries only when the first query runs. On RealGrid that takes 1.6 s, which is neither in its load time nor in its query times. For RDF/XML it does not use the base IRI that it is given, so the adapter writes it into the first tag of each file, as part of the load. Its lines query takes 228 s on RealGrid and is timed once.
 - **cimhare** reads the CGMES profiles (RDFS) once per process, which is not in its load time: about 2 ms from its cache on disk, 60 to 90 ms the first time.
 - **CLI-only tools** (🖥️) are **disabled by default**: a timed subprocess includes process start-up and output writing, so it cannot be compared with an in-process library. The integrations stay in the repository; run one with `./docker/run_single.sh cimgo svedala`.
 - **Every tool loads the same files and must end with one model of all of them.** The timed load starts from unpacked XML files on disk. Afterwards the counts of one value per source file (line resistances from EQ, load power from SSH, voltages from SV, node references from TP, base voltages from the boundary) are compared with counts taken from the XML itself. A tool with a wrong count after the load gets no timing at all, a query with a wrong count none for that query. This proves that every file was read and merged, not that every single value was kept. Known gaps: VeraGrid leaves out 1,680 values of RealGrid (tables of phase tap changers, 0.2 % of the data), and CIMantic Graphs keeps 279 objects of Svedala twice, because the SSH file has them under the general class `Equipment`.

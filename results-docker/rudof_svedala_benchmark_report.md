@@ -13,10 +13,10 @@
 
 ### Rudof Load Svedala
 
-- **Mean time**: 218.3 ms
-- **Min time**: 215.6 ms
-- **Max time**: 222.7 ms
-- **Std dev**: 2.8 ms
+- **Mean time**: 356.7 ms
+- **Min time**: 353.9 ms
+- **Max time**: 362.0 ms
+- **Std dev**: 3.2 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -25,7 +25,7 @@
 - Display Name: rudof
 - Color: #7f7f7f
 - Tags: ['parser', 'serializer', 'validator', 'query', 'sparql', 'python', 'rust']
-- Library Version: 0.3.50
+- Library Version: 0.3.57
 - Library Dependencies: {}
 - Dataset Size Mb: 7.3
 - Cgmes Version: 3.0
@@ -36,16 +36,16 @@
 - Loads: 73
 - Substations: 57
 - Triples: 84976
-- Memory Mb: 110.3
-- Peak Memory Mb: 110.3
+- Memory Mb: 160.4
+- Peak Memory Mb: 160.4
 
 ### Rudof Get Lines
 
-- **Mean time**: 45.6 ms
-- **Min time**: 44.4 ms
-- **Max time**: 47.2 ms
-- **Std dev**: 820.0 μs
-- **Rounds**: 22
+- **Mean time**: 44.2 ms
+- **Min time**: 43.5 ms
+- **Max time**: 45.3 ms
+- **Std dev**: 439.1 μs
+- **Rounds**: 23
 
 **Metrics**:
 - Library: rudof
@@ -57,10 +57,10 @@
 
 ### Rudof Get Generators
 
-- **Mean time**: 16.6 ms
-- **Min time**: 15.7 ms
-- **Max time**: 18.1 ms
-- **Std dev**: 552.7 μs
+- **Mean time**: 16.8 ms
+- **Min time**: 16.1 ms
+- **Max time**: 17.6 ms
+- **Std dev**: 371.0 μs
 - **Rounds**: 56
 
 **Metrics**:
@@ -73,11 +73,11 @@
 
 ### Rudof Get Loads
 
-- **Mean time**: 776.9 μs
-- **Min time**: 744.6 μs
-- **Max time**: 1.1 ms
-- **Std dev**: 31.0 μs
-- **Rounds**: 926
+- **Mean time**: 773.8 μs
+- **Min time**: 740.9 μs
+- **Max time**: 945.3 μs
+- **Std dev**: 18.9 μs
+- **Rounds**: 1039
 
 **Metrics**:
 - Library: rudof
@@ -89,10 +89,10 @@
 
 ### Rudof Get Substations
 
-- **Mean time**: 24.5 ms
-- **Min time**: 23.6 ms
-- **Max time**: 25.8 ms
-- **Std dev**: 538.8 μs
+- **Mean time**: 25.4 ms
+- **Min time**: 24.3 ms
+- **Max time**: 26.4 ms
+- **Std dev**: 509.2 μs
 - **Rounds**: 41
 
 **Metrics**:
@@ -105,10 +105,10 @@
 
 ### Rudof Export Svedala
 
-- **Mean time**: 63.1 ms
-- **Min time**: 61.2 ms
-- **Max time**: 64.8 ms
-- **Std dev**: 978.0 μs
+- **Mean time**: 70.0 ms
+- **Min time**: 65.9 ms
+- **Max time**: 104.9 ms
+- **Std dev**: 9.7 ms
 - **Rounds**: 15
 
 **Metrics**:
@@ -119,4 +119,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 97, 'EnergyConsumer.p': 73, 'SvVoltage.v': 118, 'Terminal.TopologicalNode': 3536, 'BaseVoltage.nominalVoltage': 20, 'enumeration values': 399}
 - Export Differences: {}
-- Exported Mb: 10.2
+- Exported Mb: 10.1

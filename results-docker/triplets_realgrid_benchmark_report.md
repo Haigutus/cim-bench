@@ -13,11 +13,11 @@
 
 ### Triplets Load Realgrid
 
-- **Mean time**: 103.6 ms
-- **Min time**: 101.3 ms
-- **Max time**: 107.9 ms
-- **Std dev**: 2.2 ms
-- **Rounds**: 8
+- **Mean time**: 92.6 ms
+- **Min time**: 90.8 ms
+- **Max time**: 94.6 ms
+- **Std dev**: 1.5 ms
+- **Rounds**: 9
 
 **Metrics**:
 - Library: triplets
@@ -25,7 +25,7 @@
 - Display Name: triplets
 - Color: #1f77b4
 - Tags: ['parser', 'serializer', 'validator', 'query', 'python']
-- Library Version: 0.3.0
+- Library Version: 0.3.2
 - Library Dependencies: {'pandas': '3.1.2', 'lxml': '6.2.1', 'polars': '2.2.0', 'pyarrow': '25.0.1'}
 - Dataset Size Mb: 86.5
 - Cgmes Version: 2.4.15
@@ -36,16 +36,16 @@
 - Loads: 6687
 - Substations: 4875
 - Triplets Count: 1146215
-- Memory Mb: 201.6
-- Peak Memory Mb: 278.7
+- Memory Mb: 203.5
+- Peak Memory Mb: 282.6
 
 ### Triplets Get Lines
 
-- **Mean time**: 10.4 ms
-- **Min time**: 9.4 ms
-- **Max time**: 11.5 ms
-- **Std dev**: 441.2 μs
-- **Rounds**: 86
+- **Mean time**: 10.5 ms
+- **Min time**: 9.5 ms
+- **Max time**: 11.9 ms
+- **Std dev**: 463.8 μs
+- **Rounds**: 83
 
 **Metrics**:
 - Library: triplets
@@ -57,11 +57,11 @@
 
 ### Triplets Get Generators
 
-- **Mean time**: 7.1 ms
-- **Min time**: 6.3 ms
-- **Max time**: 8.1 ms
-- **Std dev**: 386.4 μs
-- **Rounds**: 150
+- **Mean time**: 7.0 ms
+- **Min time**: 6.2 ms
+- **Max time**: 8.2 ms
+- **Std dev**: 415.7 μs
+- **Rounds**: 138
 
 **Metrics**:
 - Library: triplets
@@ -73,11 +73,11 @@
 
 ### Triplets Get Loads
 
-- **Mean time**: 10.2 ms
-- **Min time**: 9.6 ms
-- **Max time**: 11.4 ms
-- **Std dev**: 452.7 μs
-- **Rounds**: 91
+- **Mean time**: 10.3 ms
+- **Min time**: 9.4 ms
+- **Max time**: 11.9 ms
+- **Std dev**: 553.0 μs
+- **Rounds**: 104
 
 **Metrics**:
 - Library: triplets
@@ -90,10 +90,10 @@
 ### Triplets Get Substations
 
 - **Mean time**: 6.0 ms
-- **Min time**: 5.3 ms
-- **Max time**: 7.4 ms
-- **Std dev**: 360.7 μs
-- **Rounds**: 156
+- **Min time**: 5.4 ms
+- **Max time**: 7.0 ms
+- **Std dev**: 336.5 μs
+- **Rounds**: 154
 
 **Metrics**:
 - Library: triplets
@@ -105,10 +105,10 @@
 
 ### Triplets Export Realgrid
 
-- **Mean time**: 446.5 ms
-- **Min time**: 438.4 ms
-- **Max time**: 458.4 ms
-- **Std dev**: 8.1 ms
+- **Mean time**: 453.0 ms
+- **Min time**: 436.9 ms
+- **Max time**: 466.6 ms
+- **Std dev**: 12.0 ms
 - **Rounds**: 5
 
 **Metrics**:

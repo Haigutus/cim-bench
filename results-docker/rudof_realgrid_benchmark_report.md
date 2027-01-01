@@ -13,10 +13,10 @@
 
 ### Rudof Load Realgrid
 
-- **Mean time**: 3.48 s
-- **Min time**: 3.46 s
-- **Max time**: 3.50 s
-- **Std dev**: 16.1 ms
+- **Mean time**: 4.09 s
+- **Min time**: 4.05 s
+- **Max time**: 4.18 s
+- **Std dev**: 54.8 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -25,7 +25,7 @@
 - Display Name: rudof
 - Color: #7f7f7f
 - Tags: ['parser', 'serializer', 'validator', 'query', 'sparql', 'python', 'rust']
-- Library Version: 0.3.50
+- Library Version: 0.3.57
 - Library Dependencies: {}
 - Dataset Size Mb: 86.5
 - Cgmes Version: 2.4.15
@@ -36,14 +36,14 @@
 - Loads: 6687
 - Substations: 4875
 - Triples: 1080282
-- Memory Mb: 1146.5
-- Peak Memory Mb: 1255.9
+- Memory Mb: 1232.3
+- Peak Memory Mb: 1257.2
 
 ### Rudof Get Lines
 
-- **Mean time**: 224.95 s
-- **Min time**: 224.95 s
-- **Max time**: 224.95 s
+- **Mean time**: 227.56 s
+- **Min time**: 227.56 s
+- **Max time**: 227.56 s
 - **Std dev**: 0.0 μs
 - **Rounds**: 1
 
@@ -57,10 +57,10 @@
 
 ### Rudof Get Generators
 
-- **Mean time**: 5.90 s
-- **Min time**: 5.87 s
-- **Max time**: 5.94 s
-- **Std dev**: 25.0 ms
+- **Mean time**: 5.95 s
+- **Min time**: 5.92 s
+- **Max time**: 6.00 s
+- **Std dev**: 34.1 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -73,10 +73,10 @@
 
 ### Rudof Get Loads
 
-- **Mean time**: 223.0 ms
-- **Min time**: 216.8 ms
-- **Max time**: 230.4 ms
-- **Std dev**: 5.7 ms
+- **Mean time**: 223.7 ms
+- **Min time**: 212.5 ms
+- **Max time**: 234.0 ms
+- **Std dev**: 9.9 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -89,10 +89,10 @@
 
 ### Rudof Get Substations
 
-- **Mean time**: 26.22 s
-- **Min time**: 26.03 s
-- **Max time**: 26.38 s
-- **Std dev**: 126.5 ms
+- **Mean time**: 26.97 s
+- **Min time**: 26.40 s
+- **Max time**: 28.65 s
+- **Std dev**: 954.2 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -105,10 +105,10 @@
 
 ### Rudof Export Realgrid
 
-- **Mean time**: 959.4 ms
-- **Min time**: 949.4 ms
-- **Max time**: 971.7 ms
-- **Std dev**: 9.3 ms
+- **Mean time**: 975.5 ms
+- **Min time**: 950.0 ms
+- **Max time**: 1.01 s
+- **Std dev**: 23.3 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -119,4 +119,4 @@
 - Operation: export
 - Exported Counts: {'ACLineSegment.r': 7561, 'EnergyConsumer.p': 6687, 'SvVoltage.v': 6258, 'Terminal.TopologicalNode': 26488, 'enumeration values': 41423}
 - Export Differences: {}
-- Exported Mb: 137.1
+- Exported Mb: 135.6

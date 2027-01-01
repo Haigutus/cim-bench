@@ -13,10 +13,10 @@
 
 ### Validation[Realgrid-Eq]
 
-- **Mean time**: 3.18 s
-- **Min time**: 3.17 s
-- **Max time**: 3.19 s
-- **Std dev**: 13.3 ms
+- **Mean time**: 2.23 s
+- **Min time**: 2.19 s
+- **Max time**: 2.27 s
+- **Std dev**: 29.9 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -28,15 +28,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 2.4.15
 - Input: CIM XML
 - Note: 
 - Triples: 892139
 - Large: True
 - Expected Results: 31
-- Steps: {'load': 0.08739999999999999, 'compile': 0.5508000000000001, 'validate': 2.5412}
-- Peak Memory Mb: 1830.0
+- Steps: {'load': 0.089, 'compile': 0.044199999999999996, 'validate': 2.0996}
+- Peak Memory Mb: 1805.3
 - Results: 31
 - Missing Results: 0
 - Extra Results: 0
@@ -45,11 +45,11 @@
 
 ### Validation[Realgrid-Ssh]
 
-- **Mean time**: 217.8 ms
-- **Min time**: 216.4 ms
-- **Max time**: 219.3 ms
-- **Std dev**: 1.3 ms
-- **Rounds**: 5
+- **Mean time**: 120.8 ms
+- **Min time**: 118.7 ms
+- **Max time**: 127.8 ms
+- **Std dev**: 3.0 ms
+- **Rounds**: 9
 
 **Metrics**:
 - Tool Type: validation
@@ -60,15 +60,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 2.4.15
 - Input: CIM XML
 - Note: 
 - Triples: 100561
 - Large: True
 - Expected Results: 0
-- Steps: {'load': 0.0192, 'compile': 0.1056, 'validate': 0.093}
-- Peak Memory Mb: 269.0
+- Steps: {'load': 0.018222222222222223, 'compile': 0.013444444444444445, 'validate': 0.089}
+- Peak Memory Mb: 264.9
 - Results: 0
 - Missing Results: 0
 - Extra Results: 0
@@ -77,11 +77,11 @@
 
 ### Validation[Realgrid-Tp]
 
-- **Mean time**: 142.2 ms
-- **Min time**: 138.8 ms
-- **Max time**: 146.8 ms
-- **Std dev**: 2.4 ms
-- **Rounds**: 7
+- **Mean time**: 101.8 ms
+- **Min time**: 100.1 ms
+- **Max time**: 103.7 ms
+- **Std dev**: 1.2 ms
+- **Rounds**: 10
 
 **Metrics**:
 - Tool Type: validation
@@ -92,15 +92,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 2.4.15
 - Input: CIM XML
 - Note: 
 - Triples: 84274
 - Large: True
 - Expected Results: 0
-- Steps: {'load': 0.01814285714285714, 'compile': 0.04142857142857143, 'validate': 0.08257142857142857}
-- Peak Memory Mb: 241.3
+- Steps: {'load': 0.0171, 'compile': 0.0092, 'validate': 0.07529999999999999}
+- Peak Memory Mb: 239.7
 - Results: 0
 - Missing Results: 0
 - Extra Results: 0
@@ -109,11 +109,11 @@
 
 ### Validation[Realgrid-Sv]
 
-- **Mean time**: 147.7 ms
-- **Min time**: 146.4 ms
-- **Max time**: 149.2 ms
-- **Std dev**: 1.2 ms
-- **Rounds**: 7
+- **Mean time**: 102.8 ms
+- **Min time**: 100.2 ms
+- **Max time**: 104.8 ms
+- **Std dev**: 1.4 ms
+- **Rounds**: 10
 
 **Metrics**:
 - Tool Type: validation
@@ -124,15 +124,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 2.4.15
 - Input: CIM XML
 - Note: 
 - Triples: 69209
 - Large: True
 - Expected Results: 1
-- Steps: {'load': 0.017857142857142856, 'compile': 0.048285714285714286, 'validate': 0.08157142857142857}
-- Peak Memory Mb: 223.1
+- Steps: {'load': 0.016, 'compile': 0.0102, 'validate': 0.0764}
+- Peak Memory Mb: 224.0
 - Results: 1
 - Missing Results: 0
 - Extra Results: 0
@@ -141,10 +141,10 @@
 
 ### Validation[Realgrid-Model]
 
-- **Mean time**: 1.08 s
-- **Min time**: 1.07 s
-- **Max time**: 1.09 s
-- **Std dev**: 5.9 ms
+- **Mean time**: 531.9 ms
+- **Min time**: 523.1 ms
+- **Max time**: 537.2 ms
+- **Std dev**: 5.3 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -156,15 +156,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 2.4.15
 - Input: CIM XML
 - Note: 
 - Triples: 1080282
 - Large: True
 - Expected Results: 0
-- Steps: {'load': 0.1168, 'compile': 0.5488000000000001, 'validate': 0.41019999999999995}
-- Peak Memory Mb: 808.3
+- Steps: {'load': 0.101, 'compile': 0.0466, 'validate': 0.3846}
+- Peak Memory Mb: 777.4
 - Results: 0
 - Missing Results: 0
 - Extra Results: 0
@@ -173,11 +173,11 @@
 
 ### Validation[Relicapgrid-Border-Espheim-Portheim]
 
-- **Mean time**: 484.0 ms
-- **Min time**: 482.5 ms
-- **Max time**: 486.9 ms
-- **Std dev**: 1.8 ms
-- **Rounds**: 5
+- **Mean time**: 108.8 ms
+- **Min time**: 107.5 ms
+- **Max time**: 110.4 ms
+- **Std dev**: 919.2 μs
+- **Rounds**: 10
 
 **Metrics**:
 - Tool Type: validation
@@ -188,14 +188,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 89
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0144, 'compile': 0.39580000000000004, 'validate': 0.0736}
+- Steps: {'load': 0.0121, 'compile': 0.0324, 'validate': 0.0645}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -205,11 +205,11 @@
 
 ### Validation[Relicapgrid-Border-Galia-Belgovia]
 
-- **Mean time**: 483.2 ms
-- **Min time**: 479.8 ms
-- **Max time**: 489.7 ms
-- **Std dev**: 3.9 ms
-- **Rounds**: 5
+- **Mean time**: 109.5 ms
+- **Min time**: 108.4 ms
+- **Max time**: 111.1 ms
+- **Std dev**: 878.6 μs
+- **Rounds**: 10
 
 **Metrics**:
 - Tool Type: validation
@@ -220,14 +220,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 134
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0138, 'compile': 0.394, 'validate': 0.075}
+- Steps: {'load': 0.0125, 'compile': 0.032600000000000004, 'validate': 0.0644}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -237,11 +237,11 @@
 
 ### Validation[Relicapgrid-Border-Galia-Britheim]
 
-- **Mean time**: 483.8 ms
-- **Min time**: 479.4 ms
-- **Max time**: 488.9 ms
-- **Std dev**: 3.5 ms
-- **Rounds**: 5
+- **Mean time**: 110.5 ms
+- **Min time**: 107.7 ms
+- **Max time**: 113.6 ms
+- **Std dev**: 1.8 ms
+- **Rounds**: 10
 
 **Metrics**:
 - Tool Type: validation
@@ -252,14 +252,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 33
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.014, 'compile': 0.39480000000000004, 'validate': 0.0752}
+- Steps: {'load': 0.012199999999999999, 'compile': 0.0334, 'validate': 0.0648}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -269,11 +269,11 @@
 
 ### Validation[Relicapgrid-Border-Galia-Nordheim]
 
-- **Mean time**: 483.4 ms
-- **Min time**: 480.6 ms
-- **Max time**: 486.5 ms
-- **Std dev**: 2.1 ms
-- **Rounds**: 5
+- **Mean time**: 113.0 ms
+- **Min time**: 108.1 ms
+- **Max time**: 134.8 ms
+- **Std dev**: 8.3 ms
+- **Rounds**: 9
 
 **Metrics**:
 - Tool Type: validation
@@ -284,14 +284,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 63
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0136, 'compile': 0.39540000000000003, 'validate': 0.0742}
+- Steps: {'load': 0.012333333333333333, 'compile': 0.03344444444444444, 'validate': 0.06722222222222222}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -301,11 +301,11 @@
 
 ### Validation[Relicapgrid-Border-Svedala-Belgovia]
 
-- **Mean time**: 483.9 ms
-- **Min time**: 481.7 ms
-- **Max time**: 487.0 ms
-- **Std dev**: 2.2 ms
-- **Rounds**: 5
+- **Mean time**: 110.4 ms
+- **Min time**: 108.7 ms
+- **Max time**: 111.7 ms
+- **Std dev**: 930.6 μs
+- **Rounds**: 10
 
 **Metrics**:
 - Tool Type: validation
@@ -316,14 +316,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 86
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0138, 'compile': 0.39580000000000004, 'validate': 0.0746}
+- Steps: {'load': 0.012, 'compile': 0.0329, 'validate': 0.0653}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -333,11 +333,11 @@
 
 ### Validation[Relicapgrid-Border-Svedala-Espheim]
 
-- **Mean time**: 494.0 ms
-- **Min time**: 483.7 ms
-- **Max time**: 513.6 ms
-- **Std dev**: 13.7 ms
-- **Rounds**: 5
+- **Mean time**: 110.3 ms
+- **Min time**: 109.6 ms
+- **Max time**: 112.9 ms
+- **Std dev**: 978.9 μs
+- **Rounds**: 10
 
 **Metrics**:
 - Tool Type: validation
@@ -348,14 +348,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 137
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.014199999999999999, 'compile': 0.4036, 'validate': 0.076}
+- Steps: {'load': 0.0125, 'compile': 0.0325, 'validate': 0.06520000000000001}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -365,11 +365,11 @@
 
 ### Validation[Relicapgrid-Commondata-Cgm-Cd]
 
-- **Mean time**: 488.1 ms
-- **Min time**: 482.9 ms
-- **Max time**: 491.1 ms
-- **Std dev**: 3.4 ms
-- **Rounds**: 5
+- **Mean time**: 110.4 ms
+- **Min time**: 108.4 ms
+- **Max time**: 111.9 ms
+- **Std dev**: 1.1 ms
+- **Rounds**: 9
 
 **Metrics**:
 - Tool Type: validation
@@ -380,14 +380,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 176
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0138, 'compile': 0.399, 'validate': 0.0754}
+- Steps: {'load': 0.012, 'compile': 0.03277777777777778, 'validate': 0.06566666666666666}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -397,10 +397,10 @@
 
 ### Validation[Relicapgrid-Boundary]
 
-- **Mean time**: 964.1 ms
-- **Min time**: 955.1 ms
-- **Max time**: 974.8 ms
-- **Std dev**: 7.2 ms
+- **Mean time**: 286.7 ms
+- **Min time**: 283.1 ms
+- **Max time**: 290.2 ms
+- **Std dev**: 3.4 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -412,14 +412,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 718
 - Large: False
 - Expected Results: 76
-- Steps: {'load': 0.0154, 'compile': 0.7023999999999999, 'validate': 0.2464}
+- Steps: {'load': 0.014, 'compile': 0.055600000000000004, 'validate': 0.2172}
 - Peak Memory Mb: None
 - Results: 76
 - Missing Results: 0
@@ -429,11 +429,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Ssh]
 
-- **Mean time**: 155.7 ms
-- **Min time**: 152.3 ms
-- **Max time**: 160.8 ms
-- **Std dev**: 2.9 ms
-- **Rounds**: 7
+- **Mean time**: 72.6 ms
+- **Min time**: 71.0 ms
+- **Max time**: 74.5 ms
+- **Std dev**: 982.1 μs
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -444,14 +444,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 559
 - Large: False
 - Expected Results: 24
-- Steps: {'load': 0.013571428571428571, 'compile': 0.0962857142857143, 'validate': 0.04585714285714285}
+- Steps: {'load': 0.0125, 'compile': 0.013714285714285714, 'validate': 0.0465}
 - Peak Memory Mb: None
 - Results: 24
 - Missing Results: 0
@@ -461,11 +461,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Sv]
 
-- **Mean time**: 122.9 ms
-- **Min time**: 120.3 ms
-- **Max time**: 125.8 ms
-- **Std dev**: 1.9 ms
-- **Rounds**: 9
+- **Mean time**: 62.7 ms
+- **Min time**: 61.7 ms
+- **Max time**: 64.1 ms
+- **Std dev**: 698.2 μs
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -476,14 +476,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 693
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013888888888888888, 'compile': 0.06988888888888889, 'validate': 0.03911111111111111}
+- Steps: {'load': 0.0121875, 'compile': 0.0111875, 'validate': 0.0390625}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -493,11 +493,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Tp]
 
-- **Mean time**: 91.6 ms
-- **Min time**: 88.8 ms
-- **Max time**: 94.2 ms
-- **Std dev**: 2.0 ms
-- **Rounds**: 12
+- **Mean time**: 59.7 ms
+- **Min time**: 57.8 ms
+- **Max time**: 62.9 ms
+- **Std dev**: 1.4 ms
+- **Rounds**: 17
 
 **Metrics**:
 - Tool Type: validation
@@ -508,14 +508,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 345
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013333333333333332, 'compile': 0.03625, 'validate': 0.041916666666666665}
+- Steps: {'load': 0.012411764705882353, 'compile': 0.009117647058823529, 'validate': 0.038}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -525,11 +525,11 @@
 
 ### Validation[Relicapgrid-Belgovia-Eq]
 
-- **Mean time**: 627.6 ms
-- **Min time**: 621.4 ms
-- **Max time**: 635.3 ms
-- **Std dev**: 5.6 ms
-- **Rounds**: 5
+- **Mean time**: 160.7 ms
+- **Min time**: 157.6 ms
+- **Max time**: 163.3 ms
+- **Std dev**: 2.2 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Tool Type: validation
@@ -540,14 +540,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 2123
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0138, 'compile': 0.4846, 'validate': 0.129}
+- Steps: {'load': 0.013857142857142858, 'compile': 0.039285714285714285, 'validate': 0.1077142857142857}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -557,10 +557,10 @@
 
 ### Validation[Relicapgrid-Belgovia]
 
-- **Mean time**: 1.64 s
-- **Min time**: 1.62 s
-- **Max time**: 1.65 s
-- **Std dev**: 10.7 ms
+- **Mean time**: 515.9 ms
+- **Min time**: 505.4 ms
+- **Max time**: 526.3 ms
+- **Std dev**: 7.7 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -572,14 +572,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 3780
 - Large: False
 - Expected Results: 104
-- Steps: {'load': 0.0158, 'compile': 0.8942, 'validate': 0.7258}
+- Steps: {'load': 0.014, 'compile': 0.069, 'validate': 0.4332}
 - Peak Memory Mb: None
 - Results: 108
 - Missing Results: 0
@@ -589,11 +589,11 @@
 
 ### Validation[Relicapgrid-Britheim-Ssh]
 
-- **Mean time**: 152.8 ms
-- **Min time**: 151.0 ms
-- **Max time**: 154.8 ms
-- **Std dev**: 1.2 ms
-- **Rounds**: 7
+- **Mean time**: 72.0 ms
+- **Min time**: 69.9 ms
+- **Max time**: 74.9 ms
+- **Std dev**: 1.3 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -604,14 +604,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 182
 - Large: False
 - Expected Results: 10
-- Steps: {'load': 0.013285714285714286, 'compile': 0.09471428571428571, 'validate': 0.045142857142857144}
+- Steps: {'load': 0.012285714285714285, 'compile': 0.013642857142857142, 'validate': 0.046142857142857145}
 - Peak Memory Mb: None
 - Results: 10
 - Missing Results: 0
@@ -621,11 +621,11 @@
 
 ### Validation[Relicapgrid-Britheim-Sv]
 
-- **Mean time**: 120.1 ms
-- **Min time**: 118.2 ms
-- **Max time**: 124.4 ms
-- **Std dev**: 2.1 ms
-- **Rounds**: 9
+- **Mean time**: 62.4 ms
+- **Min time**: 60.8 ms
+- **Max time**: 64.4 ms
+- **Std dev**: 956.7 μs
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -636,14 +636,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 158
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.012777777777777777, 'compile': 0.06877777777777778, 'validate': 0.03844444444444444}
+- Steps: {'load': 0.01225, 'compile': 0.011625, 'validate': 0.0383125}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -653,11 +653,11 @@
 
 ### Validation[Relicapgrid-Britheim-Tp]
 
-- **Mean time**: 90.3 ms
-- **Min time**: 87.9 ms
-- **Max time**: 94.0 ms
-- **Std dev**: 1.6 ms
-- **Rounds**: 12
+- **Mean time**: 59.6 ms
+- **Min time**: 58.5 ms
+- **Max time**: 63.8 ms
+- **Std dev**: 1.2 ms
+- **Rounds**: 17
 
 **Metrics**:
 - Tool Type: validation
@@ -668,14 +668,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 126
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013166666666666667, 'compile': 0.03608333333333333, 'validate': 0.041}
+- Steps: {'load': 0.012352941176470589, 'compile': 0.009235294117647059, 'validate': 0.03776470588235294}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -685,11 +685,11 @@
 
 ### Validation[Relicapgrid-Britheim-Eq]
 
-- **Mean time**: 625.8 ms
-- **Min time**: 623.3 ms
-- **Max time**: 629.8 ms
-- **Std dev**: 3.1 ms
-- **Rounds**: 5
+- **Mean time**: 164.2 ms
+- **Min time**: 161.8 ms
+- **Max time**: 165.4 ms
+- **Std dev**: 1.4 ms
+- **Rounds**: 7
 
 **Metrics**:
 - Tool Type: validation
@@ -700,14 +700,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 732
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.0144, 'compile': 0.4868, 'validate': 0.1248}
+- Steps: {'load': 0.013428571428571429, 'compile': 0.03957142857142857, 'validate': 0.11142857142857143}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -717,10 +717,10 @@
 
 ### Validation[Relicapgrid-Britheim]
 
-- **Mean time**: 1.60 s
-- **Min time**: 1.57 s
-- **Max time**: 1.62 s
-- **Std dev**: 16.6 ms
+- **Mean time**: 506.7 ms
+- **Min time**: 505.4 ms
+- **Max time**: 510.4 ms
+- **Std dev**: 2.1 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -732,14 +732,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 1314
 - Large: False
 - Expected Results: 21
-- Steps: {'load': 0.016, 'compile': 0.8922, 'validate': 0.6946}
+- Steps: {'load': 0.014199999999999999, 'compile': 0.0684, 'validate': 0.4236}
 - Peak Memory Mb: None
 - Results: 21
 - Missing Results: 0
@@ -749,11 +749,11 @@
 
 ### Validation[Relicapgrid-Espheim-Ssh]
 
-- **Mean time**: 165.3 ms
-- **Min time**: 161.4 ms
-- **Max time**: 169.0 ms
-- **Std dev**: 2.7 ms
-- **Rounds**: 6
+- **Mean time**: 83.0 ms
+- **Min time**: 80.5 ms
+- **Max time**: 88.9 ms
+- **Std dev**: 2.0 ms
+- **Rounds**: 13
 
 **Metrics**:
 - Tool Type: validation
@@ -764,14 +764,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 14742
 - Large: False
 - Expected Results: 326
-- Steps: {'load': 0.015, 'compile': 0.0955, 'validate': 0.05483333333333333}
+- Steps: {'load': 0.013846153846153847, 'compile': 0.014153846153846154, 'validate': 0.05515384615384616}
 - Peak Memory Mb: None
 - Results: 326
 - Missing Results: 0
@@ -781,11 +781,11 @@
 
 ### Validation[Relicapgrid-Espheim-Sv]
 
-- **Mean time**: 136.9 ms
-- **Min time**: 135.5 ms
-- **Max time**: 138.6 ms
-- **Std dev**: 1.2 ms
-- **Rounds**: 8
+- **Mean time**: 77.8 ms
+- **Min time**: 75.3 ms
+- **Max time**: 83.6 ms
+- **Std dev**: 2.0 ms
+- **Rounds**: 13
 
 **Metrics**:
 - Tool Type: validation
@@ -796,14 +796,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 21815
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.015375, 'compile': 0.071, 'validate': 0.050749999999999997}
+- Steps: {'load': 0.015, 'compile': 0.011692307692307693, 'validate': 0.051230769230769226}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -813,11 +813,11 @@
 
 ### Validation[Relicapgrid-Espheim-Tp]
 
-- **Mean time**: 99.6 ms
-- **Min time**: 95.4 ms
-- **Max time**: 115.8 ms
-- **Std dev**: 6.9 ms
-- **Rounds**: 11
+- **Mean time**: 66.7 ms
+- **Min time**: 63.9 ms
+- **Max time**: 70.7 ms
+- **Std dev**: 1.7 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -828,14 +828,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 10157
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.014090909090909091, 'compile': 0.036454545454545455, 'validate': 0.04909090909090909}
+- Steps: {'load': 0.0135625, 'compile': 0.0094375, 'validate': 0.0436875}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -845,10 +845,10 @@
 
 ### Validation[Relicapgrid-Espheim-Eq]
 
-- **Mean time**: 744.0 ms
-- **Min time**: 735.9 ms
-- **Max time**: 758.4 ms
-- **Std dev**: 8.8 ms
+- **Mean time**: 251.7 ms
+- **Min time**: 248.6 ms
+- **Max time**: 255.2 ms
+- **Std dev**: 3.1 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -860,14 +860,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 46974
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0182, 'compile': 0.48919999999999997, 'validate': 0.2362}
+- Steps: {'load': 0.0172, 'compile': 0.0402, 'validate': 0.194}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -877,10 +877,10 @@
 
 ### Validation[Relicapgrid-Espheim]
 
-- **Mean time**: 2.13 s
-- **Min time**: 2.12 s
-- **Max time**: 2.14 s
-- **Std dev**: 8.1 ms
+- **Mean time**: 804.8 ms
+- **Min time**: 793.2 ms
+- **Max time**: 821.1 ms
+- **Std dev**: 10.9 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -892,15 +892,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 83931
 - Large: True
 - Expected Results: 2106
-- Steps: {'load': 0.024, 'compile': 0.9016000000000001, 'validate': 1.1994}
-- Peak Memory Mb: 471.9
+- Steps: {'load': 0.0228, 'compile': 0.0704, 'validate': 0.7113999999999999}
+- Peak Memory Mb: 443.4
 - Results: 2106
 - Missing Results: 0
 - Extra Results: 0
@@ -909,11 +909,11 @@
 
 ### Validation[Relicapgrid-Galia-Ssh]
 
-- **Mean time**: 154.3 ms
-- **Min time**: 153.2 ms
-- **Max time**: 155.2 ms
-- **Std dev**: 734.4 μs
-- **Rounds**: 7
+- **Mean time**: 73.5 ms
+- **Min time**: 71.7 ms
+- **Max time**: 79.3 ms
+- **Std dev**: 2.1 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -924,14 +924,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 416
 - Large: False
 - Expected Results: 15
-- Steps: {'load': 0.012857142857142857, 'compile': 0.09528571428571429, 'validate': 0.046}
+- Steps: {'load': 0.013285714285714286, 'compile': 0.013928571428571429, 'validate': 0.04642857142857143}
 - Peak Memory Mb: None
 - Results: 15
 - Missing Results: 0
@@ -941,11 +941,11 @@
 
 ### Validation[Relicapgrid-Galia-Sv]
 
-- **Mean time**: 121.6 ms
-- **Min time**: 120.2 ms
-- **Max time**: 125.6 ms
-- **Std dev**: 1.7 ms
-- **Rounds**: 9
+- **Mean time**: 63.8 ms
+- **Min time**: 61.9 ms
+- **Max time**: 68.2 ms
+- **Std dev**: 1.6 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -956,14 +956,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 509
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013, 'compile': 0.06966666666666667, 'validate': 0.03877777777777778}
+- Steps: {'load': 0.012625, 'compile': 0.0116875, 'validate': 0.0393125}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -973,11 +973,11 @@
 
 ### Validation[Relicapgrid-Galia-Tp]
 
-- **Mean time**: 90.2 ms
-- **Min time**: 87.9 ms
-- **Max time**: 92.4 ms
-- **Std dev**: 1.5 ms
-- **Rounds**: 11
+- **Mean time**: 60.8 ms
+- **Min time**: 59.5 ms
+- **Max time**: 63.0 ms
+- **Std dev**: 1.2 ms
+- **Rounds**: 17
 
 **Metrics**:
 - Tool Type: validation
@@ -988,14 +988,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 254
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013, 'compile': 0.03609090909090909, 'validate': 0.041}
+- Steps: {'load': 0.012705882352941176, 'compile': 0.009470588235294118, 'validate': 0.03864705882352941}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1005,11 +1005,11 @@
 
 ### Validation[Relicapgrid-Galia-Eq]
 
-- **Mean time**: 644.1 ms
-- **Min time**: 629.1 ms
-- **Max time**: 668.0 ms
-- **Std dev**: 15.0 ms
-- **Rounds**: 5
+- **Mean time**: 176.8 ms
+- **Min time**: 169.5 ms
+- **Max time**: 192.3 ms
+- **Std dev**: 8.0 ms
+- **Rounds**: 6
 
 **Metrics**:
 - Tool Type: validation
@@ -1020,14 +1020,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 2049
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.0144, 'compile': 0.4956, 'validate': 0.134}
+- Steps: {'load': 0.0135, 'compile': 0.0415, 'validate': 0.122}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1037,10 +1037,10 @@
 
 ### Validation[Relicapgrid-Galia]
 
-- **Mean time**: 1.60 s
-- **Min time**: 1.59 s
-- **Max time**: 1.61 s
-- **Std dev**: 10.1 ms
+- **Mean time**: 476.8 ms
+- **Min time**: 468.4 ms
+- **Max time**: 480.2 ms
+- **Std dev**: 4.8 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -1052,14 +1052,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 3393
 - Large: False
 - Expected Results: 80
-- Steps: {'load': 0.016, 'compile': 0.8994, 'validate': 0.6804}
+- Steps: {'load': 0.0146, 'compile': 0.06960000000000001, 'validate': 0.3926}
 - Peak Memory Mb: None
 - Results: 80
 - Missing Results: 0
@@ -1069,11 +1069,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala-Ssh]
 
-- **Mean time**: 153.1 ms
-- **Min time**: 151.2 ms
-- **Max time**: 156.0 ms
-- **Std dev**: 1.6 ms
-- **Rounds**: 7
+- **Mean time**: 72.3 ms
+- **Min time**: 70.3 ms
+- **Max time**: 74.5 ms
+- **Std dev**: 1.1 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1084,14 +1084,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 144
 - Large: False
 - Expected Results: 9
-- Steps: {'load': 0.013285714285714286, 'compile': 0.09471428571428571, 'validate': 0.04471428571428571}
+- Steps: {'load': 0.012571428571428572, 'compile': 0.014, 'validate': 0.045785714285714284}
 - Peak Memory Mb: None
 - Results: 9
 - Missing Results: 0
@@ -1101,11 +1101,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala-Sv]
 
-- **Mean time**: 121.9 ms
-- **Min time**: 119.8 ms
-- **Max time**: 124.0 ms
-- **Std dev**: 1.8 ms
-- **Rounds**: 9
+- **Mean time**: 63.5 ms
+- **Min time**: 62.3 ms
+- **Max time**: 65.4 ms
+- **Std dev**: 872.2 μs
+- **Rounds**: 15
 
 **Metrics**:
 - Tool Type: validation
@@ -1116,14 +1116,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 166
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013444444444444445, 'compile': 0.06988888888888889, 'validate': 0.03877777777777778}
+- Steps: {'load': 0.0126, 'compile': 0.0118, 'validate': 0.0392}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1133,11 +1133,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala-Tp]
 
-- **Mean time**: 90.6 ms
-- **Min time**: 88.6 ms
-- **Max time**: 93.3 ms
-- **Std dev**: 1.4 ms
-- **Rounds**: 12
+- **Mean time**: 60.0 ms
+- **Min time**: 58.4 ms
+- **Max time**: 62.4 ms
+- **Std dev**: 1.0 ms
+- **Rounds**: 17
 
 **Metrics**:
 - Tool Type: validation
@@ -1148,14 +1148,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 122
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013333333333333332, 'compile': 0.03625, 'validate': 0.04125}
+- Steps: {'load': 0.012470588235294117, 'compile': 0.009588235294117647, 'validate': 0.03805882352941176}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1165,11 +1165,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala-Eq]
 
-- **Mean time**: 630.8 ms
-- **Min time**: 623.3 ms
-- **Max time**: 643.2 ms
-- **Std dev**: 7.5 ms
-- **Rounds**: 5
+- **Mean time**: 169.4 ms
+- **Min time**: 166.2 ms
+- **Max time**: 175.1 ms
+- **Std dev**: 3.2 ms
+- **Rounds**: 6
 
 **Metrics**:
 - Tool Type: validation
@@ -1180,14 +1180,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 598
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.0144, 'compile': 0.4886, 'validate': 0.1278}
+- Steps: {'load': 0.013, 'compile': 0.04016666666666667, 'validate': 0.11583333333333334}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1197,10 +1197,10 @@
 
 ### Validation[Relicapgrid-Hvdc-Espheim-Svedala]
 
-- **Mean time**: 1.60 s
-- **Min time**: 1.57 s
-- **Max time**: 1.67 s
-- **Std dev**: 38.4 ms
+- **Mean time**: 470.8 ms
+- **Min time**: 462.0 ms
+- **Max time**: 477.7 ms
+- **Std dev**: 6.7 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -1212,14 +1212,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 1261
 - Large: False
 - Expected Results: 30
-- Steps: {'load': 0.016, 'compile': 0.901, 'validate': 0.687}
+- Steps: {'load': 0.014, 'compile': 0.0698, 'validate': 0.3872}
 - Peak Memory Mb: None
 - Results: 30
 - Missing Results: 0
@@ -1229,11 +1229,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Ssh]
 
-- **Mean time**: 153.9 ms
-- **Min time**: 151.4 ms
-- **Max time**: 155.5 ms
-- **Std dev**: 1.4 ms
-- **Rounds**: 7
+- **Mean time**: 72.5 ms
+- **Min time**: 71.0 ms
+- **Max time**: 79.9 ms
+- **Std dev**: 2.2 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1244,14 +1244,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 238
 - Large: False
 - Expected Results: 14
-- Steps: {'load': 0.013142857142857142, 'compile': 0.09528571428571429, 'validate': 0.045142857142857144}
+- Steps: {'load': 0.012357142857142856, 'compile': 0.014, 'validate': 0.04614285714285714}
 - Peak Memory Mb: None
 - Results: 14
 - Missing Results: 0
@@ -1261,11 +1261,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Sv]
 
-- **Mean time**: 122.3 ms
-- **Min time**: 120.2 ms
-- **Max time**: 124.2 ms
-- **Std dev**: 1.6 ms
-- **Rounds**: 9
+- **Mean time**: 63.4 ms
+- **Min time**: 61.7 ms
+- **Max time**: 65.5 ms
+- **Std dev**: 1.2 ms
+- **Rounds**: 17
 
 **Metrics**:
 - Tool Type: validation
@@ -1276,14 +1276,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 225
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013333333333333332, 'compile': 0.06933333333333333, 'validate': 0.03955555555555556}
+- Steps: {'load': 0.012647058823529412, 'compile': 0.011823529411764705, 'validate': 0.03888235294117647}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1293,11 +1293,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Tp]
 
-- **Mean time**: 91.2 ms
-- **Min time**: 88.6 ms
-- **Max time**: 95.4 ms
-- **Std dev**: 2.1 ms
-- **Rounds**: 11
+- **Mean time**: 61.5 ms
+- **Min time**: 59.5 ms
+- **Max time**: 64.8 ms
+- **Std dev**: 1.5 ms
+- **Rounds**: 17
 
 **Metrics**:
 - Tool Type: validation
@@ -1308,14 +1308,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 178
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.014181818181818183, 'compile': 0.036, 'validate': 0.04118181818181818}
+- Steps: {'load': 0.01276470588235294, 'compile': 0.009352941176470588, 'validate': 0.039058823529411764}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1325,11 +1325,11 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia-Eq]
 
-- **Mean time**: 631.3 ms
-- **Min time**: 625.9 ms
-- **Max time**: 635.8 ms
-- **Std dev**: 4.3 ms
-- **Rounds**: 5
+- **Mean time**: 171.6 ms
+- **Min time**: 167.2 ms
+- **Max time**: 177.6 ms
+- **Std dev**: 3.7 ms
+- **Rounds**: 6
 
 **Metrics**:
 - Tool Type: validation
@@ -1340,14 +1340,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 984
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.014199999999999999, 'compile': 0.4884, 'validate': 0.1286}
+- Steps: {'load': 0.0135, 'compile': 0.04016666666666667, 'validate': 0.118}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1357,10 +1357,10 @@
 
 ### Validation[Relicapgrid-Hvdc-Nordheim-Galia]
 
-- **Mean time**: 1.59 s
-- **Min time**: 1.56 s
-- **Max time**: 1.62 s
-- **Std dev**: 21.1 ms
+- **Mean time**: 482.9 ms
+- **Min time**: 475.8 ms
+- **Max time**: 488.5 ms
+- **Std dev**: 5.2 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -1372,14 +1372,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 1734
 - Large: False
 - Expected Results: 21
-- Steps: {'load': 0.0156, 'compile': 0.8936000000000001, 'validate': 0.6794}
+- Steps: {'load': 0.0146, 'compile': 0.0698, 'validate': 0.3986}
 - Peak Memory Mb: None
 - Results: 21
 - Missing Results: 0
@@ -1389,11 +1389,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Ssh]
 
-- **Mean time**: 151.1 ms
-- **Min time**: 148.3 ms
-- **Max time**: 153.4 ms
-- **Std dev**: 1.7 ms
-- **Rounds**: 7
+- **Mean time**: 69.0 ms
+- **Min time**: 66.7 ms
+- **Max time**: 71.8 ms
+- **Std dev**: 1.6 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1404,14 +1404,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 41
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013714285714285714, 'compile': 0.09471428571428571, 'validate': 0.04242857142857143}
+- Steps: {'load': 0.012857142857142857, 'compile': 0.014, 'validate': 0.04221428571428572}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1421,11 +1421,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Sv]
 
-- **Mean time**: 121.8 ms
-- **Min time**: 120.3 ms
-- **Max time**: 123.2 ms
-- **Std dev**: 1.1 ms
-- **Rounds**: 9
+- **Mean time**: 62.9 ms
+- **Min time**: 61.5 ms
+- **Max time**: 65.7 ms
+- **Std dev**: 1.0 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -1436,14 +1436,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 38
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013444444444444445, 'compile': 0.06955555555555556, 'validate': 0.03888888888888889}
+- Steps: {'load': 0.0125, 'compile': 0.0118125, 'validate': 0.0385625}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1453,11 +1453,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Tp]
 
-- **Mean time**: 90.1 ms
-- **Min time**: 88.3 ms
-- **Max time**: 92.4 ms
-- **Std dev**: 1.3 ms
-- **Rounds**: 12
+- **Mean time**: 59.8 ms
+- **Min time**: 58.3 ms
+- **Max time**: 61.7 ms
+- **Std dev**: 1.1 ms
+- **Rounds**: 17
 
 **Metrics**:
 - Tool Type: validation
@@ -1468,14 +1468,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 21
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013166666666666667, 'compile': 0.03641666666666667, 'validate': 0.04041666666666667}
+- Steps: {'load': 0.012294117647058823, 'compile': 0.009294117647058822, 'validate': 0.03788235294117647}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1485,11 +1485,11 @@
 
 ### Validation[Relicapgrid-Nordheim-Eq]
 
-- **Mean time**: 628.2 ms
-- **Min time**: 624.6 ms
-- **Max time**: 632.3 ms
-- **Std dev**: 3.6 ms
-- **Rounds**: 5
+- **Mean time**: 167.3 ms
+- **Min time**: 164.3 ms
+- **Max time**: 175.0 ms
+- **Std dev**: 3.9 ms
+- **Rounds**: 6
 
 **Metrics**:
 - Tool Type: validation
@@ -1500,14 +1500,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 124
 - Large: False
 - Expected Results: 1
-- Steps: {'load': 0.0148, 'compile': 0.48819999999999997, 'validate': 0.1256}
+- Steps: {'load': 0.013, 'compile': 0.041, 'validate': 0.11333333333333334}
 - Peak Memory Mb: None
 - Results: 1
 - Missing Results: 0
@@ -1517,10 +1517,10 @@
 
 ### Validation[Relicapgrid-Nordheim]
 
-- **Mean time**: 1.53 s
-- **Min time**: 1.52 s
-- **Max time**: 1.55 s
-- **Std dev**: 10.0 ms
+- **Mean time**: 436.0 ms
+- **Min time**: 416.2 ms
+- **Max time**: 446.8 ms
+- **Std dev**: 12.6 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -1532,14 +1532,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 430
 - Large: False
 - Expected Results: 10
-- Steps: {'load': 0.014199999999999999, 'compile': 0.8958, 'validate': 0.6242}
+- Steps: {'load': 0.0144, 'compile': 0.0716, 'validate': 0.35}
 - Peak Memory Mb: None
 - Results: 10
 - Missing Results: 0
@@ -1549,11 +1549,11 @@
 
 ### Validation[Relicapgrid-Svedala-Ssh]
 
-- **Mean time**: 166.8 ms
-- **Min time**: 164.6 ms
-- **Max time**: 169.6 ms
-- **Std dev**: 1.9 ms
-- **Rounds**: 6
+- **Mean time**: 84.6 ms
+- **Min time**: 82.8 ms
+- **Max time**: 86.3 ms
+- **Std dev**: 1.1 ms
+- **Rounds**: 12
 
 **Metrics**:
 - Tool Type: validation
@@ -1564,14 +1564,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 15899
 - Large: False
 - Expected Results: 279
-- Steps: {'load': 0.015, 'compile': 0.09583333333333334, 'validate': 0.05616666666666667}
+- Steps: {'load': 0.014, 'compile': 0.014, 'validate': 0.05683333333333333}
 - Peak Memory Mb: None
 - Results: 279
 - Missing Results: 0
@@ -1581,11 +1581,11 @@
 
 ### Validation[Relicapgrid-Svedala-Sv]
 
-- **Mean time**: 137.1 ms
-- **Min time**: 135.0 ms
-- **Max time**: 141.0 ms
-- **Std dev**: 1.9 ms
-- **Rounds**: 8
+- **Mean time**: 76.9 ms
+- **Min time**: 74.8 ms
+- **Max time**: 80.9 ms
+- **Std dev**: 1.7 ms
+- **Rounds**: 13
 
 **Metrics**:
 - Tool Type: validation
@@ -1596,14 +1596,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 20571
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.01525, 'compile': 0.071, 'validate': 0.050875000000000004}
+- Steps: {'load': 0.014384615384615385, 'compile': 0.011923076923076923, 'validate': 0.05076923076923077}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1613,11 +1613,11 @@
 
 ### Validation[Relicapgrid-Svedala-Tp]
 
-- **Mean time**: 98.6 ms
-- **Min time**: 95.8 ms
-- **Max time**: 101.1 ms
-- **Std dev**: 1.9 ms
-- **Rounds**: 11
+- **Mean time**: 69.1 ms
+- **Min time**: 66.3 ms
+- **Max time**: 74.5 ms
+- **Std dev**: 2.4 ms
+- **Rounds**: 16
 
 **Metrics**:
 - Tool Type: validation
@@ -1628,14 +1628,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 10649
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.014090909090909091, 'compile': 0.03636363636363636, 'validate': 0.048}
+- Steps: {'load': 0.014125, 'compile': 0.0091875, 'validate': 0.0455625}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1645,10 +1645,10 @@
 
 ### Validation[Relicapgrid-Svedala-Eq]
 
-- **Mean time**: 754.9 ms
-- **Min time**: 747.0 ms
-- **Max time**: 773.0 ms
-- **Std dev**: 10.4 ms
+- **Mean time**: 259.8 ms
+- **Min time**: 255.7 ms
+- **Max time**: 265.7 ms
+- **Std dev**: 4.9 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -1660,14 +1660,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 47710
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.0188, 'compile': 0.4926, 'validate': 0.2434}
+- Steps: {'load': 0.017, 'compile': 0.040600000000000004, 'validate': 0.2022}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1677,10 +1677,10 @@
 
 ### Validation[Relicapgrid-Svedala]
 
-- **Mean time**: 2.19 s
-- **Min time**: 2.16 s
-- **Max time**: 2.21 s
-- **Std dev**: 20.4 ms
+- **Mean time**: 845.9 ms
+- **Min time**: 839.2 ms
+- **Max time**: 851.0 ms
+- **Std dev**: 4.6 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -1692,15 +1692,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 84705
 - Large: True
 - Expected Results: 2215
-- Steps: {'load': 0.0248, 'compile': 0.9062, 'validate': 1.257}
-- Peak Memory Mb: 475.6
+- Steps: {'load': 0.023, 'compile': 0.0712, 'validate': 0.7508}
+- Peak Memory Mb: 448.1
 - Results: 2215
 - Missing Results: 0
 - Extra Results: 0
@@ -1709,11 +1709,11 @@
 
 ### Validation[Relicapgrid-Cgm-Belgovia-Ssh]
 
-- **Mean time**: 155.9 ms
-- **Min time**: 153.1 ms
-- **Max time**: 158.2 ms
-- **Std dev**: 1.7 ms
-- **Rounds**: 7
+- **Mean time**: 73.8 ms
+- **Min time**: 72.4 ms
+- **Max time**: 76.0 ms
+- **Std dev**: 900.1 μs
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1724,14 +1724,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 560
 - Large: False
 - Expected Results: 24
-- Steps: {'load': 0.013714285714285714, 'compile': 0.09557142857142857, 'validate': 0.046857142857142854}
+- Steps: {'load': 0.0125, 'compile': 0.014, 'validate': 0.047357142857142855}
 - Peak Memory Mb: None
 - Results: 24
 - Missing Results: 0
@@ -1741,11 +1741,11 @@
 
 ### Validation[Relicapgrid-Cgm-Britheim-Ssh]
 
-- **Mean time**: 153.9 ms
-- **Min time**: 153.2 ms
-- **Max time**: 155.7 ms
-- **Std dev**: 872.7 μs
-- **Rounds**: 7
+- **Mean time**: 72.8 ms
+- **Min time**: 71.0 ms
+- **Max time**: 74.9 ms
+- **Std dev**: 1.1 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1756,14 +1756,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 183
 - Large: False
 - Expected Results: 10
-- Steps: {'load': 0.013428571428571429, 'compile': 0.09542857142857143, 'validate': 0.04542857142857143}
+- Steps: {'load': 0.012428571428571428, 'compile': 0.014, 'validate': 0.04642857142857143}
 - Peak Memory Mb: None
 - Results: 10
 - Missing Results: 0
@@ -1773,11 +1773,11 @@
 
 ### Validation[Relicapgrid-Cgm-Espheim-Ssh]
 
-- **Mean time**: 166.5 ms
-- **Min time**: 163.5 ms
-- **Max time**: 169.4 ms
-- **Std dev**: 2.3 ms
-- **Rounds**: 7
+- **Mean time**: 84.4 ms
+- **Min time**: 81.7 ms
+- **Max time**: 86.8 ms
+- **Std dev**: 1.5 ms
+- **Rounds**: 12
 
 **Metrics**:
 - Tool Type: validation
@@ -1788,14 +1788,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 14717
 - Large: False
 - Expected Results: 326
-- Steps: {'load': 0.014285714285714285, 'compile': 0.09657142857142857, 'validate': 0.05557142857142857}
+- Steps: {'load': 0.014416666666666666, 'compile': 0.013916666666666667, 'validate': 0.05616666666666667}
 - Peak Memory Mb: None
 - Results: 326
 - Missing Results: 0
@@ -1805,11 +1805,11 @@
 
 ### Validation[Relicapgrid-Cgm-Galia-Ssh]
 
-- **Mean time**: 155.0 ms
-- **Min time**: 152.8 ms
-- **Max time**: 157.5 ms
-- **Std dev**: 2.0 ms
-- **Rounds**: 7
+- **Mean time**: 74.3 ms
+- **Min time**: 72.0 ms
+- **Max time**: 79.1 ms
+- **Std dev**: 1.8 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1820,14 +1820,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 417
 - Large: False
 - Expected Results: 15
-- Steps: {'load': 0.013142857142857142, 'compile': 0.09528571428571429, 'validate': 0.046285714285714284}
+- Steps: {'load': 0.0125, 'compile': 0.014, 'validate': 0.047785714285714286}
 - Peak Memory Mb: None
 - Results: 15
 - Missing Results: 0
@@ -1837,11 +1837,11 @@
 
 ### Validation[Relicapgrid-Cgm-Hvdc-Espheim-Svedala-Ssh]
 
-- **Mean time**: 153.9 ms
-- **Min time**: 151.7 ms
-- **Max time**: 155.7 ms
-- **Std dev**: 1.4 ms
-- **Rounds**: 7
+- **Mean time**: 72.7 ms
+- **Min time**: 70.6 ms
+- **Max time**: 74.2 ms
+- **Std dev**: 1.1 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1852,14 +1852,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 147
 - Large: False
 - Expected Results: 9
-- Steps: {'load': 0.012714285714285714, 'compile': 0.09557142857142857, 'validate': 0.04542857142857143}
+- Steps: {'load': 0.012428571428571428, 'compile': 0.013928571428571429, 'validate': 0.046214285714285715}
 - Peak Memory Mb: None
 - Results: 9
 - Missing Results: 0
@@ -1869,11 +1869,11 @@
 
 ### Validation[Relicapgrid-Cgm-Hvdc-Nordheim-Galia-Ssh]
 
-- **Mean time**: 153.7 ms
-- **Min time**: 152.2 ms
-- **Max time**: 155.5 ms
-- **Std dev**: 1.2 ms
-- **Rounds**: 7
+- **Mean time**: 73.6 ms
+- **Min time**: 71.6 ms
+- **Max time**: 82.4 ms
+- **Std dev**: 2.7 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1884,14 +1884,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 239
 - Large: False
 - Expected Results: 14
-- Steps: {'load': 0.013, 'compile': 0.09514285714285714, 'validate': 0.04557142857142857}
+- Steps: {'load': 0.012571428571428572, 'compile': 0.014071428571428572, 'validate': 0.04692857142857143}
 - Peak Memory Mb: None
 - Results: 14
 - Missing Results: 0
@@ -1901,11 +1901,11 @@
 
 ### Validation[Relicapgrid-Cgm-Sv]
 
-- **Mean time**: 147.3 ms
-- **Min time**: 145.6 ms
-- **Max time**: 148.9 ms
-- **Std dev**: 1.3 ms
-- **Rounds**: 7
+- **Mean time**: 87.3 ms
+- **Min time**: 84.2 ms
+- **Max time**: 92.2 ms
+- **Std dev**: 2.2 ms
+- **Rounds**: 11
 
 **Metrics**:
 - Tool Type: validation
@@ -1916,14 +1916,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 43989
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.01742857142857143, 'compile': 0.07157142857142856, 'validate': 0.05814285714285714}
+- Steps: {'load': 0.016363636363636365, 'compile': 0.012090909090909091, 'validate': 0.05881818181818182}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1933,11 +1933,11 @@
 
 ### Validation[Relicapgrid-Cgm-Tp]
 
-- **Mean time**: 106.5 ms
-- **Min time**: 104.4 ms
-- **Max time**: 112.0 ms
-- **Std dev**: 2.4 ms
-- **Rounds**: 10
+- **Mean time**: 77.2 ms
+- **Min time**: 72.7 ms
+- **Max time**: 88.4 ms
+- **Std dev**: 3.9 ms
+- **Rounds**: 13
 
 **Metrics**:
 - Tool Type: validation
@@ -1948,14 +1948,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 21687
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.016300000000000002, 'compile': 0.0363, 'validate': 0.0536}
+- Steps: {'load': 0.016307692307692308, 'compile': 0.009538461538461539, 'validate': 0.05138461538461538}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1965,11 +1965,11 @@
 
 ### Validation[Relicapgrid-Cgm-Nordheim-Ssh]
 
-- **Mean time**: 151.7 ms
-- **Min time**: 150.0 ms
-- **Max time**: 153.4 ms
-- **Std dev**: 1.3 ms
-- **Rounds**: 7
+- **Mean time**: 69.5 ms
+- **Min time**: 67.4 ms
+- **Max time**: 72.4 ms
+- **Std dev**: 1.6 ms
+- **Rounds**: 14
 
 **Metrics**:
 - Tool Type: validation
@@ -1980,14 +1980,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 42
 - Large: False
 - Expected Results: 0
-- Steps: {'load': 0.013285714285714286, 'compile': 0.095, 'validate': 0.04342857142857143}
+- Steps: {'load': 0.012785714285714286, 'compile': 0.013928571428571429, 'validate': 0.04278571428571429}
 - Peak Memory Mb: None
 - Results: 0
 - Missing Results: 0
@@ -1997,11 +1997,11 @@
 
 ### Validation[Relicapgrid-Cgm-Svedala-Ssh]
 
-- **Mean time**: 167.4 ms
-- **Min time**: 165.3 ms
-- **Max time**: 169.0 ms
-- **Std dev**: 1.8 ms
-- **Rounds**: 6
+- **Mean time**: 84.6 ms
+- **Min time**: 82.4 ms
+- **Max time**: 86.8 ms
+- **Std dev**: 1.6 ms
+- **Rounds**: 12
 
 **Metrics**:
 - Tool Type: validation
@@ -2012,14 +2012,14 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 15900
 - Large: False
 - Expected Results: 279
-- Steps: {'load': 0.014666666666666666, 'compile': 0.09633333333333334, 'validate': 0.056}
+- Steps: {'load': 0.014166666666666666, 'compile': 0.014083333333333333, 'validate': 0.05658333333333333}
 - Peak Memory Mb: None
 - Results: 279
 - Missing Results: 0
@@ -2029,10 +2029,10 @@
 
 ### Validation[Relicapgrid-Cgm]
 
-- **Mean time**: 1.60 s
-- **Min time**: 1.60 s
-- **Max time**: 1.61 s
-- **Std dev**: 5.5 ms
+- **Mean time**: 942.2 ms
+- **Min time**: 929.8 ms
+- **Max time**: 953.8 ms
+- **Std dev**: 10.6 ms
 - **Rounds**: 5
 
 **Metrics**:
@@ -2044,15 +2044,15 @@
 - Display Name: triplets
 - Color: #3498db
 - Tags: ['parser', 'validator', 'python']
-- Library Version: 0.3.1
+- Library Version: 0.3.2
 - Cgmes Version: 3.0
 - Input: CIM XML
 - Note: 
 - Triples: 178320
 - Large: True
 - Expected Results: 4496
-- Steps: {'load': 0.032, 'compile': 0.22740000000000002, 'validate': 1.3442}
-- Peak Memory Mb: 592.5
+- Steps: {'load': 0.0324, 'compile': 0.0238, 'validate': 0.8858}
+- Peak Memory Mb: 603.7
 - Results: 4498
 - Missing Results: 0
 - Extra Results: 2
