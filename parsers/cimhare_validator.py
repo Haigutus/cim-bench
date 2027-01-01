@@ -50,10 +50,10 @@ class Validator(ShaclValidator):
 
     def load(self, entry):
         # Like the schema of triplets, the profiles stay for the next model, but not for the
-        # next validator. cimhare reads them from its cache on disk after the first time
+        # next validator, so not from cimhare's cache on disk
         cgmes_version = entry["cgmes_version"]
         if cgmes_version not in self.profiles:
-            self.profiles[cgmes_version] = cimhare.load_profiles(PROFILES[cgmes_version])
+            self.profiles[cgmes_version] = cimhare.load_profiles(PROFILES[cgmes_version], cache=False)
         self.dataset = cimhare.read(*entry["files"], profiles=self.profiles[cgmes_version])
 
     def compile(self, entry):

@@ -5,8 +5,8 @@ CGMES profiles (RDFS). Benchmarked in-process via its published Python bindings
 (the `cimhare-entsoe` package on PyPI, which contains the profiles).
 
 The profiles are read in every load, as triplets and fastrdf read their schema in
-every export. That takes 3 to 4 ms from cimhare's cache on disk. Only the first
-time on a computer takes longer, about 0.1 s, and is in the warm-up round.
+every export. That takes about 0.1 s. cimhare can keep them in a cache on disk and
+then needs 3 ms, but no tool may use a cache from an earlier round.
 
 The queries use the typed objects, as for the other tools with a model of their
 own, but only count them: no object is made in Python. cimhare also has a SPARQL
@@ -62,7 +62,7 @@ class CimhareAdapter(ParserAdapter):
         """Load all files into one dataset."""
         cgmes_version = DATASETS[dataset_key]["_metadata"]["cgmes_version"]
         # Without this, only the first load of the process reads the profiles
-        profiles = cimhare.load_profiles(PROFILES[cgmes_version])
+        profiles = cimhare.load_profiles(PROFILES[cgmes_version], cache=False)
         self.dataset = PACKAGES[cgmes_version].read(*dataset_files(dataset_key), profiles=profiles)
         return self
 
