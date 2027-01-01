@@ -67,27 +67,28 @@ def get_binary_version(binary):
         return None
 
 
-def run_command(cmd, check_report=None, *, memory=False):
-    """Check every invocation, including the separate peak RSS run."""
-    if not memory:
-        result = subprocess.run(cmd, stdout=subprocess.PIPE if check_report else subprocess.DEVNULL,
-                                stderr=subprocess.DEVNULL)
-    elif check_report:
-        # Polling RSS without draining a pipe can block a verbose validator.
-        with tempfile.TemporaryFile() as report:
-            peak, code = measure_peak_rss_mb(cmd, stdout=report)
-            report.seek(0)
-            result = subprocess.CompletedProcess(cmd, code, report.read())
-    else:
-        peak, code = measure_peak_rss_mb(cmd)
-        result = subprocess.CompletedProcess(cmd, code)
+def checked_run(cmd, check_report=None):
+    """One run before the timing: measure its peak memory, and check its exit code or its report.
 
+    Returns:
+        (peak RSS in MB, exit code)
+    """
+    with tempfile.TemporaryFile() as output:  # a pipe that nobody reads would block the tool
+        peak_mb, code = measure_peak_rss_mb(cmd, stdout=output)
+        output.seek(0)
+        result = subprocess.CompletedProcess(cmd, code, output.read())
     if check_report:
         check_report(result)
     else:
         result.check_returncode()
-    if memory:
-        return peak
+    return peak_mb, code
+
+
+def run_command(cmd, expected_code=0):
+    """The timed call. Only the exit code is checked, reading a report would be part of the time."""
+    code = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+    if code != expected_code:
+        raise subprocess.CalledProcessError(code, cmd)
 
 
 def create_cli_benchmarks(tool_name, display_name, color, binary, operations, dataset_key, dataset_name, tags=None,
@@ -104,7 +105,7 @@ def create_cli_benchmarks(tool_name, display_name, color, binary, operations, da
         operations: dict of {operation_name: build_cmd(binary, files, tmp_dir) -> list[str]}
         dataset_key: Key in DATASETS dict
         dataset_name: Short name for dataset (e.g. "svedala")
-        report_checks: optional checks of status and stdout by operation, e.g. cimgo validation
+        report_checks: {operation_name: check(result)} if exit code 0 alone does not say that it worked, e.g. cimgo validate
         tags: Capability/language tags for site filtering ("cli" always included)
     """
     import inspect
@@ -130,8 +131,8 @@ def create_cli_benchmarks(tool_name, display_name, color, binary, operations, da
             with tempfile.TemporaryDirectory() as tmp:
                 cmd = build_cmd(binary, dataset_files, Path(tmp))
                 check_report = (report_checks or {}).get(operation)
-                peak_mb = run_command(cmd, check_report, memory=True)
-                benchmark(run_command, cmd, check_report)
+                peak_mb, code = checked_run(cmd, check_report)
+                benchmark(run_command, cmd, code)
 
             benchmark.extra_info["tool_type"] = "cli"
             benchmark.extra_info["tags"] = tags
