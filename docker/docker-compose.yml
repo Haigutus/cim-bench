@@ -172,6 +172,16 @@ services:
     image: cim-bench/cimoxide:latest
     command: pytest cimoxide_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/cimoxide_realgrid_benchmark.json
 
+  cimhare-svedala:
+    <<: *common
+    image: cim-bench/cimhare:latest
+    command: pytest cimhare_svedala_benchmark.py --benchmark-only --benchmark-json=/output/cimhare_svedala_benchmark.json
+
+  cimhare-realgrid:
+    <<: *common
+    image: cim-bench/cimhare:latest
+    command: pytest cimhare_realgrid_benchmark.py --benchmark-only --benchmark-json=/output/cimhare_realgrid_benchmark.json
+
   pocket-rdf-svedala:
     <<: *common
     profiles: [cli]
@@ -289,6 +299,14 @@ services:
       SHACL_TOOL: cimoxide
       PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
     command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/cimoxide_validation_benchmark.json
+
+  cimhare-validation:
+    <<: *validation
+    image: cim-bench/cimhare:latest
+    environment:
+      SHACL_TOOL: cimhare
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/cimhare_validation_benchmark.json
 
   pyshacl-validation:
     <<: *validation
