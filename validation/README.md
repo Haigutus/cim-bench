@@ -126,8 +126,9 @@ validate.
   them is not part of any time.
 - **Not timed:** a first round as warm-up, the start of Python, the JVM and the engine's libraries.
 - **Threads:** all 24 of the machine. RDF4J, CimPal, fastrdf and triplets use several, GraphDB's free license only one core.
-- **Same [settings](#settings) as in the scenarios.** The published times of triplets, CimPal, RDF4J and Jena are from
-  30 December 2026. The others are from 28 December, their settings did not change.
+- **Same [settings](#settings) as in the scenarios.** The published times of CimPal, RDF4J and Jena are from
+  30 December 2026, those of triplets and rudof from 1 January 2027. The others are from 28 December 2026, their
+  settings did not change.
 
 The whole benchmark takes about 3 hours, 2 of them for pySHACL, and the scenarios about 2.5 hours. To leave pySHACL
 out, name the other engines: `./docker/validation.sh benchmark triplets topbraid fastrdf jena cimpal rdf4j graphdb rudof cimoxide`.
