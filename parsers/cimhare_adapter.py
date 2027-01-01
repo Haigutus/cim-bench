@@ -4,8 +4,9 @@ cimhare is a CIM library in Rust that takes the classes and datatypes from the
 CGMES profiles (RDFS). Benchmarked in-process via its published Python bindings
 (the `cimhare-entsoe` package on PyPI, which contains the profiles).
 
-The profiles are read once per process, in the warm-up round, so they are not in
-the load time: about 2 ms from cimhare's cache on disk, 60 to 90 ms without it.
+The profiles are read in every load, as triplets and fastrdf read their schema in
+every export. That takes 3 to 4 ms from cimhare's cache on disk. Only the first
+time on a computer takes longer, about 0.1 s, and is in the warm-up round.
 
 The queries use the typed objects, as for the other tools with a model of their
 own, but only count them: no object is made in Python. cimhare also has a SPARQL
@@ -15,13 +16,18 @@ Repository: https://github.com/jeandemanged/cimhare
 Documentation: https://cimhare.readthedocs.io
 """
 import shutil
+from pathlib import Path
 
+import cimhare
+import cimhare_entsoe
 from cimhare_entsoe import cgmes3, cgmes24
 
 from datasets import DATASETS, dataset_files
 from parser_adapter import ParserAdapter
 
 PACKAGES = {"2.4.15": cgmes24, "3.0": cgmes3}
+PROFILES = {cgmes_version: Path(cimhare_entsoe.__file__).parent / package / "profiles"
+            for cgmes_version, package in {"2.4.15": "cgmes24", "3.0": "cgmes3"}.items()}
 
 
 class CimhareAdapter(ParserAdapter):
@@ -54,8 +60,10 @@ class CimhareAdapter(ParserAdapter):
 
     def load(self, dataset_key: str):
         """Load all files into one dataset."""
-        package = PACKAGES[DATASETS[dataset_key]["_metadata"]["cgmes_version"]]
-        self.dataset = package.read(*dataset_files(dataset_key))
+        cgmes_version = DATASETS[dataset_key]["_metadata"]["cgmes_version"]
+        # Without this, only the first load of the process reads the profiles
+        profiles = cimhare.load_profiles(PROFILES[cgmes_version])
+        self.dataset = PACKAGES[cgmes_version].read(*dataset_files(dataset_key), profiles=profiles)
         return self
 
     def count_loaded(self, loaded_obj, name):

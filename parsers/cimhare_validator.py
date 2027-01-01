@@ -6,16 +6,11 @@ with the package cimhare-entsoe. The class hierarchy is that of the profiles too
 """
 
 from importlib.metadata import version
-from pathlib import Path
 
 import cimhare
-import cimhare_entsoe
 
-from cimhare_adapter import CimhareAdapter
+from cimhare_adapter import PROFILES, CimhareAdapter
 from shacl_validator import ShaclValidator
-
-PROFILES = {cgmes_version: Path(cimhare_entsoe.__file__).parent / package / "profiles"
-            for cgmes_version, package in {"2.4.15": "cgmes24", "3.0": "cgmes3"}.items()}
 
 
 def term(value):
