@@ -40,7 +40,7 @@ class RudofAdapter(SparqlAdapter):
         self.cim_namespace = cim_namespace(dataset_key)
         self.rudof = Rudof(RudofConfig())
         for path in dataset_files(dataset_key):
-            # rudof 0.3.50 does not use the argument "base" for RDF/XML, only xml:base in the text
+            # rudof 0.3.57 does not use the argument "base" for RDF/XML, only xml:base in the text
             text = path.read_text(encoding="utf-8").replace("<rdf:RDF", f'<rdf:RDF xml:base="{BASE_IRI}"', 1)
             # Strict: stop at an error, do not skip what follows it
             self.rudof.read_data(text, format=RDFFormat.RdfXml, reader_mode=ReaderMode.Strict, merge=True)

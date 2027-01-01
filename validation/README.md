@@ -81,7 +81,7 @@ A benchmark usually times the same model again and again, but nobody validates l
 - **The time is from the run with the median total**, so its steps add up. The reports also show the fastest and slowest.
   The JSON files say how many CPUs other programs used meanwhile (`other_cpus`, not exact, so it can be just below 0).
 - **RealGrid EQ is timed in one process per number of cores**, so small differences between them can be chance: rudof
-  needs 12.8 seconds with 8 cores, and 11.8 with 4.
+  needs 12.5 seconds with 8 cores, and 11.8 with 4.
 - **More cores help an engine that checks several rules at the same time.** Jena and TopBraid check one shape after the
   other. CimPal gives every shape to a pool of threads, and each thread runs Jena's engine. For Svedala, without
   loading, Jena takes 0.93, 0.92 and 0.90 seconds with 2, 4 and 8 cores, and CimPal 0.50, 0.32 and 0.24. With one
@@ -143,7 +143,7 @@ out, name the other engines: `./docker/validation.sh benchmark triplets topbraid
 | CimPal 2026.10.30.3 | 5 of 5, 53 of 59 | Has the engine of Apache Jena 6.2.0, so the same results as Jena, but checks the shapes in parallel. With one thread it takes as long as Jena. It contains TopBraid too, but does not validate with it. Timed is `validateJenaTargetShapes()`, the part of its library that does this. Needs Java 25 |
 | Eclipse RDF4J 6.1.0 | 4 of 5, 58 of 59 | Finds every violation, but reports two equal results once. Rejects the shapes as published. It gets them without name, description, group and order of node shapes, which do not influence a validation; removing them is in its time. Needs Java 25 |
 | GraphDB 10.8.14 | 4 of 5, 52 of 59 | Has the engine of RDF4J 4.3, with the same two differences. Also does not run a SPARQL rule of a property without a value |
-| rudof 0.3.50 | 5 of 5, 50 of 59 | The 9 others are whole models. There it misses the results of two rules, `PROF10-EQ` and `All-DanglingReferences`: 3 to 7 results per area, 23 of 4,496 in the common grid model |
+| rudof 0.3.57 | 5 of 5, 50 of 59 | The 9 others are whole models. There it misses the results of two rules, `PROF10-EQ` and `All-DanglingReferences`: 3 to 7 results per area, 23 of 4,496 in the common grid model |
 | triplets 0.3.2 | 5 of 5, 57 of 59 | The 2 others contain a URI that starts with a space ([relicapgrid#429](https://github.com/entsoe/relicapgrid/issues/429)). triplets reports it, the reference does not. It does not run up to 6 rules per entry, for difference models and `Statements`, and lists them itself; the reports show how many. None of them has results here |
 | cimoxide 0.8.1 | not possible, 35 of 59 | Runs its own version of most rules, written in Rust, and only the SPARQL rules from ENTSO-E's files. So its time is not for the same work. 5 of the 35 have results. Has no rules for CGMES 2.4.15. [By choice](https://github.com/m-mirz/cimoxide#upstream-shacl-ttl-defects) it runs the faulty `SvStatus` rule on one file only: all 2,195 results that it misses in Svedala are of this rule. It also does not run the mRID rule on every object of an SSH file. Reports an object once per rule, also when two shape files have the same rule. Names the object with a broken reference, the others name the missing object |
 
