@@ -2,6 +2,8 @@
 """Generate performance comparison graphs from benchmark results."""
 
 import sys
+from statistics import mean
+
 import matplotlib.pyplot as plt
 import matplotlib
 from pathlib import Path
@@ -482,7 +484,7 @@ def plot_cores_and_size(charts, output_dir):
     low, high, ticks = log_axis([seconds for models in rows.values() for times, _ in models for seconds in times])
     height = 2.6 + 0.8 * len(rows)
     fig, ax = plt.subplots(figsize=(10.8, height))
-    fig.subplots_adjust(left=0.32, right=0.97, top=1 - 1.45 / height, bottom=1.1 / height)
+    fig.subplots_adjust(left=0.32, right=0.87, top=1 - 1.45 / height, bottom=1.1 / height)
     ax.set(xscale="log", xlim=(low, high), ylim=(len(rows) - 0.5, -0.5), yticks=[])
     ax.set_xticks(ticks, [f"{tick:g} s" for tick in ticks])
     ax.minorticks_off()
@@ -493,11 +495,11 @@ def plot_cores_and_size(charts, output_dir):
     beside = {"transform": ax.get_yaxis_transform(), "va": "center"}
     for y, (tool, models) in enumerate(rows.items()):
         shade = "#f6f8fa" if y % 2 == 0 else "white"
-        ax.axhspan(y - 0.5, y + 0.5, xmin=-0.46, xmax=1.02, color=shade, zorder=0, clip_on=False)
+        ax.axhspan(y - 0.5, y + 0.5, xmin=-0.53, xmax=1.2, color=shade, zorder=0, clip_on=False)
         every = [seconds for times, _ in models for seconds in times]
         ax.plot([min(every), max(every)], [y + 0.14] * 2, color="#b9b9b9", linewidth=2, zorder=2)
         # Two groups of dots close to each other: their texts go away from each other
-        close = len(models) > 1 and min(models[1][0]) < 1.5 * max(models[0][0])
+        close = len(models) > 1 and min(models[1][0]) < 2.2 * max(models[0][0])
         for i, (times, colors) in enumerate(models):
             for seconds, color in zip(times, colors):
                 ax.plot(seconds, y + 0.14, "o", markersize=11, color=color, markeredgecolor="white", zorder=3)
@@ -507,8 +509,11 @@ def plot_cores_and_size(charts, output_dir):
             ax.text(at, y - 0.24, f"{times[0]:.2f} → {times[-1]:.2f} s", ha=side, va="center", fontsize=10.5,
                     bbox={"facecolor": shade, "edgecolor": "none", "pad": 0.5}, zorder=2.5)
         text = [part + f" in {labels[0]}" * (len(labels) < len(models)) for part, labels in notes.get(tool, {}).items()]
-        ax.text(-0.45, y - 0.13 * len(text), tool, fontsize=13, fontweight="bold", **beside)
-        ax.text(-0.45, y + 0.2, "\n".join(text), fontsize=9, color="#59636e", **beside)
+        ax.text(-0.52, y - 0.13 * len(text), tool, fontsize=13, fontweight="bold", **beside)
+        ax.text(-0.52, y + 0.2, "\n".join(text), fontsize=9, color="#59636e", **beside)
+        gain = mean(times[0] / times[-1] for times, _ in models)
+        ax.text(1.18, y, f"{gain:.1f} ×", ha="right", fontsize=17, fontweight="bold", **beside)
+    ax.text(1.18, -0.7, f"average gain,\n{cores[0]} → {cores[-1]} cores", ha="right", fontsize=10, color="#59636e", **beside)
     for i, (chart, colors) in enumerate(zip(charts, MODEL_COLORS)):
         fig.text(0.024 + 0.46 * i, 1 - 0.68 / height, f"{chart['label']}: {chart['triples']:,} triples", fontsize=11, va="center")
         dots = [plt.Line2D([], [], marker="o", linewidth=0, markersize=10, color=color) for color in colors[:len(cores)]]
