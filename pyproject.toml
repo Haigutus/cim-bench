@@ -15,6 +15,7 @@ dependencies = [
     "oxrdflib>=0.5.0",
     "cimoxide>=0.8.1",
     "cimhare-entsoe>=0.3.0",
+    "powerio>=0.12.10",
     "fastrdf>=0.36",
     "pyrudof>=0.3.50",
 ]
@@ -26,6 +27,7 @@ exclude-newer = "P7D"
 certifi = false  # eMudhra CA compromise (GHSA-hq85-5cpj-mr62) needs certifi>=2026.10.19 inside the cooldown
 cimhare = false  # 0.3.0 is from 2026-12-31, inside the cooldown
 cimhare-entsoe = false
+powerio = false  # 0.12.10 is from 2026-12-31, inside the cooldown
 
 [project.optional-dependencies]
 visualization = [
