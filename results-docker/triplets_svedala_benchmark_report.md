@@ -13,11 +13,11 @@
 
 ### Triplets Load Svedala
 
-- **Mean time**: 9.6 ms
-- **Min time**: 8.9 ms
-- **Max time**: 11.0 ms
-- **Std dev**: 515.3 μs
-- **Rounds**: 32
+- **Mean time**: 8.4 ms
+- **Min time**: 7.7 ms
+- **Max time**: 10.1 ms
+- **Std dev**: 457.0 μs
+- **Rounds**: 52
 
 **Metrics**:
 - Library: triplets
@@ -25,7 +25,7 @@
 - Display Name: triplets
 - Color: #1f77b4
 - Tags: ['parser', 'serializer', 'validator', 'query', 'python']
-- Library Version: 0.3.0
+- Library Version: 0.3.2
 - Library Dependencies: {'pandas': '3.1.2', 'lxml': '6.2.1', 'polars': '2.2.0', 'pyarrow': '25.0.1'}
 - Dataset Size Mb: 7.3
 - Cgmes Version: 3.0
@@ -36,16 +36,16 @@
 - Loads: 73
 - Substations: 57
 - Triplets Count: 95539
-- Memory Mb: 40.6
-- Peak Memory Mb: 40.6
+- Memory Mb: 40.9
+- Peak Memory Mb: 40.9
 
 ### Triplets Get Lines
 
-- **Mean time**: 4.3 ms
-- **Min time**: 3.8 ms
-- **Max time**: 6.2 ms
-- **Std dev**: 400.5 μs
-- **Rounds**: 164
+- **Mean time**: 4.1 ms
+- **Min time**: 3.7 ms
+- **Max time**: 5.1 ms
+- **Std dev**: 254.6 μs
+- **Rounds**: 189
 
 **Metrics**:
 - Library: triplets
@@ -58,10 +58,10 @@
 ### Triplets Get Generators
 
 - **Mean time**: 1.6 ms
-- **Min time**: 1.1 ms
-- **Max time**: 5.5 ms
-- **Std dev**: 308.1 μs
-- **Rounds**: 637
+- **Min time**: 1.2 ms
+- **Max time**: 3.1 ms
+- **Std dev**: 250.5 μs
+- **Rounds**: 645
 
 **Metrics**:
 - Library: triplets
@@ -73,11 +73,11 @@
 
 ### Triplets Get Loads
 
-- **Mean time**: 2.1 ms
+- **Mean time**: 2.0 ms
 - **Min time**: 1.5 ms
-- **Max time**: 5.4 ms
-- **Std dev**: 381.7 μs
-- **Rounds**: 404
+- **Max time**: 3.3 ms
+- **Std dev**: 285.4 μs
+- **Rounds**: 424
 
 **Metrics**:
 - Library: triplets
@@ -90,10 +90,10 @@
 ### Triplets Get Substations
 
 - **Mean time**: 1.2 ms
-- **Min time**: 887.0 μs
-- **Max time**: 3.6 ms
-- **Std dev**: 210.9 μs
-- **Rounds**: 968
+- **Min time**: 862.6 μs
+- **Max time**: 2.4 ms
+- **Std dev**: 175.3 μs
+- **Rounds**: 781
 
 **Metrics**:
 - Library: triplets
@@ -105,10 +105,10 @@
 
 ### Triplets Export Svedala
 
-- **Mean time**: 56.8 ms
-- **Min time**: 53.1 ms
-- **Max time**: 73.3 ms
-- **Std dev**: 4.9 ms
+- **Mean time**: 64.3 ms
+- **Min time**: 59.8 ms
+- **Max time**: 79.7 ms
+- **Std dev**: 5.2 ms
 - **Rounds**: 16
 
 **Metrics**:
