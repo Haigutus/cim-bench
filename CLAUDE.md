@@ -231,7 +231,7 @@ podman build -f docker/tools/triplets.dockerfile -t cim-bench/triplets:latest .
 
 **CLI-only tools** (no library API, e.g. cimgo, cimd, pocket-rdf) use `benchmarks/cli_benchmark_template.py` instead of the adapter interface: each CLI operation becomes one timed subprocess test with peak-RSS measurement (`parsers/subprocess_memory.py`). Their results are tagged `extra_info["tool_type"] = "cli"` and form a **separate benchmark family**: separate `cli_*.svg` graphs and a separate comparison section, never mixed with in-process library numbers (a subprocess includes full process lifecycle and cannot be compared fairly). They are **disabled by default**: their compose services carry `profiles: [cli]`, so `setup.sh` and `run_benchmark.sh` skip them, and `run_benchmarks.sh` skips every file that uses the CLI template. Run one with `./docker/run_single.sh {tool} {dataset}`.
 
-**SHACL validation** is a third family (`extra_info["tool_type"] = "validation"`), with its own data, engines and command: `./docker/validation.sh` (see `validation/README.md`). `benchmarks/shacl_validation.py` times all entries and compares their results, `benchmarks/validation_scenarios.py` times how an engine is used (one-off process, warm service with a new model, more cores). An engine is a `Validator` class in `parsers/{tool}_validator.py` (interface: `parsers/shacl_validator.py`) plus a `{tool}-validation` service with `profiles: [validation]`. The manifests `validation/*.ttl` and the reports in `validation/expected/` are generated, do not edit them. An engine that finds other results than the manifest is not a failing test: the reports show the difference next to its time.
+**SHACL validation** is a third family (`extra_info["tool_type"] = "validation"`), with its own data, engines and command: `./docker/validation.sh` (see `validation/README.md`). `benchmarks/shacl_validation.py` times all entries and compares their results, `benchmarks/validation_scenarios.py` times how an engine is used (one-off process, warm service with a new model, more cores). An engine is a `Validator` class in `parsers/{tool}_validator.py` (interface: `parsers/shacl_validator.py`) plus a `{tool}-validation` service with `profiles: [validation]`. The manifests `validation/*.ttl` and the reports in `validation/expected/` are generated, do not edit them. The rule about caches and schemas (see "Rules for `load()`") also holds here. Only the service and scaling scenarios keep schema and rules, because that is what they measure. An engine that finds other results than the manifest is not a failing test: the reports show the difference next to its time.
 
 ### Container Image Sizes
 
@@ -305,6 +305,13 @@ It is the timed call, so it must do the same work for every tool:
   (`BASE_IRI`), because EQ says `rdf:ID="_x"` and SSH `rdf:about="#_x"`
 - **Keep state on `self`, return `self`.** The harness makes a new adapter for
   every round, so nothing is left over from the round before
+- **Start without the tool's caches.** A schema file that the tool needs (RDFS,
+  JSON) is read again in every round and is part of the time, in `load()` or in
+  `export()`, where the tool needs it. Switch off what the tool keeps from an
+  earlier round, in memory or on disk, or clear it in `__init__`, which is not
+  timed. The process itself is warm: libraries are imported and the JIT has run
+  once. Classes generated from a schema are open, see #53. If a tool cannot
+  follow this, say so in the README
 - If the tool cannot load every file, raise `IncompleteLoadError` with the
   reason. The benchmark is then skipped
 

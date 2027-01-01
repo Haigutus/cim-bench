@@ -319,6 +319,7 @@ def scaling_charts(tools):
         list of dict: one for each model that was timed with several numbers of cores.
         rows: (tool, [texts below its name], [seconds for each number of cores]), fastest with the most cores first.
         without: tool -> why it has no time
+        triples: size of the model
     """
     records = scenario_records(tools, "scaling")
     charts = []
@@ -337,6 +338,7 @@ def scaling_charts(tools):
                 without[tool] = reasons[0]
         if rows:
             charts.append({"label": label, "cores": cores, "rows": sorted(rows, key=lambda row: row[2][-1]), "without": without,
+                           "triples": records[label, cores[0]][0][1]["triples"],
                            "file": f"validation_scaling_{re.sub(r'[^a-z0-9]+', '_', label.lower())}.svg"})
     return charts
 
