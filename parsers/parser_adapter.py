@@ -98,7 +98,8 @@ class ParserAdapter(ABC):
 
         This call is timed. Get the files from datasets.dataset_files(), which
         are already unpacked, and do nothing here that a user of the tool would
-        not do.
+        not do. If the tool needs a schema, read it here in every call, without
+        a cache from an earlier one.
 
         Args:
             dataset_key: Key in DATASETS dict (e.g., "svedala_igm_cgmes_3")
