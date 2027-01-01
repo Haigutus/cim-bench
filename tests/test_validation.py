@@ -142,7 +142,7 @@ def test_time_of_a_scenario_is_from_one_run():
 
 def test_scenario_tables(tmp_path):
     def record(scenario, cores, label, seconds, missing=0, **more):
-        return {"scenario": scenario, "cores": cores, "label": label, "time": seconds, "expected_results": 7,
+        return {"scenario": scenario, "cores": cores, "label": label, "time": seconds, "expected_results": 7, "triples": 1000,
                 "totals": [seconds], "steps": {"load": 0.5, "compile": 0, "validate": seconds - 0.5}, "peak_memory_mb": 1234,
                 "missing_results": missing, "extra_results": 0, "skipped_rules": 0, **more}
 
