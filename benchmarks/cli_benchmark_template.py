@@ -7,7 +7,7 @@ Their results are tagged extra_info["tool_type"] = "cli" so reports and
 graphs keep them in a separate family (not comparable with libraries).
 
 Usage in benchmark file:
-    from cimgo_adapter import DISPLAY_NAME, COLOR, get_cimgo_bin, validate_cmd, convert_cmd
+    from cimgo_adapter import DISPLAY_NAME, COLOR, check_validation, get_cimgo_bin, validate_cmd, convert_cmd
     from cli_benchmark_template import create_cli_benchmarks
 
     create_cli_benchmarks(
@@ -16,6 +16,7 @@ Usage in benchmark file:
         color=COLOR,
         binary=get_cimgo_bin(),
         operations={"validate": validate_cmd, "convert": convert_cmd},
+        report_checks={"validate": check_validation},
         dataset_key="svedala_igm_cgmes_3",
         dataset_name="svedala",
     )
@@ -66,13 +67,32 @@ def get_binary_version(binary):
         return None
 
 
-def run_command(cmd):
-    """Run a CLI command, discarding output (return code intentionally ignored:
-    e.g. `cimgo validate` exits 1 when violations are found)."""
-    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def checked_run(cmd, check_report=None):
+    """One run before the timing: measure its peak memory, and check its exit code or its report.
+
+    Returns:
+        (peak RSS in MB, exit code)
+    """
+    with tempfile.TemporaryFile() as output:  # a pipe that nobody reads would block the tool
+        peak_mb, code = measure_peak_rss_mb(cmd, stdout=output)
+        output.seek(0)
+        result = subprocess.CompletedProcess(cmd, code, output.read())
+    if check_report:
+        check_report(result)
+    else:
+        result.check_returncode()
+    return peak_mb, code
 
 
-def create_cli_benchmarks(tool_name, display_name, color, binary, operations, dataset_key, dataset_name, tags=None):
+def run_command(cmd, expected_code=0):
+    """The timed call. Only the exit code is checked, reading a report would be part of the time."""
+    code = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+    if code != expected_code:
+        raise subprocess.CalledProcessError(code, cmd)
+
+
+def create_cli_benchmarks(tool_name, display_name, color, binary, operations, dataset_key, dataset_name, tags=None,
+                          report_checks=None):
     """
     Create one benchmark test per CLI operation and inject them into the
     caller's module namespace (mirrors benchmark_template.create_benchmarks).
@@ -85,6 +105,7 @@ def create_cli_benchmarks(tool_name, display_name, color, binary, operations, da
         operations: dict of {operation_name: build_cmd(binary, files, tmp_dir) -> list[str]}
         dataset_key: Key in DATASETS dict
         dataset_name: Short name for dataset (e.g. "svedala")
+        report_checks: {operation_name: check(result)} if exit code 0 alone does not say that it worked, e.g. cimgo validate
         tags: Capability/language tags for site filtering ("cli" always included)
     """
     import inspect
@@ -109,8 +130,9 @@ def create_cli_benchmarks(tool_name, display_name, color, binary, operations, da
 
             with tempfile.TemporaryDirectory() as tmp:
                 cmd = build_cmd(binary, dataset_files, Path(tmp))
-                peak_mb = measure_peak_rss_mb(cmd)
-                benchmark(run_command, cmd)
+                check_report = (report_checks or {}).get(operation)
+                peak_mb, code = checked_run(cmd, check_report)
+                benchmark(run_command, cmd, code)
 
             benchmark.extra_info["tool_type"] = "cli"
             benchmark.extra_info["tags"] = tags
