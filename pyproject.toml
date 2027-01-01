@@ -27,7 +27,7 @@ exclude-newer = "P7D"
 certifi = false  # eMudhra CA compromise (GHSA-hq85-5cpj-mr62) needs certifi>=2026.10.19 inside the cooldown
 cimhare = false  # 0.3.0 is from 2026-12-31, inside the cooldown
 cimhare-entsoe = false
-powerio = false  # 0.12.10 introduces CimProfiles and is inside the seven-day cooldown
+powerio = false  # 0.12.10 is from 2026-12-31, inside the cooldown
 
 [project.optional-dependencies]
 visualization = [
