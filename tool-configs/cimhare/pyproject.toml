@@ -5,6 +5,7 @@ requires-python = "==3.14.*"
 dependencies = [
     "cimhare-entsoe==0.3.0",
     "cimhare==0.3.0",  # the engine
+    "pyarrow==27.0.0",  # for to_arrow()
     "pytest==9.2.0",
     "pytest-benchmark==5.3.1",
     "psutil==7.2.2",

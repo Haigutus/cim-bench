@@ -1,5 +1,8 @@
 # SHACL validation
 
+The goal of each test, next to the other tests of this benchmark, is in the
+[main README](../README.md#what-each-test-measures). Here are the details.
+
 How fast do SHACL engines validate CGMES data against ENTSO-E's official shapes, and do they
 find the same violations? The manifests here say which data is validated against which shapes,
 and what an engine must find. Their format is based on the

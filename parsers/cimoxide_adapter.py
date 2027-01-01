@@ -4,10 +4,9 @@ cimoxide is a Rust CGMES parser with typed structs generated from ENTSO-E
 RDF/SHACL schemas, plus SHACL/SPARQL validation. Benchmarked in-process via
 its published PyO3 bindings (the `cimoxide` package on PyPI).
 
-The queries use the typed objects, as for the other tools with a model of their
-own, but only count them: cimoxide keeps an index of the classes, so no object
-is made in Python. cimoxide also has a SPARQL engine, but there PowSyBl's lines
-query takes more than ten minutes on RealGrid (version 0.8.1).
+The queries return the typed objects as dicts with all their values. cimoxide also
+has a SPARQL engine, but there PowSyBl's lines query takes more than ten minutes on
+RealGrid (version 0.8.1).
 
 Repository: https://github.com/m-mirz/cimoxide
 """
@@ -62,17 +61,17 @@ class CimoxideAdapter(ParserAdapter):
     def get_load_metrics(self, loaded_obj):
         return {"objects": len(loaded_obj.dataset)}
 
-    def get_lines_count(self, loaded_obj):
-        return loaded_obj.dataset.count_type("ACLineSegment")
+    def get_lines(self, loaded_obj):
+        return [loaded_obj.dataset.get_type("ACLineSegment")]
 
-    def get_generators_count(self, loaded_obj):
-        return loaded_obj.dataset.count_type("SynchronousMachine")
+    def get_generators(self, loaded_obj):
+        return [loaded_obj.dataset.get_type("SynchronousMachine")]
 
-    def get_loads_count(self, loaded_obj):
-        return sum(loaded_obj.dataset.count_type(name) for name in LOAD_CLASSES)
+    def get_loads(self, loaded_obj):
+        return [loaded_obj.dataset.get_type(name) for name in LOAD_CLASSES]
 
-    def get_substations_count(self, loaded_obj):
-        return loaded_obj.dataset.count_type("Substation")
+    def get_substations(self, loaded_obj):
+        return [loaded_obj.dataset.get_type("Substation")]
 
     def export(self, loaded_obj, output_path):
         """Write everything to one RDF/XML file.

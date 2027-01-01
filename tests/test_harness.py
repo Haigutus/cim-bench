@@ -10,6 +10,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parent.parent
 FAKE_TOOL = Path(__file__).parent / "fake_tool"
 sys.path[:0] = [str(ROOT / "parsers"), str(ROOT / "benchmarks")]
@@ -43,6 +45,7 @@ def test_complete_load_is_recorded(tmp_path):
     assert records["test_fake_export_tiny"]["exported_counts"] == {
         "ACLineSegment.r": 1, "EnergyConsumer.p": 1, "enumeration values": 1}
     assert records["test_fake_export_tiny"]["export_differences"] == {}
+    assert records["test_fake_get_lines"]["checked"] == {"ACLineSegment.r": 1, "sum of ACLineSegment.r": 1}
     assert len(records) == 6
 
 
@@ -59,8 +62,9 @@ def test_failed_memory_measurement_leaves_no_load_time(tmp_path):
     assert "test_fake_load_tiny" not in records  # and not a load with 0 MB
 
 
-def test_wrong_row_count_leaves_no_query_time(tmp_path):
-    code, records = run_fake_tool(tmp_path, FAKE_EXTRA_ROWS="8")
+@pytest.mark.parametrize("wrong", [{"FAKE_EXTRA_TABLES": "8"}, {"FAKE_TOTAL": "2"}])
+def test_wrong_rows_or_total_leave_no_query_time(tmp_path, wrong):
+    code, records = run_fake_tool(tmp_path, **wrong)
     assert code == 1
     assert "test_fake_get_lines" not in records
     assert "test_fake_load_tiny" in records

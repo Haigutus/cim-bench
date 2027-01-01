@@ -76,6 +76,18 @@ def count_objects(paths, names):
     return {name: len(set().union(*seen[name].values())) for name in names}
 
 
+def sum_values(paths, names):
+    """Returns: dict property ("ACLineSegment.r") -> sum of its values over all files, with three decimals."""
+    totals = dict.fromkeys(names, 0)
+    for path in paths:
+        for _, stream in _xml_streams(path):
+            for _, element in iterparse(stream):
+                if (name := element.tag.split("}")[-1]) in totals:
+                    totals[name] += float(element.text)
+                element.clear()
+    return {name: round(total, 3) for name, total in totals.items()}
+
+
 def count_triples(paths):
     """Number of distinct triples in CIM XML files: one per object and class, one per value."""
     triples = set()

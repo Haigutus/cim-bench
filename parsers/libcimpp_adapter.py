@@ -40,17 +40,20 @@ class LibCIMppAdapter(ParserAdapter):
     def count_loaded(self, loaded_obj, name):
         return loaded_obj.benchmark.count(name)
 
-    def get_lines_count(self, loaded_obj):
-        return loaded_obj.benchmark.count("ACLineSegment")
+    def get_lines(self, loaded_obj):
+        return [loaded_obj.benchmark.read("ACLineSegment")]
 
-    def get_generators_count(self, loaded_obj):
-        return loaded_obj.benchmark.count("SynchronousMachine")
+    def get_generators(self, loaded_obj):
+        return [loaded_obj.benchmark.read("SynchronousMachine")]
 
-    def get_loads_count(self, loaded_obj):
-        return loaded_obj.benchmark.count("EnergyConsumer")
+    def get_loads(self, loaded_obj):
+        return [loaded_obj.benchmark.read("EnergyConsumer")]
 
-    def get_substations_count(self, loaded_obj):
-        return loaded_obj.benchmark.count("Substation")
+    def get_substations(self, loaded_obj):
+        return [loaded_obj.benchmark.read("Substation")]
+
+    def get_values(self, table, name):
+        return [record.get(name) for record in table.records]
 
     def export(self, loaded_obj, output_path):
         """Export one RDF/XML file per profile."""

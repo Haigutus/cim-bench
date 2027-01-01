@@ -20,6 +20,8 @@ _RELICAPGRID = _ROOT / "data" / "relicapgrid" / "Instance" / "Grid"
 # file that was not loaded shows as 0. A name without a dot counts the distinct
 # objects of a class; SynchronousMachine is in EQ and in SSH, so a load that
 # does not merge the files shows as twice the number.
+# "totals" are the sums of all values of a property, with three decimals. The
+# results of the queries are checked against them.
 DATASETS = {
     "svedala_igm_cgmes_3": {
         "EQ": _RELICAPGRID / "IGM_Svedala" / "20220615T2230Z__Svedala_EQ_1.xml",
@@ -42,6 +44,7 @@ DATASETS = {
                 "SynchronousMachine": 39,          # EQ + SSH
                 "Substation": 57,                  # EQ + COMMON
             },
+            "totals": {"ACLineSegment.r": 296.098, "RotatingMachine.ratedS": 18468},
         },
     },
     "realgrid_cgmes_2_4": {
@@ -61,6 +64,7 @@ DATASETS = {
                 "SynchronousMachine": 1347,         # EQ + SSH
                 "Substation": 4875,                 # EQ
             },
+            "totals": {"ACLineSegment.r": 10431.004, "RotatingMachine.ratedS": 148892.265},
         },
     },
 }

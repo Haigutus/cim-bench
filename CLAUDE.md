@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **cim-bench** is a performance benchmarking suite for CIM (Common Information Model) parsers and serializers. It measures load time, memory usage, and query performance of different libraries parsing CGMES (Common Grid Model Exchange Standard) XML/RDF files.
 
+The goal of every test, what it times and what is checked afterwards is in one place: the table ["What each test measures"](README.md#what-each-test-measures) in the README. Update it when a test changes.
+
 ## Architecture
 
 ### Adapter Pattern (Core Design)
@@ -13,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The codebase uses an adapter pattern to standardize benchmarking across different parsers:
 
 1. **`parsers/parser_adapter.py`**: Abstract interface all parsers must implement
-   - `load()`, `count_loaded()`, `get_lines_count()`, etc.
+   - `load()`, `count_loaded()`, `get_lines()`, `get_values()`, etc.
    - `get_display_name()`, `get_color()`: Return display name and color for graphs
 
 2. **Parser adapters** (e.g., `pypowsybl_adapter.py`, `triplets_adapter.py`):
@@ -26,7 +28,7 @@ The codebase uses an adapter pattern to standardize benchmarking across differen
    - `create_benchmarks()` injects tests into caller's module namespace
    - Embeds display_name and color from adapter into JSON extra_info
    - Creates 1 load test, 4 query tests, and 1 export test if the adapter has `export()`
-   - Checks every load and query against the dataset's expected counts; a wrong result leaves no timing
+   - Checks every load and query against the dataset's expected counts and totals; a wrong result leaves no timing
 
 4. **Individual benchmark files** (~15 lines each):
    ```python
@@ -282,15 +284,20 @@ class CimpyAdapter(ParserAdapter):
         """Used by the harness to check that everything was loaded."""
         # name is a class ("Substation") or a property ("SvVoltage.v")
 
-    def get_lines_count(self, loaded_obj):
-        """Timed query. Also get_generators_count, get_loads_count, get_substations_count."""
+    def get_lines(self, loaded_obj):
+        """Timed query, returns a list of tables. Also get_generators, get_loads, get_substations."""
+        return [self.model.to_dataframe("ACLineSegment")]
+
+    def get_values(self, table, name):
+        """One column of such a table, for the check. Not timed."""
+        return table[name].to_list()
 
     # Optional: export(), cleanup(), get_load_metrics(), get_version(), get_dependencies()
 ```
 
 A tool that answers SPARQL extends `SparqlAdapter` (`parsers/sparql_adapter.py`)
-instead. It then needs only `load()` and `count_rows(query)`, and runs exactly
-the same queries as the other SPARQL tools.
+instead. It then needs only `load()`, `select(query)` and `read_value(row, variable)`,
+and runs exactly the same queries as the other SPARQL tools.
 
 #### Rules for `load()`
 
@@ -315,16 +322,34 @@ It is the timed call, so it must do the same work for every tool:
 - If the tool cannot load every file, raise `IncompleteLoadError` with the
   reason. The benchmark is then skipped
 
-#### How a load is checked
+#### Rules for the queries
 
-`parsers/datasets.py` has the `expected` counts of each dataset, one per source
-file and more, counted from the XML itself (`python tools/dataset_truth.py`
-checks them). After the timing the harness compares `count_loaded()` with them.
+The goal is to get the data out of the model, as for an analysis, and not to count it:
+
+- **Return the data of every object, with every property that the tool has of it.** Not
+  a selection: a tool that reads only five values would look faster than the others.
+  SPARQL tools return what PowSyBl's queries ask for
+- **Return finished tables**, in the form that the tool gives its users: a DataFrame,
+  records, or a complete result in Java, .NET or C++. Nothing may be left for later (an
+  iterator, a lazy query), because that work is then not in the time
+- **Do not convert the result**, for example to a DataFrame of another library or from
+  Java to Python. `get_values()` does that for the check, which is not timed
+- If the tool can only count, or a query takes too long, raise `QueryUnsupported` with
+  the reason. The tool then has no time for that query
+
+#### How the results are checked
+
+`parsers/datasets.py` has the `expected` counts and the `totals` of each dataset,
+taken from the XML itself (`python tools/dataset_truth.py` checks them). After the
+timing the harness compares `count_loaded()` with the counts.
 A load that misses something **fails and leaves no timing in the results**. The
-row counts of the queries are checked in the same way.
+rows of a query that have a name (or an ID, if the tool keeps no names) are counted
+and checked in the same way, and its total: the sum of r of the lines, and of ratedS
+of the generators (`totals`).
 
 A tool that converts CIM to a model of its own can count by another rule. It
-lists those names in `NOT_COMPARABLE` with the reason (see
+lists those names in `NOT_COMPARABLE` with the reason (a total is called
+`sum of ACLineSegment.r`; see
 `pypowsybl_adapter.py`). The check then asks for more than 0, and the reason
 goes in the results.
 
@@ -632,7 +657,7 @@ class GraphGenerator:
 ## Important Files
 
 - `benchmarks/benchmark_template.py`: Test generator, timing and checks
-- `parsers/datasets.py`: Dataset files and their expected counts
+- `parsers/datasets.py`: Dataset files, their expected counts and totals
 - `parsers/parser_adapter.py`: Abstract interface with display name/color methods
 - `parsers/sparql_adapter.py`: Queries shared by all SPARQL tools
 - `tools/generate_graphs.py`: Fully automatic graph generation from JSON

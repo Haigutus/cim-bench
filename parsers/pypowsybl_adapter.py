@@ -58,7 +58,7 @@ class PypowsyblAdapter(ParserAdapter):
         """Evidence of each file, as far as it has a place in the network."""
         network = loaded_obj.network
         if name == "ACLineSegment.r":
-            return loaded_obj.get_lines_count(loaded_obj)
+            return sum(len(table) for table in loaded_obj.get_lines(loaded_obj))
         if name == "SynchronousMachine":
             return len(network.get_generators())
         if name == "EnergyConsumer.p":
@@ -73,19 +73,22 @@ class PypowsyblAdapter(ParserAdapter):
     def get_load_metrics(self, loaded_obj):
         return {"buses": len(loaded_obj.network.get_buses())}
 
-    def get_lines_count(self, loaded_obj):
+    def get_lines(self, loaded_obj):
         """Lines, and the dangling lines that a line to the boundary becomes."""
-        network = loaded_obj.network
-        return len(network.get_lines()) + len(network.get_dangling_lines())
+        return [loaded_obj.network.get_lines(), loaded_obj.network.get_dangling_lines()]
 
-    def get_generators_count(self, loaded_obj):
-        return len(loaded_obj.network.get_generators())
+    def get_generators(self, loaded_obj):
+        return [loaded_obj.network.get_generators()]
 
-    def get_loads_count(self, loaded_obj):
-        return len(loaded_obj.network.get_loads())
+    def get_loads(self, loaded_obj):
+        return [loaded_obj.network.get_loads()]
 
-    def get_substations_count(self, loaded_obj):
-        return len(loaded_obj.network.get_substations())
+    def get_substations(self, loaded_obj):
+        return [loaded_obj.network.get_substations()]
+
+    def get_values(self, table, name):
+        column = name.split(".")[-1]
+        return table[{"ratedS": "rated_s"}.get(column, column)].to_list()
 
     def export(self, loaded_obj, output_path):
         """Export the network as CGMES."""

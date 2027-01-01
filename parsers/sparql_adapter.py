@@ -21,25 +21,32 @@ class SparqlAdapter(ParserAdapter):
         return f"PREFIX cim: <{self.cim_namespace}>\n"
 
     @abstractmethod
-    def count_rows(self, query: str) -> int:
-        """Run a SELECT query, read every row, and return how many there were."""
+    def select(self, query: str):
+        """Run a SELECT query and return all rows, in a table that is complete and has a len()."""
 
-    def _run(self, *queries):
-        """Number of rows of all queries together."""
-        return sum(self.count_rows(self.prefixes + query) for query in queries)
+    def read_value(self, row, variable: str):
+        """Value of a variable in a row of select(), as text. Not timed."""
+        return row[variable]
+
+    def get_values(self, table, name):
+        variable = name.split(".")[-1]  # PowSyBl's queries name a variable after its property
+        return [self.read_value(row, variable) for row in table]
+
+    def _select(self, *queries):
+        return [self.select(self.prefixes + query) for query in queries]
 
     def count_loaded(self, loaded_obj, name):
         pattern = f"cim:{name} ?value" if "." in name else f"a cim:{name}"
-        return loaded_obj._run(f"SELECT DISTINCT ?s WHERE {{ ?s {pattern} }}")
+        return len(loaded_obj._select(f"SELECT DISTINCT ?s WHERE {{ ?s {pattern} }}")[0])
 
-    def get_lines_count(self, loaded_obj):
-        return loaded_obj._run(LINES)
+    def get_lines(self, loaded_obj):
+        return loaded_obj._select(LINES)
 
-    def get_generators_count(self, loaded_obj):
-        return loaded_obj._run(*generator_queries(loaded_obj.cim_namespace))
+    def get_generators(self, loaded_obj):
+        return loaded_obj._select(*generator_queries(loaded_obj.cim_namespace))
 
-    def get_loads_count(self, loaded_obj):
-        return loaded_obj._run(LOADS)
+    def get_loads(self, loaded_obj):
+        return loaded_obj._select(LOADS)
 
-    def get_substations_count(self, loaded_obj):
-        return loaded_obj._run(SUBSTATIONS)
+    def get_substations(self, loaded_obj):
+        return loaded_obj._select(SUBSTATIONS)

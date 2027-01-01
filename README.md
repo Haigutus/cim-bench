@@ -20,17 +20,35 @@ CGMES (Common Grid Model Exchange Standard) XML/RDF files, each in its own conta
 ![SHACL Validation With More Cores](results-docker/graphs/validation_scaling_svedala_whole_model.svg)
 ![SHACL Validation With More Cores and a Larger Model](results-docker/graphs/validation_cores_and_size.svg)
 
+### What each test measures
+
+| Test | Goal: the question of a user | What is timed | What is checked afterwards, not timed |
+|---|---|---|---|
+| **Load** | How long until the whole model is ready? | Reading all files of the dataset into one model, from plain XML files on disk. If the tool needs a schema, reading that too | One value per source file is counted and compared with the XML. A tool that misses something gets no times at all |
+| **Memory** | How much memory does the model need? | Not a time. A new process does one load: its memory after the load, and the highest during it | |
+| **Queries**: lines, generators, loads, substations | How fast do I get the data out of the model, for an analysis or to build a network? | Getting the data of all objects, with every property that the tool has of them, as a finished table in the form that the tool gives its users: a DataFrame, records or the rows of a SPARQL query. Counting the objects is not enough | The number of rows with a name, the sum of `r` of all lines, and the sum of `ratedS` of all generators. With a wrong result there is no time |
+| **Export** | How long does it take to write the model as CIM? | Writing the whole model to plain XML files | The values of the load check and the enumeration values, counted in the written files. A difference is shown with a star |
+| **SHACL: all entries** | How fast does an engine validate each model, and does it find the right violations? | Loading the data, loading the shapes, validating. Each step is shown | All results are compared with the expected ones. A difference is shown next to the time |
+| **SHACL: one-off** | I have a model, when do I have the results? | A new process, from its start to the results | The results, as above |
+| **SHACL: service** | A system validates models all day. How long does the next one take? | Loading and validating a new model in a warm process that keeps the rules | The results, as above |
+| **SHACL: more cores** | Do more cores help? | The service with 2, 4 and 8 cores | The results, as above |
+| **CLI tools**, disabled by default | How long does a command take? | The whole process, with its start and its output | The exit code or the report, before the timing |
+
+- **The queries** of triplestores and graph databases (tag `sparql`) are [PowSyBl's own](parsers/powsybl_queries.py), with which it
+  builds a network from CIM. They join more data, for example the terminals of a line. The other tools read their own
+  objects or tables. So compare the times within a group, not across. These queries do not return the power of the loads,
+  and substations have no numbers, so only the names of these two are checked.
+- **A result stays in the language of the tool**, for example in Java. Copying it to Python would mostly measure the
+  bridge between the two.
+- SHACL has more [details of its own](validation/README.md).
+- **Tools without a table of their own:** CIM-Graph has typed Python objects, and its query makes a dict of each one.
+  libcimpp is read with the functions that its own writer uses, and they give every value as text. A program in C++ that
+  reads the numbers directly is faster.
+- **Planned:** a round trip (load, export, load again, compare), to see what gets lost.
+
 ### Measurement notes
 
-> **Query benchmarks retrieve four sets of network data** — lines, generators,
-> loads and substations. Tools with a **native power-system model** (typed
-> objects or DataFrames) return whatever they define for those objects; tools
-> **without one** — triplestores and graph databases, tagged `sparql` — run
-> [PowSyBl's reference network-data queries](parsers/powsybl_queries.py)
-> (from powsybl-core, namespace-bound per CGMES version), i.e. the same
-> retrieval a downstream power-flow tool would issue. The two groups measure
-> different access paths, so compare within a group, not across.
-
+- **All published query times are still from the old test.** There cimoxide, libcimpp, CIM-Graph and VeraGrid only counted their objects, so their times are much too short. Those of RDF4J and GraphDB are too long, because Python read their rows one by one. New times will follow ([#55](https://github.com/Haigutus/cim-bench/issues/55)).
 - **pypowsybl** converts CIM to its own network model. It joins substations that a transformer connects, so it reports 4,791 of the 4,875 substations of RealGrid. All 5,577 voltage levels are there. Its network has no counterpart for base voltages and node references, and has voltages per calculated bus, so these are not compared. For the power of the loads the check is only that it is there.
 - **fastrdf** (until December 2026: maplib) exports CIMXML with its `write_cim_xml()`, one file per profile. What belongs in a file comes from ENTSO-E's profile definitions (RDFS), which are read in every export. No value is lost, but the TP and SV files repeat the names of the terminals from EQ, and every file gets a new header.
 - **rudof** builds an index for queries only when the first query runs. On RealGrid that takes 1.6 s, which is neither in its load time nor in its query times. For RDF/XML it does not use the base IRI that it is given, so the adapter writes it into the first tag of each file, as part of the load. Its lines query takes 228 s on RealGrid and is timed once.
@@ -41,7 +59,7 @@ CGMES (Common Grid Model Exchange Standard) XML/RDF files, each in its own conta
 - **An export that differs from the source** has a star (*) in the export graph and on the site, with the counts that differ. Counted are the same values as after a load, and the enumeration values such as `UnitMultiplier.k`. This does not find every difference.
 - **Memory** is measured in a process that does one load and nothing else. For JVM and .NET tools it includes garbage that is not collected yet.
 - **Every timed round starts without the tool's caches.** A schema file that a tool needs is read again in every round, so it is in the time. The process is warm: libraries are imported, and the compiler of the JVM has seen the code once. Only the SHACL service keeps rules and schema, because that is what it measures. Not in the time yet: the schema classes that CIM-Graph imports in its first load ([#53](https://github.com/Haigutus/cim-bench/issues/53)).
-- **All SPARQL tools run the same query text**: PowSyBl 7.5.1's own queries for lines, machines (generators and condensers), loads and substations. Every engine returns the same number of rows as the XML has objects. The queries are RTE's, under the Mozilla Public License 2.0.
+- **All SPARQL tools run the same query text**: PowSyBl 7.5.1's queries for lines, machines (generators and condensers), loads and substations. Every engine returns the same number of rows as the XML has objects. The queries are RTE's, under the Mozilla Public License 2.0.
 
 ## Parsers/Serializers
 
@@ -51,9 +69,9 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 |--------|----------------|----------|-------------------------|------------------------|---------------------|-----------------|-------|
 | ✅ | **triplets** | Python | Pandas-based RDF parser | pandas DataFrames + lxml | Version-agnostic CIM/CGMES | [triplets](https://github.com/Haigutus/triplets) | Fast loading, low memory, simple API — data extraction, batch processing |
 | ✅ | **pypowsybl** | Python | PowSyBl wrapper (network import/export) | Native network model (Java) | CGMES 2.4.15/3.0 import/export | [powsybl/pypowsybl](https://github.com/powsybl/pypowsybl) | Rich analysis-ready network model — power flow, TSO applications |
-| ✅ | **GridCal/VeraGrid** | Python | Power systems analysis with UI | Custom CGMES parser | CGMES 2.4.15/3.0 import | [SanPen/GridCal](https://github.com/SanPen/GridCal) | Fastest queries (O(1) object access), full circuit model — query-intensive workflows |
+| ✅ | **GridCal/VeraGrid** | Python | Power systems analysis with UI | Custom CGMES parser | CGMES 2.4.15/3.0 import | [SanPen/GridCal](https://github.com/SanPen/GridCal) | Full circuit model with typed objects, which exist after the load — query-intensive workflows |
 | ✅ | **RDFlib** | Python | Generic RDF parser/triple store | Oxigraph (via oxrdflib) | None (generic) | [RDFLib/rdflib](https://github.com/RDFLib/rdflib) | Standard RDF library, flexible SPARQL — baseline for speed/memory comparison |
-| ✅ | **CIMantic Graphs** | Python | In-memory labeled property graph | Typed objects | CIM15–18, custom profiles | [PNNL-CIM-Tools/CIM-Graph](https://github.com/PNNL-CIM-Tools/CIM-Graph) | Sub-microsecond queries, modern typed API — loads all CGMES profiles into one graph since v0.6 |
+| ✅ | **CIMantic Graphs** | Python | In-memory labeled property graph | Typed objects | CIM15–18, custom profiles | [PNNL-CIM-Tools/CIM-Graph](https://github.com/PNNL-CIM-Tools/CIM-Graph) | Modern typed API, values with units — loads all CGMES profiles into one graph since v0.6 |
 | ✅ | **Apache Jena** | Java (JPype) | RDF framework + CIMXML parser | In-memory RDF triples | Generic RDF | [apache/jena](https://github.com/apache/jena) | Generic RDF, lenient UUID handling — semantic web applications |
 | ✅ | **OpenCGMES** | Java (JPype) | Suite for CGMES / CIM RDF parser | Apache Jena (optimized) | CGMES / IEC61970-552 | [SOPTIM/OpenCGMES](https://github.com/SOPTIM/OpenCGMES) | Fast loading, CGMES optimizations, UUID normalization — production systems |
 | ✅ | **PowSyBL CGMES** | Java (JPype) | CGMES model with triplestore | RDF4J triplestore | CGMES 2.4.15/3.0 | [powsybl/powsybl-core](https://github.com/powsybl/powsybl-core) | Fast SPARQL queries, robust triplestore — CGMES analysis, PowSyBl integration |
@@ -85,15 +103,6 @@ Tool versions and performance live in the [generated results](https://haigutus.g
 - 📋 Planned
 - ⏸️ Integrated, disabled by default
 - 🖥️ CLI-only tool — no library/programmatic API
-
-### 📊 Additional Benchmarks
-
-| Test Category | Description | Metrics | Why Important |
-|---------------|-------------|---------|---------------|
-| **Export/Serialization** | Write loaded CIM data back to RDF/XML | Time, file size, memory | Round-trip capability, data export use cases |
-| **Round-trip Fidelity** | Load → Export → Load → Diff check | Time, diff count, data loss % | Data integrity, lossless conversion verification |
-| **SHACL Validation** ([how it works](validation/README.md)) | Validate CIM models against SHACL shapes | Time, violations found, memory | Data quality, CGMES compliance checking |
-| **SPARQL Queries** | Complex graph queries on loaded data | Query time, result count | Advanced data extraction, relationship queries |
 
 ### 📁 Datasets
 

@@ -52,8 +52,11 @@ class RDFlibAdapter(SparqlAdapter):
             self.graph.parse(path, publicID=BASE_IRI)
         return self
 
-    def count_rows(self, query):
-        return len(list(self.graph.query(query)))
+    def select(self, query):
+        return list(self.graph.query(query))
+
+    def read_value(self, row, variable):
+        return str(row[variable])
 
     def get_load_metrics(self, loaded_obj):
         return {"triples": len(loaded_obj.graph)}

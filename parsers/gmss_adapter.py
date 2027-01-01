@@ -151,19 +151,23 @@ class GmssAdapter(SparqlAdapter):
         self._processor = LeviathanQueryProcessor(InMemoryDataset(self.graph))
         return self
 
-    def count_rows(self, query):
+    def select(self, query):
         from VDS.RDF.Parsing import SparqlQueryParser
-        return self._processor.ProcessQuery(SparqlQueryParser().ParseFromString(query)).Results.Count
+        return self._processor.ProcessQuery(SparqlQueryParser().ParseFromString(query)).Results
+
+    def read_value(self, row, variable):
+        from VDS.RDF import ILiteralNode
+        return ILiteralNode(row[variable]).Value
 
     def get_load_metrics(self, loaded_obj):
         return {"triples": loaded_obj.graph.Triples.Count}
 
-    def get_lines_count(self, loaded_obj):
+    def get_lines(self, loaded_obj):
         triples = loaded_obj.graph.Triples.Count
         if triples > JOIN_TRIPLE_LIMIT:
             raise QueryUnsupported(
                 f"{triples} triples are too many for the lines query in Leviathan (limit: {JOIN_TRIPLE_LIMIT})")
-        return super().get_lines_count(loaded_obj)
+        return super().get_lines(loaded_obj)
 
     def cleanup(self):
         """Dispose the ABP application between benchmark rounds."""

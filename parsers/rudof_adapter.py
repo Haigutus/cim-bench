@@ -46,9 +46,12 @@ class RudofAdapter(SparqlAdapter):
             self.rudof.read_data(text, format=RDFFormat.RdfXml, reader_mode=ReaderMode.Strict, merge=True)
         return self
 
-    def count_rows(self, query):
+    def select(self, query):
         self.rudof.read_query(query)
-        return len(self.rudof.run_query().rows)
+        return self.rudof.run_query().to_python()  # a dict per row
+
+    def read_value(self, row, variable):
+        return row["?" + variable].strip('"')  # a literal is written as in Turtle
 
     def get_load_metrics(self, loaded_obj):
         return {"triples": sum(1 for _ in loaded_obj.rudof.triples())}

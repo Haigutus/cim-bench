@@ -1,14 +1,16 @@
-"""A tool that only counts, to test the harness.
+"""A tool that reads the files again in every call, to test the harness.
 
 FAKE_SKIP names a file it does not load, FAKE_EXPORT_SKIP one it does not
 export. FAKE_EXPORT_NAMESPACE is written instead of the namespace of the source.
-FAKE_EXTRA_ROWS makes its line query return too many rows,
+FAKE_EXTRA_TABLES makes its line query return too many rows, FAKE_TOTAL another
+resistance than in the file.
 FAKE_MEMORY_ERROR makes the process that measures the memory fail.
 """
 
 import os
 import sys
 from pathlib import Path
+from xml.etree.ElementTree import parse
 
 from cim_xml import count_objects
 from datasets import DATASETS, dataset_files
@@ -25,6 +27,7 @@ DATASETS["tiny"] = {
         "cim_namespace": "http://iec.ch/TC57/CIM100#",
         "enumeration_values": 1,
         "expected": {"ACLineSegment.r": 1, "EnergyConsumer.p": 1, "SynchronousMachine": 1, "Substation": 1},
+        "totals": {"ACLineSegment.r": 1, "RotatingMachine.ratedS": 10},
     },
 }
 
@@ -47,17 +50,24 @@ class FakeAdapter(ParserAdapter):
     def count_loaded(self, loaded_obj, name):
         return count_objects(loaded_obj.files, [name])[name]
 
-    def get_lines_count(self, loaded_obj):
-        return self.count_loaded(loaded_obj, "ACLineSegment.r") + int(os.environ.get("FAKE_EXTRA_ROWS", 0))
+    def _table(self, class_name):
+        """One dict per object in the EQ file."""
+        return [{value.tag.split("}")[1]: value.text for value in item}
+                for item in parse(HERE / "EQ.xml").getroot() if item.tag.endswith("}" + class_name)]
 
-    def get_generators_count(self, loaded_obj):
-        return self.count_loaded(loaded_obj, "SynchronousMachine")
+    def get_lines(self, loaded_obj):
+        if "FAKE_TOTAL" in os.environ:
+            return [[{"IdentifiedObject.name": "Line", "ACLineSegment.r": os.environ["FAKE_TOTAL"]}]]
+        return [self._table("ACLineSegment")] * (1 + int(os.environ.get("FAKE_EXTRA_TABLES", 0)))
 
-    def get_loads_count(self, loaded_obj):
-        return self.count_loaded(loaded_obj, "EnergyConsumer.p")
+    def get_generators(self, loaded_obj):
+        return [self._table("SynchronousMachine")]
 
-    def get_substations_count(self, loaded_obj):
-        return self.count_loaded(loaded_obj, "Substation")
+    def get_loads(self, loaded_obj):
+        return [self._table("EnergyConsumer")]
+
+    def get_substations(self, loaded_obj):
+        return [self._table("Substation")]
 
     def export(self, loaded_obj, output_path):
         for path in loaded_obj.files:
