@@ -1,11 +1,12 @@
 """cimoxide parser adapter for benchmarking.
 
-cimoxide is a Rust CGMES parser with typed structs generated from ENTSO-E
-RDF/SHACL schemas, plus SHACL/SPARQL validation. Benchmarked in-process via
-its published PyO3 bindings (the `cimoxide` package on PyPI).
+cimoxide is a Rust CGMES parser with SHACL and SPARQL validation. Every object
+has its class and its values as they are written, and tables made from ENTSO-E's
+RDFS say what they mean. Benchmarked in-process via its published
+PyO3 bindings (the `cimoxide` package on PyPI).
 
-The queries use the typed objects, as for the other tools with a model of their
-own, but only count them: cimoxide keeps an index of the classes, so no object
+The queries use cimoxide's own model, as for the other tools that have one, but
+only count the objects: cimoxide keeps an index of the classes, so no object
 is made in Python. cimoxide also has a SPARQL engine, but there PowSyBl's lines
 query takes more than ten minutes on RealGrid (version 0.8.1).
 
@@ -44,7 +45,7 @@ class CimoxideAdapter(ParserAdapter):
 
     @classmethod
     def get_tags(cls):
-        return ["parser", "serializer", "validator", "query", "typed-model", "python", "rust"]
+        return ["parser", "serializer", "validator", "query", "python", "rust"]
 
     def load(self, dataset_key: str):
         """Load all dataset files into a single merged CimDataset."""

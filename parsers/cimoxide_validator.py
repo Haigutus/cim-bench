@@ -1,4 +1,4 @@
-"""cimoxide, CGMES classes and validation in Rust, with the rules of ENTSO-E's shape files.
+"""cimoxide, a CGMES reader and validator in Rust, with the rules of ENTSO-E's shape files.
 
 Repository: https://github.com/m-mirz/cimoxide
 Reads CIM XML itself. All rules come from the shape files, the SPARQL rules run as they are
@@ -133,7 +133,7 @@ class Validator(ShaclValidator):
 
     @classmethod
     def get_tags(cls):
-        return ["parser", "typed-model", "validator", "python", "rust"]
+        return ["parser", "validator", "python", "rust"]
 
     def load(self, entry):
         self.entry = entry
