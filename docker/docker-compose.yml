@@ -300,6 +300,14 @@ services:
       PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
     command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/cimoxide_validation_benchmark.json
 
+  cimoxide_builtin-validation:
+    <<: *validation
+    image: cim-bench/cimoxide:latest
+    environment:
+      SHACL_TOOL: cimoxide_builtin
+      PYTEST_ADDOPTS: ${PYTEST_ADDOPTS:-}
+    command: pytest shacl_validation.py --benchmark-only --benchmark-json=/output/cimoxide_builtin_validation_benchmark.json
+
   cimhare-validation:
     <<: *validation
     image: cim-bench/cimhare:latest
